@@ -1,0 +1,99 @@
+# EXCERPT. TARS HLSP light curve, TIC 374265995, sector 16, MAST file downloaded 2026-10-10 (Lightkurve download cache; exact URL not recorded). FITS header cards of the primary HDU and the light-curve HDU are printed unchanged (80-character cards); then the first 3 data rows of the light-curve HDU, printed with astropy (values unchanged, layout ours). Other HDUs (aperture image) omitted.
+
+# ===== HDU 0: PRIMARY =====
+SIMPLE  =                    T / conforms to FITS standard
+BITPIX  =                    8 / array data type
+NAXIS   =                    0 / number of array dimensions
+EXTEND  =                    T
+DATE    = '2026-04-28T00:52:33' / File creation date (UTC)
+DATE-BEG= '2019-09-12T04:21:23.203' / Observation start date (UTC)
+DATE-END= '2019-10-06T19:21:39.023' / Observation end date (UTC)
+DATE-AVG= '2019-09-24T11:51:31.113' / Observation mid point (UTC)
+DOI     = '10.17909/2sff-fn29' / Digital Object Identifier
+HLSPNAME= 'TESS All-Sky Rotation Survey' / HLSP collection name
+HLSPID  = 'TARS    '           / HLSP acronym
+HLSPLEAD= 'Andrew Boyle'       / HLSP lead author
+HLSPVER = '1.0     '           / HLSP version
+HLSPTARG= 'TIC 374265995'      / Target name
+INSTRUME= 'TESS Photometer'    / Instrument name
+LICENSE = 'CC BY 4.0'          / Data license
+LICENURL= 'https://creativecommons.org/licenses/by/4.0/' / License URL
+OBSERVAT= 'TESS    '           / Observatory
+TELAPSE =    24.62518310546875 / [d] Elapsed time
+TELESCOP= 'TESS    '           / Telescope name
+TIMESYS = 'TDB     '           / Time system
+XPOSURE =     0.02081298828125 / Exposure time [days]
+TICID   =            374265995 / TIC ID
+RA_TARG =   347.88429175172206 / [deg] Gaia DR3 Right Ascension (J2016.0)
+DEC_TARG=    36.89284814821632 / [deg] Gaia DR3 Declination (J2016.0)
+TESSMAG =               9.1388 / [mag] TESS magnitude
+SECTOR  =                   16 / TESS sector number
+CAMERA  =                    1 / TESS camera number
+CCD     =                    4 / TESS CCD number
+GAIADR2 = 1.91658820332922E+18 / Gaia DR2 source identifier
+GAIADR3 = 1.91658820332922E+18 / Gaia DR3 source identifier
+TSTART  =   1738.6815185546875 / [d] Observation start time in BTJD
+TSTOP   =   1763.3067016601562 / [d] Observation stop time in BTJD
+CHECKSUM= 'W3ndX0nZW0ndW0nZ'   / HDU checksum updated 2026-05-21T09:50:33
+DATASUM = '0       '           / data unit checksum updated 2026-05-21T09:50:33
+EXPTIME =                 1800 / [s] time on source (added by MAST)
+
+# ===== HDU 1: LIGHTCURVE =====
+XTENSION= 'BINTABLE'           / binary table extension
+BITPIX  =                    8 / array data type
+NAXIS   =                    2 / number of array dimensions
+NAXIS1  =                   12 / length of dimension 1
+NAXIS2  =                  935 / length of dimension 2
+PCOUNT  =                    0 / number of group parameters
+GCOUNT  =                    1 / number of groups
+TFIELDS =                    2 / number of table fields
+TTYPE1  = 'TIME    '           / Time in BTJD (BJD - 2457000.0)
+TFORM1  = 'D       '
+TUNIT1  = 'd       '
+TDISP1  = 'F14.7   '
+TTYPE2  = 'FLUX    '           / Normalized flux
+TFORM2  = 'E       '
+TDISP2  = 'E14.7   '
+EXTNAME = 'LIGHTCURVE'         / Extension name
+EXTVER  =                    1 / Extension version
+APERTURE=                    1 / Aperture size (TESS pixels)
+DEC_TARG=    36.89284814821632 / Gaia DR3 Declination (J2016.0)
+DETECTOR= 'TESS Photometer'    / Detector
+FILTER  = 'TESS    '           / Filter
+RADESYS = 'ICRS    '           / Coordinate reference frame
+RA_TARG =   347.88429175172206 / Gaia DR3 Right Ascension (J2016.0)
+PER1    =            0.1659482 / Period of highest peak [d]
+POW1    =            0.9123197 / Power of highest peak
+PER2    =            0.3317019 / Period of 2nd-highest peak [d]
+POW2    =            0.0069225 / Power of 2nd-highest peak
+PER3    =            0.1849309 / Period of 3rd-highest peak [d]
+POW3    =            0.0049286 / Power of 3rd-highest peak
+PER4    =            0.1505323 / Period of 4th-highest peak [d]
+POW4    =            0.0042728 / Power of 4th-highest peak
+PER5    =            0.2081844 / Period of 5th-highest peak [d]
+POW5    =            0.0022809 / Power of 5th-highest peak
+SNR1    =         7500.2777566 / Peak 1 power / median power
+SNR2    =           56.9109683 / Peak 2 power / median power
+SNR3    =           40.5185071 / Peak 3 power / median power
+SNR4    =           35.1274494 / Peak 4 power / median power
+SNR5    =            18.751602 / Peak 5 power / median power
+AMPFIT  =            0.2367798 / Amplitude of sine fit at PER1
+TMIN1   =         1738.7648315 / Time of first minimum in sine fit [d]
+PKWID1  =            0.0009568 / Width of highest peak [d]
+P2PRMS  =            0.1730915 / Point-to-point noise estimate
+A9010   =            0.4628249 / 90th - 10th percentile amplitude
+REDCHI2 =            0.0900009 / Reduced chi^2 of sine fit
+SNR     =           32.5719964 / SNR of light curve at PER1
+BIC1T   =          104.4024767 / BIC for 1-term sine model at PER1
+BIC2T   =          110.2298365 / BIC for 2-term sine model at 2xPER1
+BIC2TS  =           54.9858659 / BIC for 2-term sine model at PER1
+CHECKSUM= 'mEKamBISmBIYmBIY'   / HDU checksum updated 2026-05-21T09:50:33
+DATASUM = '2149730059'         / data unit checksum updated 2026-05-21T09:50:33
+BJDREFI =              2457000 / integer part of BTJD reference date (added by M
+BJDREFF =                  0.0 / fraction of the day in BTJD reference date (add
+
+# ===== first 3 rows of HDU 1 =====
+TIME	FLUX
+1738.6815185546875	1.2272503
+1738.7023315429688	1.210023
+1738.7232055664062	1.113719

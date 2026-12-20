@@ -95,30 +95,130 @@ Proposal [ours]:
 
 Nobody has to give up `ref`; files that follow the Note stay valid.
 
-## 5. Three alternatives
+## 5. Two alternatives, on one real table
 
-### A. Roles inside the PHOTCAL group, one group per value
+Both alternatives below annotate the same file: Gaia DR4 epoch photometry per CCD (case 1;
+[evidence](../evidence/esa_gaia_dr4_ccd_4295806720_20261207.xml)). Indentation is added for reading; the content is
+as published.
 
-The calibration group also does the coupling.
+### As ESA publishes it
 
 ```xml
-<GROUP name="PHOTCAL" ID="cal_mag"> <!-- calibration PARAMs -->
-  <FIELDref ref="mag"     ucd="phot.mag"/>
-  <FIELDref ref="mag_err" ucd="stat.error;phot.mag"/>
-  <FIELDref ref="mjd"     ucd="time.epoch"/>
+<GROUP name="PHOTCAL" ID="phot_sys-G" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>Gaia G filter, DR4</DESCRIPTION>
+  <FIELDref ref="af_flux"/>
+  <FIELDref ref="af_flux_error"/>
+  <FIELDref ref="af_flux_over_error"/>
+  <FIELDref ref="af_mag"/>
+  <FIELDref ref="af_obs_time"/>
+  <FIELDref ref="sm_flux"/>
+  <FIELDref ref="sm_flux_error"/>
+  <FIELDref ref="sm_flux_over_error"/>
+  <FIELDref ref="sm_mag"/>
+  <FIELDref ref="sm_obs_time"/>
+  <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="GAIA/GAIA4.G"/>
+  <PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3328.164"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
+  <PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="6395.0"/>
 </GROUP>
 ```
 
-- Case 1: needs two PHOTCAL groups with the same calibration copied.
-- Case 2: the two error parts, the limit, the quality and the time sit in a group named PHOTCAL.
-- Case 5: works (the error is listed in both PHOTCAL groups).
-- One group, two jobs: "how is it calibrated" and "what belongs together".
+This tells a script that all ten columns belong to the G calibration. It does not tell which error, magnitude and time
+belong to `sm_flux` and which to `af_flux`; only the name prefixes say that, and a script must not read names.
+
+### A. Roles inside the PHOTCAL group, one group per value
+
+```xml
+<GROUP name="PHOTCAL" ID="phot_sys-G-af" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>Gaia G filter, DR4</DESCRIPTION>
+  <FIELDref ref="af_flux"            ucd="phot.flux"/>
+  <FIELDref ref="af_flux_error"      ucd="stat.error;phot.flux"/>
+  <FIELDref ref="af_flux_over_error" ucd="stat.snr;phot.flux"/>
+  <FIELDref ref="af_mag"             ucd="phot.mag"/>
+  <FIELDref ref="af_obs_time"        ucd="time.epoch"/>
+  <PARAM name="filterIdentifier" .../>
+  <PARAM name="zeroPointFlux" .../>
+  <PARAM name="magnitudeSystem" .../>
+  <PARAM name="effectiveWavelength" .../>
+</GROUP>
+<GROUP name="PHOTCAL" ID="phot_sys-G-sm" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>Gaia G filter, DR4</DESCRIPTION>
+  <FIELDref ref="sm_flux"            ucd="phot.flux"/>
+  <FIELDref ref="sm_flux_error"      ucd="stat.error;phot.flux"/>
+  <FIELDref ref="sm_flux_over_error" ucd="stat.snr;phot.flux"/>
+  <FIELDref ref="sm_mag"             ucd="phot.mag"/>
+  <FIELDref ref="sm_obs_time"        ucd="time.epoch"/>
+  <PARAM name="filterIdentifier" .../>
+  <PARAM name="zeroPointFlux" .../>
+  <PARAM name="magnitudeSystem" .../>
+  <PARAM name="effectiveWavelength" .../>
+</GROUP>
+```
+
+This version follows the Note's own intention: the PHOTCAL group collects the columns that share a photometric
+calibration (the FIELDs "MUST reference the group", §3.1; "Clients can use any such column as a dependent variable",
+§3.2). Adding roles to the FIELDrefs extends this without any new element, and ESA's file is already close to it.
+
+What we do not like is that one group then does two jobs: it states a calibration, and it couples a value with its
+error, magnitude and time. These are different concepts, and mixing them causes problems:
+
+- **One calibration, several values** (here SM and AF). The calibration has to be written twice, and a script cannot
+  tell one calibration written twice from two calibrations that happen to be equal.
+- **Time inside a calibration group.** The time column must be in the group to be coupled, but by §3.2 any column in
+  PHOTCAL can be used as a dependent variable, so a script following the Note may take `sm_obs_time` as a photometric
+  value. Time already has its own mechanism in the Note, TIMESYS.
+- **Values with no photometric calibration.** Normalised fluxes have no zero point, and neither do relative or
+  detrended light curves (TESS QLP `KSPSAP_FLUX`, TARS `FLUX`). For these there is no PHOTCAL group to put the roles
+  in, unless an empty one is written, which claims a calibration that does not exist. The same holds for any
+  non-photometric time series.
 
 ### B. A separate coupling group with explicit roles (preferred)
 
 - calibration: the value column is connected to its PHOTCAL group(s) (§4);
 - coupling: a new group, `name="measure"` (term from Meas 1.0; the name is open), that lists the value and what
   belongs to it, **each with its role on the FIELDref**.
+
+```xml
+<GROUP name="PHOTCAL" ID="phot_sys-G" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>Gaia G filter, DR4</DESCRIPTION>
+  <FIELDref ref="af_flux"/>
+  <FIELDref ref="af_flux_error"/>
+  <FIELDref ref="af_flux_over_error"/>
+  <FIELDref ref="af_mag"/>
+  <FIELDref ref="af_obs_time"/>
+  <FIELDref ref="sm_flux"/>
+  <FIELDref ref="sm_flux_error"/>
+  <FIELDref ref="sm_flux_over_error"/>
+  <FIELDref ref="sm_mag"/>
+  <FIELDref ref="sm_obs_time"/>
+  <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="GAIA/GAIA4.G"/>
+  <PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3328.164"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
+  <PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="6395.0"/>
+</GROUP>
+<GROUP name="measure">
+  <FIELDref ref="af_flux"            ucd="phot.flux"/>
+  <FIELDref ref="af_flux_error"      ucd="stat.error;phot.flux"/>
+  <FIELDref ref="af_flux_over_error" ucd="stat.snr;phot.flux"/>
+  <FIELDref ref="af_obs_time"        ucd="time.epoch"/>
+  <FIELDref ref="ccd_acq_flags"      ucd="meta.code.qual"/>
+</GROUP>
+<GROUP name="measure">
+  <FIELDref ref="sm_flux"            ucd="phot.flux"/>
+  <FIELDref ref="sm_flux_error"      ucd="stat.error;phot.flux"/>
+  <FIELDref ref="sm_flux_over_error" ucd="stat.snr;phot.flux"/>
+  <FIELDref ref="sm_obs_time"        ucd="time.epoch"/>
+  <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>
+</GROUP>
+```
+
+The PHOTCAL group is ESA's, unchanged; only the two measure groups are added. ESA's file stays valid, and a reader
+that knows only the Note sees the same PHOTCAL group as before. The calibration is stated once, and coupling is a
+separate concept in a separate group. The cost is one new group name, which is our own pattern.
+
+Not shown in the measure groups: `sm_mag` and `af_mag` (a second value for the same measurement, open question 3).
+The `af_*` columns are arrays, paired element by element (rule 6). The two flag columns, per CCD and per transit,
+and their collision with rule 3 are open question 6.
 
 Rules [ours]:
 
@@ -136,28 +236,9 @@ Rules [ours]:
 6. Array columns in one group are paired element by element.
 7. Readers: a FIELDref without a role may fall back to the FIELD's UCD, and say so (lenient reading of older files).
 
-Examples below write the role as a UCD on the FIELDref (option B1 in §6); with utypes (B2) only the attribute changes.
+The examples write the role as a UCD on the FIELDref (option B1 in §6); with utypes (B2) only the attribute changes.
 
-**Case 1, Gaia DR4 per CCD.** One PHOTCAL group for the fluxes, and two measure groups:
-
-```xml
-<GROUP name="measure">
-  <FIELDref ref="sm_flux"            ucd="phot.flux"/>
-  <FIELDref ref="sm_flux_error"      ucd="stat.error;phot.flux"/>
-  <FIELDref ref="sm_flux_over_error" ucd="stat.snr;phot.flux"/>
-  <FIELDref ref="sm_obs_time"        ucd="time.epoch"/>
-  <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>
-</GROUP>
-<GROUP name="measure">     <!-- arrays: element i with element i -->
-  <FIELDref ref="af_flux"            ucd="phot.flux"/>
-  <FIELDref ref="af_flux_error"      ucd="stat.error;phot.flux"/>
-  <FIELDref ref="af_flux_over_error" ucd="stat.snr;phot.flux"/>
-  <FIELDref ref="af_obs_time"        ucd="time.epoch"/>
-  <FIELDref ref="ccd_acq_flags"      ucd="meta.code.qual"/>
-</GROUP>
-```
-
-Two flag columns (per transit and per CCD) for one value collide with rule 3; see open question 6.
+**Other cases.**
 
 **Case 2, ASAS-SN, reference-added flux with both error parts.** Written as a publisher would write it if the shared
 reference term were given as a column (the value repeated in all rows of one reference image):
@@ -249,21 +330,12 @@ this star, but whether it is "systematic" in the Meas sense is doubtful (open qu
   A string time such as `ut_date` has no TIMESYS of its own in these files; a rule-based reader can only treat it as
   a further form of the main time, so it is best left out of the group or given its own TIMESYS.
 
-Cost of B: one new group name. Readers that know only the Note ignore the new group and lose nothing they have today.
+### Considered and not proposed: coupling groups nested inside PHOTCAL
 
-### C. Coupling groups nested inside the PHOTCAL group
-
-```xml
-<GROUP name="PHOTCAL" ID="cal_G"> <!-- calibration PARAMs -->
-  <GROUP name="measure"> <!-- sm_flux, sm_flux_error, sm_obs_time, ... with roles --> </GROUP>
-  <GROUP name="measure"> <!-- af_flux, af_flux_error, af_obs_time, ... with roles --> </GROUP>
-</GROUP>
-```
-
-- Allowed by VOTable 1.5 §4.9 (GROUPs in GROUPs) [doc]. The calibration is stated once (case 1 works).
-- Case 5 works.
-- One column with several calibrations: its measure group must be nested in each PHOTCAL group, so it is written more
-  than once. The time and the flags again live inside "PHOTCAL".
+Nesting the measure groups inside the PHOTCAL group (allowed by VOTable 1.5 §4.9) would state the calibration once, but
+the Note expects the PHOTCAL group to list its columns by FIELDref; with nesting, a reader that follows only the Note
+finds no columns there. It also mixes calibration and coupling again, and leaves no place for a value without a
+calibration.
 
 ## 6. How the role is written
 
@@ -274,19 +346,7 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
 | Weakness | UCDs describe quantities, not roles: "value" is not a UCD word, it is inferred from `phot.*` | new strings; three prefixes already in published files for photometry (PhotDM; `timeseries:` at ARI; `adhoc:` at GAVO, §3) |
 | Case rule | case-insensitive (SSA §2.11) | case-insensitive (SSA §2.11) |
 
-## 7. Comparison
-
-| | A | B | C |
-| --- | --- | --- | --- |
-| Two values, one calibration (case 1) | calibration copied | yes | yes |
-| Two error parts, a limit and a flag for one value (case 2) | yes, inside PHOTCAL | yes | yes, inside PHOTCAL |
-| One error for two values (case 5) | yes | yes | yes |
-| One value, several calibrations | yes | yes | group copied |
-| Explicit roles | yes | yes | yes |
-| New concept | none | one group name | one group name |
-| Calibration and coupling separate | no | yes | partly |
-
-## 8. Open questions
+## 7. Open questions
 
 1. **Group name:** `measure` (Meas 1.0 class `Measure`), `measurement` (the term GAVO uses in its MIVOT annotation of Gaia DR2
    light curves, `ivoa:Measurement`, §3), or something else? Does the group also get a `utype`?
