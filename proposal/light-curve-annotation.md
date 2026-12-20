@@ -178,14 +178,12 @@ Changes to the Note's `PARAM`s:
   type of flux to the units" (section 3.4.1). A zero point for a flux column in instrumental units is given in the unit
   of that column, with a matching UCD (e.g. `phot.flux`).
 
-**On the UCD of the zero-point flux.** The Note gives `zeroPointFlux` the UCD `phot.mag;arith.zp`, the UCD that PhotDM's
-own 2MASS example also uses (PhotDM 1.1, Appendix D.2), and the providers that follow the Note write it so (ESA for Gaia
-DR4; GAVO and ARI for earlier Gaia releases). In PhotDM 1.1 both UCDs occur: its Appendix C gives `phot.flux.density`
-for the utype of this `PARAM`, `photDM:PhotCal.zeroPoint.flux.value`, and the SVO Filter Profile Service writes it so.
-The utype, the unit (Jy) and the value describe a flux, and the first word of a UCD "is always what matters the most to
-describe a quantity" (UCD list 1.6, Appendix D.2). We therefore propose that writers use a flux UCD that matches the
-unit (`phot.flux.density`, optionally with `;arith.zp`), so that a reader does not take the zero point for a magnitude,
-and that readers continue to accept `phot.mag;arith.zp` in files that follow the Note.
+**On the UCD of the zero-point flux.** We propose that the UCD of `zeroPointFlux` matches its unit: `phot.flux.density`,
+optionally with `;arith.zp`, so that a reader does not take the zero point for a magnitude. This is the UCD that PhotDM
+1.1 gives for this utype (Appendix C), and the SVO Filter Profile Service writes it so. The Note gives
+`phot.mag;arith.zp`, and the providers that follow the Note write it so. We think this is confusing: the first word of a
+UCD names the quantity, here a magnitude, while the unit and the value describe a flux. Readers continue to accept it in
+files that follow the Note (section 4).
 
 Further `PARAM`s from PhotDM 1.1 (section 3.4 and Appendix C). A client always needs the type of the zero point and
 the reference value, so it always applies them: when a `PARAM` is absent, the PhotDM default is implied. Writers MAY
