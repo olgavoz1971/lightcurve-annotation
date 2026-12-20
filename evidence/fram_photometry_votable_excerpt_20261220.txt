@@ -1,0 +1,56 @@
+EXCERPT: the first 55 lines of the server's answer, unchanged (header and first data row); full answer 18334 lines
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 7.2.0
+     http://www.astropy.org/ -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.4.xsd">
+ <RESOURCE type="results">
+  <DESCRIPTION>
+   FRAM light curve at RA=24.3543 Dec=-45.6778 within 0.000833 deg
+  </DESCRIPTION>
+  <TABLE>
+   <FIELD ID="mjd" datatype="double" name="mjd" unit="d">
+    <DESCRIPTION>
+     Modified Julian Date of the exposure
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="time" arraysize="23" datatype="unicodeChar" name="time">
+    <DESCRIPTION>
+     UTC date and time of the exposure
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="site" arraysize="6" datatype="unicodeChar" name="site"/>
+   <FIELD ID="ccd" arraysize="3" datatype="unicodeChar" name="ccd"/>
+   <FIELD ID="filter" arraysize="1" datatype="unicodeChar" name="filter"/>
+   <FIELD ID="mag" datatype="double" name="mag" unit="mag"/>
+   <FIELD ID="magerr" datatype="double" name="magerr" unit="mag"/>
+   <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+   <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+   <FIELD ID="flags" datatype="int" name="flags"/>
+   <FIELD ID="fwhm" datatype="double" name="fwhm" unit="pixel"/>
+   <FIELD ID="std" datatype="double" name="std" unit="mag">
+    <DESCRIPTION>
+     Scatter of the photometric zero point of the frame
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="nstars" datatype="int" name="nstars">
+    <DESCRIPTION>
+     Number of calibration stars in the frame
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="color_term" datatype="double" name="color_term"/>
+   <FIELD ID="image_id" datatype="long" name="image_id"/>
+   <FIELD ID="night" arraysize="8" datatype="unicodeChar" name="night"/>
+   <FIELD ID="good" datatype="bit" name="good">
+    <DESCRIPTION>
+     Whether the point passes the quality cuts
+    </DESCRIPTION>
+   </FIELD>
+   <PARAM ID="ra" datatype="double" name="ra" unit="deg" value="24.3543"/>
+   <PARAM ID="dec" datatype="double" name="dec" unit="deg" value="-45.6778"/>
+   <PARAM ID="sr" datatype="double" name="sr" unit="deg" value="0.000833"/>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>56884.391338981484</TD>
+      <TD>2014-08-15T09:23:31.688</TD>
+      <TD>auger</TD>

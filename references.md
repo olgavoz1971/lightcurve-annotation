@@ -41,6 +41,11 @@ Versions as used in the discussion (checked 2026-12-19/20). Section numbers in t
 | TimeSeries Discovery and Access, DAL procedure | draft, 2021 | <https://github.com/ivoa/TimeSeriesDiscoveryAndAccess> |
 | ObsCore Metadata Extension for Time Properties | DM WG draft, last change 2025-04-28 | <https://github.com/ivoa-std/ObscoreTimeExtension> |
 
+Instrument cited as an example:
+
+- ULTRACAM, a triple-beam camera that measures three bands at the same time: V. S. Dhillon et al. 2007, MNRAS 378, 825,
+  <https://doi.org/10.1111/j.1365-2966.2007.11881.x>, arXiv:0704.2557.
+
 Internal drafts on the IVOA wiki (read 2026-12-20; not published as IVOA documents, cited as background only):
 
 - TimeSeries utypes, F. Bonnarel, InterOp November 2018, TDIG session, 13 slides:

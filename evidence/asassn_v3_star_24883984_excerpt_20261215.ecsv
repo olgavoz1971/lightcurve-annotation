@@ -1,0 +1,71 @@
+# %ECSV 1.0
+# ---
+# delimiter: ','
+# datatype:
+# - {"name": "bjd", "datatype": "float64", "unit": "d", "description": "BJD_TDB at mid-exposure"}
+# - {"name": "mag", "datatype": "float32", "unit": "mag", "description": "detected: magnitude; not detected: 5-sigma limit if one exists, else 99.999+zp (test 'detected' and 'limit', not 'mag')"}
+# - {"name": "mag_err", "datatype": "float32", "unit": "mag", "description": "magnitude error; 99.999 when not detected"}
+# - {"name": "limit", "datatype": "float32", "unit": "mag", "description": "5-sigma limiting magnitude; NaN if none"}
+# - {"name": "flux", "datatype": "float32", "unit": "mJy", "description": "flux density"}
+# - {"name": "flux_err", "datatype": "float32", "unit": "mJy", "description": "flux density error"}
+# - {"name": "quality", "datatype": "uint16", "description": "Q5 quality bits (see /v3/flags)"}
+# - {"name": "detected", "datatype": "uint8", "description": "1 = detected (> 5 sigma), 0 = not detected"}
+# - {"name": "camera", "datatype": "string", "description": "camera (dictionary 'camera')"}
+# - {"name": "image_num", "datatype": "uint32", "description": "image number; image name = camera + %06d"}
+# - {"name": "curve", "datatype": "uint8", "description": "index into header.curves (field, band, aperture)"}
+# - {"name": "field", "datatype": "string", "description": "field of this curve"}
+# - {"name": "band", "datatype": "string", "description": "band of this curve"}
+# - {"name": "aperture", "datatype": "float32", "unit": "pix", "description": "aperture radius of this curve"}
+# - {"name": "jd", "datatype": "float64", "unit": "d", "description": "JD (UTC) at mid-exposure"}
+# - {"name": "ut_date", "datatype": "string", "description": "UT date/time string of the image"}
+# - {"name": "image", "datatype": "string", "description": "image name"}
+# - {"name": "fwhm", "datatype": "float32", "unit": "pix", "description": "image FWHM"}
+# - {"name": "zp", "datatype": "float32", "unit": "mag", "description": "zero point at the star's position"}
+# - {"name": "counts", "datatype": "float32", "unit": "adu", "description": "aperture counts"}
+# - {"name": "counts_err", "datatype": "float32", "unit": "adu", "description": "aperture counts error"}
+# - {"name": "wcs_med", "datatype": "float32", "unit": "arcsec", "description": "median astrometric residual of the image WCS (header WCS_MED)"}
+# - {"name": "zp_fit_std", "datatype": "float32", "unit": "mag", "description": "scatter of the zero-point fit"}
+# - {"name": "x", "datatype": "float32", "unit": "pix", "description": "aperture centre x (FITS 1-based, reduced-image orientation)"}
+# - {"name": "y", "datatype": "float32", "unit": "pix", "description": "aperture centre y (FITS 1-based, reduced-image orientation)"}
+# - {"name": "flat", "datatype": "float32", "description": "aperture-weighted harmonic mean of the flat"}
+# meta:
+#   citation: "Please cite the Sky Patrol V3 paper (Shappee et al., in prep.), Kochanek et al. (2017) and Shappee et al. (2014), and give release 85548276addd484b (serve_id db0f41e10a70de2f). See https://asassn-v3.ifa.hawaii.edu/docs/citation.html"
+#   references: [{"id": "skypatrol-v3", "label": "Sky Patrol V3", "text": "Shappee, B. J., Kochanek, C. S., Stanek, K. Z., et al., in prep., \"ASAS-SN Sky Patrol V1.5 and V3: Recalibrated On-Demand Photometry and 100+ Million Static Light-Curves for Stars and Solar System Objects\""}, {"id": "kochanek2017", "label": "Kochanek et al. 2017", "text": "Kochanek, C. S., et al. 2017, PASP, 129, 104502", "doi": "10.1088/1538-3873/aa80d9", "bibcode": "2017PASP..129j4502K"}, {"id": "shappee2014", "label": "Shappee et al. 2014", "text": "Shappee, B. J., et al. 2014, ApJ, 788, 48", "doi": "10.1088/0004-637X/788/1/48", "bibcode": "2014ApJ...788...48S"}]
+#   acknowledgement: "ASAS-SN is supported by the Gordon and Betty Moore Foundation through grants GBMF5490 and GBMF10501, by the Alfred P. Sloan Foundation through grants G-2021-14192 and G-2026-79678, and by the U.S. National Science Foundation through grant AST-2407205."
+#   bibtex: |-
+#     @UNPUBLISHED{Shappee2026SkyPatrolV3,
+#       author  = {{Shappee}, B.~J. and {Kochanek}, C.~S. and {Stanek}, K.~Z. and others},
+#       title   = "{ASAS-SN Sky Patrol V1.5 and V3: Recalibrated On-Demand Photometry and 100+ Million
+#                  Static Light-Curves for Stars and Solar System Objects}",
+#       note    = {in preparation}, year = 2026
+#     }
+#     @ARTICLE{2017PASP..129j4502K,
+#       author  = {{Kochanek}, C.~S. and {Shappee}, B.~J. and {Stanek}, K.~Z. and others},
+#       title   = "{The All-Sky Automated Survey for Supernovae (ASAS-SN) Light Curve Server v1.0}",
+#       journal = {PASP}, year = 2017, volume = {129}, pages = {104502},
+#       doi     = {10.1088/1538-3873/aa80d9}, eprint = {1706.07060}
+#     }
+#     @ARTICLE{2014ApJ...788...48S,
+#       author  = {{Shappee}, B.~J. and {Prieto}, J.~L. and {Grupe}, D. and {Kochanek}, C.~S. and
+#                  {Stanek}, K.~Z. and others},
+#       title   = "{The Man behind the Curtain: X-Rays Drive the UV through NIR Variability
+#                  in the 2013 Active Galactic Nucleus Outburst in NGC 2617}",
+#       journal = {ApJ}, year = 2014, volume = {788}, pages = {48},
+#       doi     = {10.1088/0004-637X/788/1/48}, eprint = {1310.2241}
+#     }
+#   kind: "star_lc"
+#   dataset: "stars"
+#   release_id: "85548276addd484b7350baf89097b074d920afab0ecdef6fb997ef7de4e4af9b"
+#   selection: {"aperture": "default", "band": "all", "fields": null, "cols": "full", "rows": "all", "exclude_quality": 0, "error_model": "legacy"}
+#   object: {"star_id": 24883984, "name": "AV3_230522.84+474034.7", "ra": 346.3451686, "dec": 47.6762925, "pmra": -2.81, "pmdec": -4.21, "pm_missing": false, "reference_epoch": 2015.5, "mag": 10.914199196, "mag_err": 0.0321307361685, "n_fields": 4, "default_aperture": 3.0, "apertures": [3.0]}
+#   curves: [{"entry_id": 99535939, "field": "F2251+46_0998", "band": "g", "aperture": 3.0, "start": 0, "count": 0, "n_total": 0, "contributions": ["F2251+46_0998_g_draupadi_5fcdebf5298bb9c1a8d9241a", "F2251+46_0998_g_sahadeva_4c75b2afdbbae41ab68937be", "F2251+46_0998_g_draupadi_1285b6199599c1ae68d7474a", "F2251+46_0998_g_sahadeva_7e9b1b1718eb6d076965b7af"]}, {"entry_id": 99535939, "field": "F2251+46_0998", "band": "V", "aperture": 3.0, "start": 0, "count": 9, "n_total": 9, "contributions": ["F2251+46_0998_V_draupadi_7fe1f19cd40bca3dbaf6233a"]}, {"entry_id": 99535939, "field": "F2256+50_1121", "band": "g", "aperture": 3.0, "start": 9, "count": 41, "n_total": 41, "contributions": ["F2256+50_1121_g_sahadeva_51f31f4e4c31d33a6354f9b0", "F2256+50_1121_g_sahadeva_6119b022e7d8b01b2d60d619"]}, {"entry_id": 99535939, "field": "F2256+50_1121", "band": "V", "aperture": 3.0, "start": 50, "count": 6, "n_total": 6, "contributions": ["F2256+50_1121_V_sahadeva_7c9d11f05f450efdd0f28c5c"]}, {"entry_id": 99535939, "field": "F2314+46_0999", "band": "g", "aperture": 3.0, "start": 56, "count": 3165, "n_total": 3165, "contributions": ["F2314+46_0999_g_draupadi_79a69ef4c18c7be8ec57eaf3", "F2314+46_0999_g_draupadi_9b44bafc24901b8241c70953"]}, {"entry_id": 99535939, "field": "F2314+46_0999", "band": "V", "aperture": 3.0, "start": 3221, "count": 540, "n_total": 540, "contributions": ["F2314+46_0999_V_draupadi_831754df1c1ed44a713a1b7e"]}, {"entry_id": 99535939, "field": "F2318+50_1124", "band": "g", "aperture": 3.0, "start": 3761, "count": 0, "n_total": 0, "contributions": ["F2318+50_1124_g_draupadi_2fbd0105b64763e2c6122512", "F2318+50_1124_g_sahadeva_060b6ba10c0c52a4fd34ebdf", "F2318+50_1124_g_draupadi_377c56fa1765f54f0453aa3e", "F2318+50_1124_g_sahadeva_13e0926c44f0525a6dcbe82a"]}, {"entry_id": 99535939, "field": "F2318+50_1124", "band": "V", "aperture": 3.0, "start": 3761, "count": 0, "n_total": 0, "contributions": ["F2318+50_1124_V_sahadeva_0e629cfca709d99831a78ddd"]}]
+#   summary: {"n_decoded": 3761, "n_returned": 3761, "n_excluded": 0, "n_detected": 3756}
+#   provenance: {"decoder": ["5dabebbe6d8aca5f7136ff97d187ec48a26fa7c7826077f0a8f380231e2fc0bc"], "quality_version": "Q5", "error_model": "legacy", "error_floor": false, "edge_pixels": 25.0, "corner_pixels": 50.0, "sidecars_sha256": "4fa45215b0b8bb3bca8acb3f1549bafba272bab29285e9a2033bbb8aa6410771", "server_version": "sp3web/1.0.0", "store_version": "sp3web.stars/1.0.0"}
+#   live: {"status": "merged", "layer": "reduced-updates", "release_id": "85548276addd484b7350baf89097b074d920afab0ecdef6fb997ef7de4e4af9b", "update_id": "290f936ac5b17946b66de46248d6673285b842bcae3a590f92e660f039afcea1", "version": "8f8476e8ab26047e58bcfff3e6785e220c136afff3e8272fedeaa53dc82df880", "rows": 54, "replaced": 0, "withdrawn": 0, "images": ["bC830537", "bC830538", "bC830539", "bC830158", "bC831429", "bC831430", "bC831431", "bs878861", "bs878862", "bs878863", "bs879244", "bs879245", "bs879246", "bs879444", "bs879446", "bC833302", "bC833303", "bC833304", "bs880472", "bs880473", "bs880474", "bC835047", "bC835048", "bC835049", "bC835386", "bC835387", "bC835388", "bs881362", "bs881363", "bs881364", "bC837765", "bC837766", "bC837767", "bC839535", "bC839536", "bC839537", "bs883324", "bs883325", "bs883326", "bC840684", "bC840685", "bC840686", "bC840708", "bC840709", "bC840710", "bs884424", "bs884425", "bs884444", "bC841915", "bC841916", "bC841917", "bC842515", "bC842516", "bC842517"], "note": "Rows whose image is listed in live.images come from the live reduced-image pipeline and are preliminary; the next release replaces them. Pin a serve ID (/v3/r/<serve_id>/...) for the reproducible release alone."}
+#   serve_id: "db0f41e10a70de2f"
+#   n: 3761
+# schema: astropy-2.0
+bjd,mag,mag_err,limit,flux,flux_err,quality,detected,camera,image_num,curve,field,band,aperture,jd,ut_date,image,fwhm,zp,counts,counts_err,wcs_med,zp_fit_std,x,y,flat
+2457910.0359938457,10.763571,0.006169103,14.6418705,189.88216,1.0789018,0,1,bd,315776,1,F2251+46_0998,V,3,2457910.037021117,2017-06-05.5370211,bd315776,1.58,-2.307001,59125,332.2624,0.123,0.03664438,29.9375,1792.25,0.4512
+2457910.037265222,10.771635,0.0061520827,14.653907,188.477,1.067963,64,1,bd,315777,1,F2251+46_0998,V,3,2457910.038292419,2017-06-05.5382924,bd315777,1.57,-2.3013713,58992.562,330.30774,0.113,0.038226373,23.375,1781.4375,0.4573
+2457910.0385427102,10.773479,0.0060244356,14.67841,188.15721,1.0440298,0,1,bd,315778,1,F2251+46_0998,V,3,2457910.0395698324,2017-06-05.5395698,bd315778,1.54,-2.2959852,59185.35,324.54297,0.117,0.037030734,36.1875,1784.25,0.4704
