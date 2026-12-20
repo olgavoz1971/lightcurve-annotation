@@ -91,27 +91,42 @@ forced photometry gives "Modified Julian date of the start of the exposure (all 
 combines the two must know this; with exposures of tens of seconds to minutes, the difference matters for fast
 variability and for timing.
 
+### Requirements
+
+The use cases lead to the following requirements on the annotation.
+
+1. **Compatibility.** Files that follow the Note stay valid, and a client that knows only the Note reads a file using
+   this extension as before.
+2. **No new elements.** Only elements and attributes that VOTable 1.5 already has are used, and terms are taken from
+   existing standards (PhotDM, Meas, the UCD list, FITS).
+3. **One concept per group.** Calibration, coupling and the time stamp position are stated in separate groups, so each
+   statement is made once and in one place.
+4. **Metadata only.** Roles and relations of columns are stated in the metadata. A client never needs the column names.
+
 ## 3 Annotation
 
 ### 3.1 Kept from the Note
 
 - The `PHOTCAL` group, its `name`, `ID`, `utype="PhotDM:PhotCal"`, `ucd="phot"` and `DESCRIPTION` (Note, section 3.1).
 - Its `PARAM`s `filterIdentifier`, `zeroPointFlux`, `magnitudeSystem` and `effectiveWavelength`, with their names and
-  utypes (Note, section 3.1); section 3.3 changes one UCD and widens the unit.
+  utypes (Note, section 3.1); section 3.3 discusses the UCD of `zeroPointFlux` and widens its unit.
 - `TIMESYS` for time columns, and the rule that a column referencing a `TIMESYS` can be used as an independent
   variable (Note, section 3.2).
 - The ObsCore `PARAM`s `dataproduct_type="timeseries"` and `dataproduct_subtype="lightcurve"` (Note, section 3.2).
 - One `TABLE` per band when the band changes from row to row (Note, section 4.2).
 
-### 3.2 Coupling: the `measure` group
+### 3.2 The `measure` `GROUP`
 
-A `measure` group couples one measured value with the columns that belong to it. VOTable 1.5 already provides the
-means: a `GROUP` for "a value and its error" (section 4.9), and `FIELDref` elements that "may have a utype and ucd
-attribute" (section 9.1).
+The `measure` group couples one measurement with the columns that belong to it: its errors, its time or times, and its
+quality flags. It does not describe calibration; each value is calibrated through its `PHOTCAL` group (section 3.3).
+VOTable 1.5 already provides the means: a `GROUP` for "a value and its error" (section 4.9), and `FIELDref` elements
+that "may have a utype and ucd attribute" (section 9.1).
 
-- The `GROUP` **MUST** have `name="measure"`.
-- It lists its members with `FIELDref`.
-- Each `FIELDref` **MUST** carry a `ucd` stating the member's role:
+The group is defined by the following terms:
+
+- **`name="measure"`** The name of the `GROUP` **MUST** be set to `measure`.
+- **`FIELDref`** The members of the group are listed with `FIELDref` elements. Each `FIELDref` **MUST** carry a `ucd`
+  attribute stating the role of the member in the group:
 
   | Role | UCD on the `FIELDref` |
   | --- | --- |
@@ -122,33 +137,37 @@ attribute" (section 9.1).
   | time | `time.epoch`, `time.start`, `time.end` |
   | quality flag | `meta.code.qual` |
 
-Rules:
+- **`DESCRIPTION`** OPTIONAL.
 
-1. A group holds one measurement: one value, or several forms of the same value (a flux and the magnitude derived from
-   it). Each form is connected to a `PHOTCAL` group. An error belongs to the form named by the second word of its UCD
-   (`stat.error;phot.flux`, `stat.error;phot.mag`).
-2. Each other role occurs at most once per group. Several time members are allowed when they differ in role or in the
-   `TIMESYS` they reference; one of them MAY be marked as the main one with `meta.main`, as the Note's own example does
-   (`time.epoch;meta.main`, Note section 4.1).
-3. A column MAY be a member of several `measure` groups: one time or one flag shared by several values.
-4. A signal-to-noise ratio is not an error. A reader MAY derive the error from it only when the group has no error
-   member.
-5. Array columns in one group are paired element by element.
-6. When `measure` groups are present, the dependent variables of the table are their values, and the independent
-   variable of each value is the time member of its group.
-7. Readers MAY fall back to the UCD of the `FIELD` when a `FIELDref` has none, and SHOULD say that they did so.
+Constraints:
 
-A column is connected to its `PHOTCAL` group as in the Note, with the `ref` attribute, or by being listed in the
-`PHOTCAL` group with a `FIELDref`. Both ways are valid and add up.
+- A group **MUST** hold one measurement: one value, or several forms of the same value (a flux and the magnitude
+  derived from it). Each form **MUST** be connected to a `PHOTCAL` group, with the `ref` attribute as in the Note or by
+  being listed in the `PHOTCAL` group with a `FIELDref`; both ways are valid and add up.
+- An error belongs to the form named by the second word of its UCD (`stat.error;phot.flux`, `stat.error;phot.mag`).
+- Each other role **MUST NOT** occur more than once in a group, except time: several time members **MAY** be given when
+  they differ in role or in the `TIMESYS` they reference. One of them **MAY** be marked as the main one with
+  `meta.main`, as the Note's own example does (`time.epoch;meta.main`, Note section 4.1).
+- A column **MAY** be a member of several `measure` groups, for one time or one flag shared by several values.
 
 ### 3.3 Calibration: `PHOTCAL` completed
 
 Changes to the Note's `PARAM`s:
 
 - **`zeroPointFlux`**: the `ucd` describes the zero-point flux itself, `phot.flux.density` for a flux density (as in
-  PhotDM 1.1, Appendix C), instead of `phot.mag;arith.zp`. The `unit` may be any flux unit, not only Jy: PhotDM 1.1
-  leaves "the characterization of the type of flux to the units" (section 3.4.1). A zero point for a flux column in
-  instrumental units is given in the unit of that column.
+  PhotDM 1.1, Appendix C). The `unit` may be any flux unit, not only Jy: PhotDM 1.1 leaves "the characterization of the
+  type of flux to the units" (section 3.4.1). A zero point for a flux column in instrumental units is given in the unit
+  of that column, with a matching UCD (e.g. `phot.flux`).
+
+**On the UCD of the zero-point flux.** The Note gives `zeroPointFlux` the UCD `phot.mag;arith.zp`, and the providers
+that follow it write it so (ESA for Gaia DR4; GAVO and ARI for earlier Gaia releases). The utype of this `PARAM`,
+`photDM:PhotCal.zeroPoint.flux.value`, its unit (Jy) and its value describe a flux, while the first word of the UCD,
+which "is always what matters the most to describe a quantity" (UCD list 1.6, Appendix D.2), names a magnitude. A
+reader can then take the zero point for a magnitude. PhotDM 1.1 gives `phot.flux.density` for this utype in its
+Appendix C, and the SVO Filter Profile Service writes it so, although PhotDM's own 2MASS example (Appendix D.2) uses
+`phot.mag;arith.zp`: both forms occur even within PhotDM. We propose that writers use a flux UCD that matches the unit
+(`phot.flux.density`, optionally with `;arith.zp`), and that readers continue to accept `phot.mag;arith.zp` in files
+that follow the Note.
 
 New OPTIONAL `PARAM`s, from PhotDM 1.1 (section 3.4 and Appendix C); when absent, the PhotDM defaults apply:
 
@@ -160,8 +179,12 @@ New OPTIONAL `PARAM`s, from PhotDM 1.1 (section 3.4 and Appendix C); when absent
 
 Utypes are compared without regard to letter case (SSA 1.1, section 2.11).
 
-With these terms, a flux in electrons per second gets its own `PHOTCAL` group: a zero-point flux of 1 in the unit of the
-column, and the magnitude it produces as `referenceMagnitude` (section 5.1).
+**Why a reference magnitude.** Technically, `referenceMagnitude` can be left out and the whole zero point put into
+`zeroPointFlux`: for Gaia, the flux in electrons per second that gives magnitude 0, a number of order 10^10. Such a
+number would look strange and be inconvenient for researchers. Gaia publishes its zero point as a magnitude, the
+magnitude of a flux of 1 electron per second, and that is the number researchers know and should recognise in the file.
+A flux in instrumental units therefore gets its own `PHOTCAL` group, with `zeroPointFlux` = 1 in the unit of the column
+and `referenceMagnitude` = the published zero point (section 5.1).
 
 ### 3.4 Time stamp position
 
@@ -176,12 +199,51 @@ column, and the magnitude it produces as `referenceMagnitude` (section 5.1).
 - The exposure time is OPTIONAL. If given, it is a column, or a `PARAM` when constant, with the UCD
   `time.duration;obs.exposure`.
 
+### 3.5 Interpretation by clients
+
+This section is a reader's guide: it describes, in words, how a client can use the annotation. It adds no requirement
+on writers.
+
+**Find the measurements and the roles of their members.**
+
+1. Collect the `GROUP`s with `name="measure"`. Each is one measurement.
+2. In each, read the `ucd` of every `FIELDref`. Its first words give the role (table in section 3.2). A `FIELDref`
+   without a `ucd` MAY be read with the UCD of its `FIELD`; the client should report that it did so.
+3. If the table has no `measure` group, fall back to the Note: every column referencing a `PHOTCAL` group is a value,
+   every column referencing a `TIMESYS` is a time, and the pairing is unknown.
+
+**Couple the columns.**
+
+1. In a group, the value forms are the members with the role value; each error belongs to the form named by the second
+   word of its UCD.
+2. The time of a value is the time member of its group (the one marked `meta.main` if there are several).
+3. Array columns in one group are paired element by element.
+4. A signal-to-noise ratio is not an error. The error MAY be derived from it (value / ratio) only when the group has no
+   error member.
+5. The dependent variables of the table are the values of the `measure` groups. Columns in no `measure` group (e.g. a
+   background flux) are not dependent variables, whatever their unit.
+
+**Convert a flux in electrons per second into Jy (Gaia DR4, section 5.1).**
+
+1. In the `measure` group, the flux form `g_flux` (unit `'electron'.s**-1`) and the magnitude form `g_mag` are found.
+2. The flux's `PHOTCAL` group gives `zeroPointFlux` f0 = 1 e⁻/s, `referenceMagnitude` mR and `zeroPointType` Pogson.
+   PhotDM 1.1 (section 3.4.1) gives f = f0 · 10^(−(m − mR)/2.5), so the magnitude is m = mR − 2.5 log10(f / f0).
+3. The magnitude's `PHOTCAL` group gives `zeroPointFlux` in Jy (3328.164 Jy for G) with mR = 0, so the flux density is
+   F = 3328.164 · 10^(−m/2.5) Jy.
+4. The relative error is kept: σ_F / F = σ_f / f, with σ_f from the error member of the flux form.
+
+**Shift a time stamp to the middle of the exposure.**
+
+1. Take `TIMEPIXR` p of the time column, and the exposure E (column or `PARAM`).
+2. The middle of the exposure is t_mid = t + (0.5 − p) · E. For ATLAS (section 5.4): p = 0, E = 30 s, so 15 s are added.
+3. Without `TIMEPIXR`, the position is unknown; a client that assumes the middle should say so.
+
 ## 4 Compatibility with the Note
 
 - A file that follows the Note stays valid.
 - A file that uses this extension is read by a client that knows only the Note as before: the `PHOTCAL` groups, the
   `ref` attributes and `TIMESYS` are unchanged, and the new groups are ignored.
-- Existing files may carry the Note's UCD `phot.mag;arith.zp` on `zeroPointFlux`; readers SHOULD accept it.
+- Readers keep accepting the Note's UCD `phot.mag;arith.zp` on `zeroPointFlux` (section 3.3).
 
 ## 5 Serialisation examples
 
@@ -288,7 +350,7 @@ identifier is the one of the SVO Filter Profile Service.
 </GROUP>
 ```
 
-`SAP_BKG` is in no `measure` group, so it is not a dependent variable of the table (rule 6), although its unit is that
+`SAP_BKG` is in no `measure` group, so it is not a dependent variable of the table (section 3.5), although its unit is that
 of the fluxes.
 
 ### 5.4 ATLAS forced photometry (UC5)
@@ -350,3 +412,4 @@ Full entries and links: [references.md](../references.md).
 | 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter` | decisions, items 11, 12; [standards.md](../discussion/standards.md) |
 | 3.3 | Utypes compared without regard to letter case | decisions, item 8 |
 | 3.4 | `TIMEPIXR`; exposure time optional | decisions, items 13, 14 |
+| 3.5 | New: interpretation by clients (reader's guide) | — |
