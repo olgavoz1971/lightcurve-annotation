@@ -13,8 +13,13 @@ Light curves published by different archives can be read and compared by softwar
 column is and how the columns relate. The Note gives the basis for this: a calibration group (`PHOTCAL`) and the use of
 `TIMESYS`. The variety of light curves that archives publish suggests three extensions: stating which error, time and
 flags belong to which value; calibration terms that also cover fluxes in instrumental units; and the moment of the
-exposure to which a time stamp refers. We propose a coupling group, a completed calibration group, and a statement of
+exposure to which a time stamp refers. We propose a coupling group, an extended calibration group, and a statement of
 the time stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards.
+
+## Acknowledgments
+
+We would like to thank the authors of the Note, version 0.1, whose work this proposal builds on, and the authors of the
+Photometry Data Model, whose terms it reuses.
 
 ## Conformance-related definitions
 
@@ -30,8 +35,8 @@ this document is that a deterministic, rule-based script, reading only the metad
 recognise the role of each column, pair each value with its error, time and flags, convert between fluxes, magnitudes
 and calibrated units, and interpret the time stamps.
 
-The Note was meant as a minimal first step, and its authors left some topics for a wider discussion. The variety of
-light curves that archives publish shows where an extension would help:
+In its authors' words, the Note "can be taken as a test case of a more general purpose model", and they left some
+topics for a wider discussion. The variety of light curves that archives publish shows where an extension would help:
 
 - **Coupling.** The Note connects a column to its calibration; the association of a value with its error was left for
   "a larger context" (GitHub issue #9 of the Note). In a table with more than one value (several bands, several
@@ -42,14 +47,14 @@ light curves that archives publish shows where an extension would help:
   asinh, linear) and the reference magnitude, and it gives the zero-point flux a flux UCD. With these, fluxes in
   instrumental units, such as electrons per second, can also be calibrated from the metadata.
 - **Time stamp.** A time stamp may refer to the start, the middle or the end of the exposure, and archives differ in
-  this. The Note does not cover this yet.
+  this. This is outside the scope of the Note.
 
 We propose:
 
 1. **A coupling group** (`measure`): a `GROUP` that lists one value together with its errors, times and flags, each with
    its role stated on the `FIELDref`. It is separate from the calibration group: `PHOTCAL` says how a value is
    calibrated, `measure` says what belongs together.
-2. **A completed calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type and the
+2. **An extended calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type and the
    reference magnitude added, and zero points allowed in any flux unit. A flux in instrumental units (e.g. electrons
    per second) may then be connected to two `PHOTCAL` groups: a Pogson one, for magnitudes, and a linear one, for
    fluxes in Jy.
@@ -159,7 +164,7 @@ Constraints:
   `meta.main`, as the Note's own example does (`time.epoch;meta.main`, Note section 4.1).
 - A column **MAY** be a member of several `measure` groups, for one time or one flag shared by several values.
 
-### 3.3 Calibration: `PHOTCAL` completed
+### 3.3 Calibration: `PHOTCAL` extended
 
 Changes to the Note's `PARAM`s:
 
@@ -168,15 +173,14 @@ Changes to the Note's `PARAM`s:
   type of flux to the units" (section 3.4.1). A zero point for a flux column in instrumental units is given in the unit
   of that column, with a matching UCD (e.g. `phot.flux`).
 
-**On the UCD of the zero-point flux.** The Note gives `zeroPointFlux` the UCD `phot.mag;arith.zp`, and the providers
-that follow it write it so (ESA for Gaia DR4; GAVO and ARI for earlier Gaia releases). The utype of this `PARAM`,
-`photDM:PhotCal.zeroPoint.flux.value`, its unit (Jy) and its value describe a flux, while the first word of the UCD,
-which "is always what matters the most to describe a quantity" (UCD list 1.6, Appendix D.2), names a magnitude. A
-reader can then take the zero point for a magnitude. PhotDM 1.1 gives `phot.flux.density` for this utype in its
-Appendix C, and the SVO Filter Profile Service writes it so, although PhotDM's own 2MASS example (Appendix D.2) uses
-`phot.mag;arith.zp`: both UCDs occur even within PhotDM. We propose that writers use a flux UCD that matches the unit
-(`phot.flux.density`, optionally with `;arith.zp`), and that readers continue to accept `phot.mag;arith.zp` in files
-that follow the Note.
+**On the UCD of the zero-point flux.** The Note gives `zeroPointFlux` the UCD `phot.mag;arith.zp`, the UCD that PhotDM's
+own 2MASS example also uses (PhotDM 1.1, Appendix D.2), and the providers that follow the Note write it so (ESA for Gaia
+DR4; GAVO and ARI for earlier Gaia releases). In PhotDM 1.1 both UCDs occur: its Appendix C gives `phot.flux.density`
+for the utype of this `PARAM`, `photDM:PhotCal.zeroPoint.flux.value`, and the SVO Filter Profile Service writes it so.
+The utype, the unit (Jy) and the value describe a flux, and the first word of a UCD "is always what matters the most to
+describe a quantity" (UCD list 1.6, Appendix D.2). We therefore propose that writers use a flux UCD that matches the
+unit (`phot.flux.density`, optionally with `;arith.zp`), so that a reader does not take the zero point for a magnitude,
+and that readers continue to accept `phot.mag;arith.zp` in files that follow the Note.
 
 Further `PARAM`s from PhotDM 1.1 (section 3.4 and Appendix C). A client always needs the type of the zero point and
 the reference value, so it always applies them: when a `PARAM` is absent, the PhotDM default is implied. Writers MAY
@@ -229,7 +233,7 @@ The two routes give the same result: going through the magnitude, F = 3328.164 Â
 
 Consequences:
 
-- The flux column is connected to two `PHOTCAL` groups. The `ref` attribute of the Note holds one identifier only, so
+- The flux column is connected to two `PHOTCAL` groups. The VOTable `ref` attribute holds one identifier only, so
   both groups list the column by `FIELDref` (section 3.2).
 - A client chooses the group by its `zeroPointType`: `Pogson` for magnitudes, `LinearFlux` for physical fluxes.
 - Magnitude columns become optional. A provider may publish only the flux and its error; a client derives the

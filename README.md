@@ -18,7 +18,7 @@ The main points of the proposed extension:
 
 - **Coupling:** a VOTable GROUP that lists a value together with its errors, times and flags, each with an explicit
   role. The Note's link from a column to its calibration stays valid.
-- **Photometric calibration:** the calibration terms completed and aligned with the Photometry Data Model and with
+- **Photometric calibration:** the calibration terms extended and aligned with the Photometry Data Model and with
   current practice, so that, for example, fluxes in electrons per second, as Gaia publishes them, can be calibrated
   from the metadata alone.
 - **Time:** which moment of the exposure a time stamp refers to.
@@ -53,6 +53,7 @@ Each discussion document defines "the Note" at its top; the other short names ar
 | --- | --- |
 | [proposal/light-curve-annotation.md](proposal/light-curve-annotation.md) | The proposal: *Light curve annotation* (first draft) |
 | [references.md](references.md) | The standards and documents used, with versions and links |
+| [discussion/annotated-cases.md](discussion/annotated-cases.md) | All evidence cases annotated as the proposal describes, with what remains open |
 | [discussion/decisions.md](discussion/decisions.md) | Decisions behind the proposal, with their reasons and sources |
 | [discussion/standards.md](discussion/standards.md) | What the existing standards already give, and where they disagree |
 | [discussion/coupling-group.md](discussion/coupling-group.md) | Which columns belong together: alternatives |
