@@ -64,7 +64,8 @@ taken from files the archives publish (see [evidence](../evidence/README.md)).
 
 If the data are calibrated, a script obtains a physical flux (e.g. in Jy) from a magnitude, or from a flux in
 instrumental units. Gaia DR4 publishes fluxes in electrons per second and magnitudes in the Vega system; its `PHOTCAL`
-groups give a zero point in Jy only.
+groups give a zero point in Jy only. Gaia DR4 also gives magnitudes without errors; the error follows from the flux
+error, if the script knows that the magnitude was computed from that flux.
 
 ### UC2 Several bands in one table
 
@@ -234,6 +235,23 @@ on writers.
 3. The magnitude's `PHOTCAL` group gives `zeroPointFlux` in Jy (3328.164 Jy for G) with mR = 0, so the flux density is
    F = 3328.164 · 10^(−m/2.5) Jy.
 4. The relative error is kept: σ_F / F = σ_f / f, with σ_f from the error member of the flux value.
+
+**Derive a missing magnitude error (Gaia DR4, section 5.1).**
+
+1. `g_mag` has no error member. It is in the same `measure` group as `g_flux`, so it is the same measurement expressed
+   as a magnitude (section 3.2), and the error of the flux can be carried over.
+2. The flux value has an error member (`stat.error;phot.flux`) and a signal-to-noise ratio (`stat.snr;phot.flux`,
+   equal to f / σ_f).
+3. The magnitude's `PHOTCAL` group gives `zeroPointType` (`Pogson` when absent). To first order:
+   - `Pogson`: σ_m = (2.5 / ln 10) · σ_f / f ≈ 1.0857 · σ_f / f, or 1.0857 / SNR when only the ratio is given;
+   - `Asinh` (PhotDM 1.1, section 3.6.3): σ_m = (2.5 / ln 10) · σ_f / sqrt(f² + (2 b f0)²), with the zero-point flux f0
+     and the softening parameter b of the magnitude's `PHOTCAL` group, and f, σ_f expressed in the unit of f0 (if
+     needed, converted with the flux's own `PHOTCAL` group first);
+   - `LinearFlux`: the relative error carries over unchanged.
+4. The approximation holds when σ_f / f is small; for faint points the magnitude error is not symmetric. The client
+   should report that the error was derived, not published.
+5. Errors are carried over only between values of one group: different measurements (e.g. TESS `SAP_FLUX` and
+   `PDCSAP_FLUX`) do not share errors.
 
 **Shift a time stamp to the middle of the exposure.**
 
