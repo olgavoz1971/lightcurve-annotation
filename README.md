@@ -1,20 +1,28 @@
-# Light curve annotation in VOTable
+# Extending the light-curve annotation in VOTable
 
 **Status: work in progress, for discussion. This is not an IVOA document.**
 
-This repository collects use cases from real archives and proposals for annotating photometric time series in
-VOTable. The goal is that a deterministic, rule-based script can, from the metadata alone and without reading column names:
-
-- find the role of each column (value, error, time, quality flag, limit);
-- pair values with their errors, flags and times;
-- convert fluxes and magnitudes into calibrated values, so that archives can be compared;
-- interpret the time stamps.
-
-The starting point is the IVOA Note
+The IVOA Note
 [Time Series: Annotation of light curves in VOTable](https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/TimeSeries.pdf)
-(version 0.1, 2023-11-22). The annotation reuses existing IVOA standards (VOTable, PhotDM, Meas, UCD, VOUnits) and
-FITS where possible. Anything new is marked and justified. Every rule in the discussion notes is labelled either with
-the document it comes from or as our own pattern.
+(version 0.1, 2023) gives a light curve its photometric calibration. It does not say which columns belong together. A
+program still has to guess from column names which error belongs to which flux, which time to which band, and whether
+a magnitude is a measurement or a limit. With tables such as Gaia DR4 epoch photometry, where one calibration group
+holds several fluxes, errors and times, these guesses fail.
+
+We propose an extension of the Note so that a deterministic, rule-based script can read a light curve from its
+metadata alone: recognise the role of each column, pair values with their errors, times and flags, convert fluxes and
+magnitudes to calibrated values to compare archives, and interpret the time stamps.
+
+The main points:
+
+- **Coupling:** a VOTable GROUP that lists a value together with its errors, times and flags, each with an explicit
+  role. The Note's link from a column to its calibration stays valid.
+- **Photometric calibration:** the calibration terms completed and aligned with the Photometry Data Model and with
+  current practice.
+- **Time:** which moment of the exposure a time stamp refers to.
+
+Terms are reused from existing standards (VOTable, PhotDM, Meas, UCD, VOUnits, FITS); anything new is marked as our
+own pattern. The cases come from files the archives publish.
 
 ## Terms used in these documents
 
