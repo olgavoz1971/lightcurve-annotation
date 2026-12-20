@@ -19,7 +19,8 @@ The main points of the proposed extension:
 - **Coupling:** a VOTable GROUP that lists a value together with its errors, times and flags, each with an explicit
   role. The Note's link from a column to its calibration stays valid.
 - **Photometric calibration:** the calibration terms completed and aligned with the Photometry Data Model and with
-  current practice.
+  current practice, so that, for example, fluxes in electrons per second, as Gaia publishes them, can be calibrated
+  from the metadata alone.
 - **Time:** which moment of the exposure a time stamp refers to.
 
 Terms are reused from existing standards (VOTable, PhotDM, Meas, UCD, VOUnits, FITS); anything new is marked as our

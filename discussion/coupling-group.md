@@ -200,6 +200,7 @@ error, magnitude and time. These are different concepts, and mixing them causes 
   <FIELDref ref="af_flux"            ucd="phot.flux"/>
   <FIELDref ref="af_flux_error"      ucd="stat.error;phot.flux"/>
   <FIELDref ref="af_flux_over_error" ucd="stat.snr;phot.flux"/>
+  <FIELDref ref="af_mag"             ucd="phot.mag"/>
   <FIELDref ref="af_obs_time"        ucd="time.epoch"/>
   <FIELDref ref="ccd_acq_flags"      ucd="meta.code.qual"/>
 </GROUP>
@@ -207,6 +208,7 @@ error, magnitude and time. These are different concepts, and mixing them causes 
   <FIELDref ref="sm_flux"            ucd="phot.flux"/>
   <FIELDref ref="sm_flux_error"      ucd="stat.error;phot.flux"/>
   <FIELDref ref="sm_flux_over_error" ucd="stat.snr;phot.flux"/>
+  <FIELDref ref="sm_mag"             ucd="phot.mag"/>
   <FIELDref ref="sm_obs_time"        ucd="time.epoch"/>
   <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>
 </GROUP>
@@ -216,14 +218,16 @@ The PHOTCAL group is ESA's, unchanged; only the two measure groups are added. ES
 that knows only the Note sees the same PHOTCAL group as before. The calibration is stated once, and coupling is a
 separate concept in a separate group. The cost is one new group name, which is our own pattern.
 
-Not shown in the measure groups: `sm_mag` and `af_mag` (a second value for the same measurement, open question 3).
-The `af_*` columns are arrays, paired element by element (rule 6). The two flag columns, per CCD and per transit,
-and their collision with rule 3 are open question 6.
+`sm_mag` and `af_mag` are a second form of the flux (rule 2, open question 3). The `af_*` columns are arrays, paired
+element by element (rule 6). The two flag columns, per CCD and per transit, and their collision with rule 3 are open
+question 6.
 
 Rules [ours]:
 
 1. Every FIELDref in a measure group carries its role (§6 for the vocabulary).
-2. Exactly one member has the role "value"; it is connected to a PHOTCAL group.
+2. A group holds one measurement: one value, or several forms of the same value (a flux and the magnitude derived from
+   it, `phot.flux…` and `phot.mag…`). Each form is connected to a PHOTCAL group. An error belongs to the form named by
+   its second UCD word (`stat.error;phot.flux`, `stat.error;phot.mag`).
 3. Each other role occurs at most once per group (following SSA 1.1 §2.11 and Meas [meas.003]). Exception, time:
    several time members are allowed when they differ in role (`time.epoch`, `time.start`, `time.end`) or in the TIMESYS
    they reference (the same instant in several time scales). One of them may be marked as the main one with
@@ -351,8 +355,10 @@ calibration.
 1. **Group name:** `measure` (Meas 1.0 class `Measure`), `measurement` (the term GAVO uses in its MIVOT annotation of Gaia DR2
    light curves, `ivoa:Measurement`, §3), or something else? Does the group also get a `utype`?
 2. **Role attribute and words:** B1 (UCD) or B2 (utype), §6.
-3. **A magnitude computed from a flux** (Gaia `sm_mag` from `sm_flux`): its own group with the same error, or a second
-   value in the flux group? Meas has one value per Measure, so its own group fits better.
+3. **Several forms of one value** (Gaia `sm_flux` and `sm_mag`). By rule 2 they share one coupling group, because they
+   are one measurement. The coupling group says only *what belongs together*; *how the forms relate* is said by their
+   PHOTCAL groups and nowhere else. One concept per group keeps the annotation clear and every statement in one place.
+   Is this separation agreed, or should a group also be allowed to state the relation of its forms?
 4. **Kind of error.** ASAS-3: a frame-average error instead of a per-star error. ASAS-SN `sub_ref`: a per-exposure
    error plus a reference term shared by all rows of one reference image. `stat.error.sys` (Meas `Error.sysError`) is the
    nearest existing word for the shared term; for the frame average it is doubtful. Is the description enough?
