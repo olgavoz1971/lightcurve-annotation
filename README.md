@@ -2,18 +2,19 @@
 
 **Status: work in progress, for discussion. This is not an IVOA document.**
 
-The IVOA Note
+## Motivation
+
+This work started from a practical task: building a client that finds light curves of one object in many archives.
+Going through about twenty archives, I found that their light curves are very varied, and that much of this variety
+cannot be described with the IVOA Note
 [Time Series: Annotation of light curves in VOTable](https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/TimeSeries.pdf)
-(version 0.1, 2023) gives a light curve its photometric calibration. It does not say which columns belong together. A
-program still has to guess from column names which error belongs to which flux, which time to which band, and whether
-a magnitude is a measurement or a limit. With tables such as Gaia DR4 epoch photometry, where one calibration group
-holds several fluxes, errors and times, these guesses fail.
+(version 0.1, 2023) as it stands.
 
-We propose an extension of the Note so that a deterministic, rule-based script can read a light curve from its
-metadata alone: recognise the role of each column, pair values with their errors, times and flags, convert fluxes and
-magnitudes to calibrated values to compare archives, and interpret the time stamps.
+The annotation, as I understand it, is needed so that a script, reading only the metadata and never the column names,
+can recognise the role of each column, pair each value with its error, time and flags, convert between fluxes,
+magnitudes and calibrated units, and so compare light curves from different archives.
 
-The main points:
+The main points of the proposed extension:
 
 - **Coupling:** a VOTable GROUP that lists a value together with its errors, times and flags, each with an explicit
   role. The Note's link from a column to its calibration stays valid.
