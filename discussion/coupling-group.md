@@ -155,22 +155,13 @@ belong to `sm_flux` and which to `af_flux`; only the name prefixes say that, and
 </GROUP>
 ```
 
-This version follows the Note's own intention: the PHOTCAL group collects the columns that share a photometric
-calibration (the FIELDs "MUST reference the group", §3.1; "Clients can use any such column as a dependent variable",
-§3.2). Adding roles to the FIELDrefs extends this without any new element, and ESA's file is already close to it.
+This follows the Note's intention: the PHOTCAL group collects the columns that share a calibration (§3.1, §3.2), and
+roles on the FIELDrefs extend it without any new element.
 
-What we do not like is that one group then does two jobs: it states a calibration, and it couples a value with its
-error, magnitude and time. These are different concepts, and mixing them causes problems:
+But one group then does two jobs, calibration and coupling, and these are different concepts.
 
-- **One calibration, several values** (here SM and AF). The calibration has to be written twice, and a script cannot
-  tell one calibration written twice from two calibrations that happen to be equal.
-- **Time inside a calibration group.** The time column must be in the group to be coupled, but by §3.2 any column in
-  PHOTCAL can be used as a dependent variable, so a script following the Note may take `sm_obs_time` as a photometric
-  value. Time already has its own mechanism in the Note, TIMESYS.
-- **Values with no photometric calibration.** Normalised fluxes have no zero point, and neither do relative or
-  detrended light curves (TESS QLP `KSPSAP_FLUX`, TARS `FLUX`). For these there is no PHOTCAL group to put the roles
-  in, unless an empty one is written, which claims a calibration that does not exist. The same holds for any
-  non-photometric time series.
+Where one calibration serves several values, as SM and AF here, it must be written twice, as above, and a script cannot
+tell one calibration written twice from two calibrations that happen to be equal.
 
 ### B. A separate coupling group with explicit roles (preferred)
 
