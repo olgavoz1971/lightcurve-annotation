@@ -18,7 +18,9 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
    VegaMag, ABMag, STMag; Appendix C gives the default "VegaMag". The SVO Filter Profile Service writes `Vega`
    ([evidence/svo_fps_2MASS.H_20261220.vot](../evidence/svo_fps_2MASS.H_20261220.vot)).
 6. **UTypes:** PhotDM 1.1 Appendix C (the UType table of the REC) is the source. Readers compare utypes without regard
-   to letter case. VOTable 1.5 §4.6: utypes are opaque strings, case-folded only where a standard says so. In use are
+   to letter case. VOTable 1.5 §4.6: utypes are opaque strings, case-folded only where a standard says so. SSA 1.1 §2.11
+   is such a standard: "Both UTYPEs and UCDs are case-insensitive, and case should be ignored when comparing string
+   values for equality." In use are
    `PhotDM:`, `photDM:`, `photdm:`, and also differences inside the name (SVO: `photdm:PhotCal.ZeroPoint.type`;
    Appendix C: `photdm:PhotCal.zeroPoint.type`).
 7. **The UCD and the utype of a PARAM must describe the same quantity. To be highlighted.** The first word of a UCD is
@@ -76,3 +78,14 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
     VOTable says (§4.9; §9.1: "The FIELDref and PARAMref elements may have a utype and ucd attribute") and what the Note
     says (§3.1: FIELDs "MUST reference the group using the VOTable ref attribute"), including where they disagree.
     Alternatives: [coupling-group.md](coupling-group.md).
+14. **Background from the Note's own history** (<https://github.com/ivoa/TimeSeries>, issues of 2020):
+    - #9: the association of a value with its error was deferred, "a discussion on this topic would need a larger
+      context". Our answer: [coupling-group.md](coupling-group.md), §2.
+    - #5: the origin of filter metadata (archive or curator) was deferred for the same reason. This is our case of a
+      zero point added by the publisher.
+    - #8: reserved PARAM names were preferred over utypes: "when you define two ways to express the same thing, in the
+      end both won't work reliably".
+    - #36: a controlled vocabulary for the magnitude system was asked for and not done (item 5).
+    - #4: a new VOTable element (FILTERSYS) found "no consensus". Hence no new elements or attributes here either.
+    - #6: one table with a filter column (calibration per row) is still open ([coupling-group.md](coupling-group.md),
+      open question 8).

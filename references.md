@@ -31,7 +31,16 @@ Versions as used in the discussion (checked 2026-12-19/20). Section numbers in t
 | Definition of the Flexible Image Transport System (FITS) | 4.0 | <https://fits.gsfc.nasa.gov/standard40/fits_standard40aa-le.pdf> |
 | Rots et al. 2015, Representations of time coordinates in FITS | A&A 574, A36 | <https://doi.org/10.1051/0004-6361/201424653> |
 
-## Earlier IVOA work, still to be read
+## Earlier IVOA work on time series
+
+| Document | Version | Link |
+| --- | --- | --- |
+| Source and discussion of the light-curve Note (issues and pull requests, 2020) | repository; the 2023 text equals the May 2020 text plus one author | <https://github.com/ivoa/TimeSeries> |
+| TimeSeries Discovery and Access, DAL procedure | draft, 2021 | <https://github.com/ivoa/TimeSeriesDiscoveryAndAccess> |
+| ObsCore Metadata Extension for Time Properties | DM WG draft, last change 2025-04-28 | <https://github.com/ivoa-std/ObscoreTimeExtension> |
+
+Still to be read (IVOA wiki, not reachable on 2026-12-20):
 
 - TimeSeriesUtypes, InterOp November 2018, TDIG: <https://wiki.ivoa.net/internal/IVOA/InterOpNov2018TDIG/TimeSeriesUtypes.pdf>
-- Time Series Note, 2020 draft: <https://wiki.ivoa.net/internal/IVOA/TimeSeries2020/TimeSeries.pdf>
+- IVOA TimeSeries data modeling and representation, version 1.0, Nebot et al., June 2018, internal draft:
+  <https://wiki.ivoa.net/internal/IVOA/TimeSeries/TSSerializationNote.pdf>
