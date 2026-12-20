@@ -136,15 +136,15 @@ refer to the versions in [references.md](../references.md).
     `zeroPointFlux` (for Gaia G about 1.8 × 10^10 e⁻/s for magnitude 0), but such a number is unfamiliar to researchers.
     Gaia publishes its zero point as the magnitude of 1 e⁻/s; so `zeroPointFlux` = 1 e⁻/s and `referenceMagnitude` =
     the published value. (Proposal, section 3.3.)
-22. **Gaia DR4 zero point: the released value.** G = 25.6273 (passbands v3.5; arXiv:2612.05482 v2, section 2), which
-    the DR4 papers say "should be used by users post-release" (arXiv:2612.03531 v1, section 2.1). The archive
-    magnitudes were computed with the processing value 25.6237 (v3.4), 0.0036 mag different; the proposal says so,
-    because a flux and its magnitude can be checked against each other only if each states its calibration. ESA's page
-    on the DR4 passbands gives the offsets, not the zero points.
+22. **Gaia DR4 zero point in the examples: the value used for the archive.** G = 25.6237, the zero point the Gaia team
+    used to convert the archive fluxes into magnitudes (arXiv:2612.03531 v1, section 2.1). With it, `g_flux` and `g_mag`
+    agree through the `Pogson` group, so they are rightly one measurement in one `measure` group. The examples show how
+    the annotation works; they do not calibrate Gaia data, so the later released value (25.6273, passbands v3.5) is not
+    discussed in the proposal. (An earlier draft of 2026-12-20 used 25.6273; changed the same day.)
 23. **Two calibrations for one flux.** A flux in instrumental units may be connected to a `Pogson` group (to
     magnitudes) and a `LinearFlux` group (to Jy, PhotDM 1.1 section 3.7). For Gaia G: f0 = 3328.164 Jy (ESA's value)
-    and mR = 1.78205 × 10^10 e⁻/s = 10^(0.4 · 25.6273) (derived by us). This form was chosen over the single factor
-    (f0 = 1.8676 × 10^-7 Jy, mR = 1) because the two numbers change independently: a new Jy calibration changes only
+    and mR = 1.77615 × 10^10 e⁻/s = 10^(0.4 · 25.6237) (derived by us). This form was chosen over the single factor
+    (f0 = 1.8738 × 10^-7 Jy, mR = 1) because the two numbers change independently: a new Jy calibration changes only
     f0, a new magnitude zero point only mR. Six significant digits in mR add about 3 × 10^-7 relative error, far below
     the zero point's own precision. Both routes give the same Jy value, and magnitude columns become optional.
     PhotDM describes linear zero points for radio, far-infrared and X-ray; using them for optical instrumental fluxes
