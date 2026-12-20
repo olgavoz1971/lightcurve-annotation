@@ -1,20 +1,26 @@
 # Which columns belong together: the coupling group
 
-Discussion note. Every rule is labelled **[doc]** (from a cited document) or **[ours]** (our pattern). Versions:
-[references.md](../references.md).
+Discussion note. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
+(Nebot et al.; dated 2020-05-05 on its title page, published 2023-11-22,
+<https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/>). It is the document this work extends.
+The Note puts the calibration of one band into a GROUP named `PHOTCAL`; each magnitude or flux column points to it
+with its `ref` attribute (the Note §3.1). Every rule below is labelled **[doc]** (from a cited document) or **[ours]**
+(our pattern). Other abbreviations are explained in the [README](../README.md#terms-used-in-these-documents);
+versions and links are in [references.md](../references.md).
 
 ## 1. What a script must learn
 
 For each measured value: its error(s), its time, its quality flag(s), its limit (if any), and its calibration. It must
-learn this without reading names, also for data like these:
+learn this without reading names, also for data like these (column names as the providers publish them; excerpts in
+[evidence/](../evidence/README.md)):
 
 | # | Data | Difficulty |
 | --- | --- | --- |
-| 1 | MMT-9: magnitude in white light (`Mag`), magnitude corrected to V (`MagCalib`), one error (`Magerr`) for both | one error serves two values with different calibrations |
-| 2 | ASAS-SN V3: `flux`, `flux_err` (mJy), `mag`, `mag_err`, `limit` (mag), `quality` (bits), `detected` (0/1); a difference flux and a total flux share the error of the difference image, the limit and the quality when both are published in one table | limit, quality and error serve two fluxes; in `mag`, a non-detection holds the limit ("detected: magnitude; not detected: 5-sigma limit") |
-| 3 | Gaia DR4 epoch photometry per CCD: `sm_flux`, `sm_flux_error`, `sm_flux_over_error`, `sm_mag`, `sm_obs_time`, and the same five `af_*` as arrays of up to 9; all ten in one calibration group; flag columns `transit_acq_flags`, `ccd_acq_flags` (array), … with `meta.code.qual` | two values of each kind in one calibration; two time columns; arrays; flags per transit and per CCD |
+| 1 | MMT-9: magnitude in white light (`Mag`), magnitude corrected to V (`MagCalib`; the archive states "MagCalib = Mag + (B-V)*ColorTerm"), one error (`Magerr`) for both | one error serves two values with different calibrations |
+| 2 | ASAS-SN V3: `flux`, `flux_err` (mJy), `mag`, `mag_err`, `limit` (mag), `quality` (bits), `detected` (0/1); the service publishes the difference flux (`sub`) and the reference-added flux (`sub_ref`) as separate products; **[ours, hypothetical]** if both were published in one table, they would share the error of the difference image, the limit and the quality | limit, quality and error serve two fluxes; in `mag`, a non-detection holds the limit ("detected: magnitude; not detected: 5-sigma limit") |
+| 3 | Gaia DR4 epoch photometry per CCD: `sm_flux`, `sm_flux_error`, `sm_flux_over_error`, `sm_mag`, `sm_obs_time`, and the same five `af_*` as arrays of up to 9; all ten listed by FIELDref, without roles, in one PHOTCAL group (the FIELDs carry no `ref` to it); flag columns `transit_acq_flags`, `ccd_acq_flags` (array), … with `meta.code.qual` | two values of each kind in one calibration; two time columns; arrays; flags per transit and per CCD |
 | 4 | AAVSO: `mag`, `uncert`, `fainterThan` (0/1), `band` | the limit is in the value column, marked by a flag; the band changes from row to row |
-| 5 | ASAS-3: `MAG_x`, `ERR_x` for five apertures; "ERR_x are not individual photometric errors, but average for the frame" | which kind of error |
+| 5 | ASAS-3: `MAG_0`…`MAG_4` and `MER_0`…`MER_4` for five apertures (data file); the help page calls the errors `ERR_x`: "ERR_x are not individual photometric errors, but average for the frame" | which kind of error |
 
 ## 2. Why this belongs in a light-curve annotation now
 
@@ -53,9 +59,16 @@ So this is not a new topic: it makes explicit, and repairs, a rule the Note alre
   time; `meta.code.qual` quality flag; `meta.code.error` "Limit uncertainty error flag"; `phot.mag;stat.max` upper limit.
   Meas 1.0 terms: `Measure`, `Error.statError`, `Error.sysError`, `Bounds1D`; [meas.003] at most one statistical and one
   systematic error per value.
-- **Practice** (not a standard): DaCHS already writes a role on the reference, `<FIELDref ref="phot"
-  utype="adhoc:location"/>`, inside its photcal group. `adhoc:location` is not explained in the DaCHS reference manual;
-  we take it to mark the dependent variable.
+- **Practice** (not a standard), from files the providers publish ([evidence/](../evidence/README.md)):
+  - GAVO, Gaia DR2 light curves: the FIELD has `ref="phot_def"` **and** the photcal group lists it,
+    `<FIELDref ref="phot" utype="adhoc:location"/>`. Both directions at once, and a role-like utype on the FIELDref.
+    The meaning of `adhoc:location` is not documented; we read it as "the column this calibration is for".
+    The same file carries a MIVOT block with `dmtype="ivoa:Measurement"`, `dmrole="value" ref="flux"` and
+    `dmrole="statError" ref="flux_error"`: an explicit value–error pairing, by the same publisher.
+  - ESA, Gaia DR4 epoch photometry per CCD: the PHOTCAL group lists ten columns by plain `FIELDref` (flux, error,
+    signal-to-noise ratio, magnitude and time for two kinds of CCD), without roles; the FIELDs carry no `ref`.
+  - ARI Heidelberg, Gaia DR3 light curves: PHOTCAL-like groups with `utype="timeseries:PhotometryPoint"` (a term from
+    the January 2020 draft of the Note).
 
 ## 4. `ref` and `FIELDref`: both, adding up
 
@@ -106,6 +119,8 @@ Rules [ours]:
 4. Only the value is calibrated. Its error is converted with the value's calibration, so the error need not be in a
    PHOTCAL group.
 5. A column may be a member of several groups (a shared error, flag or time).
+   A signal-to-noise member (`stat.snr`) is not an error; a reader may derive the error from it (`value / snr`) only
+   when no error member is given.
 6. Array columns in one group are paired element by element.
 7. Readers: a FIELDref without a role may fall back to the FIELD's UCD, and say so (lenient reading of older files).
 
@@ -168,7 +183,7 @@ Examples below write the role as a UCD on the FIELDref (option B1 in §6); with 
 
 Two flag columns (per transit and per CCD) for one value collide with rule 3; see open question 6.
 
-**Case 5, ASAS-3:** `<FIELDref ref="err_2" ucd="stat.error.sys;phot.mag"/>`? A frame-average error is not the error of
+**Case 5, ASAS-3:** `<FIELDref ref="mer_2" ucd="stat.error.sys;phot.mag"/>`? A frame-average error is not the error of
 this star, but whether it is "systematic" in the Meas sense is doubtful (open question 4).
 
 Cost of B: one new group name. Readers that know only the Note ignore the new group and lose nothing they have today.
@@ -192,8 +207,8 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
 | | B1: `ucd` on the FIELDref | B2: `utype` on the FIELDref |
 | --- | --- | --- |
 | Vocabulary | UCD list 1.6, an existing controlled vocabulary | Meas 1.0 terms (e.g. `…Measure`, `…Error.statError`); needs an agreed prefix and list |
-| Precedent | VOTable §9.1 allows it; a role is often the column's UCD repeated | VOTable §9.1; DaCHS `utype="adhoc:location"`; SSA §2.11 (utypes unique within a group) |
-| Weakness | UCDs describe quantities, not roles: "value" is not a UCD word, it is inferred from `phot.*` | new strings; three model prefixes already in use for photometry (PhotDM, `timeseries:`, `adhoc:`) |
+| Precedent | VOTable §9.1 allows it | VOTable §9.1; GAVO `utype="adhoc:location"` (§3); SSA §2.11 (utypes unique within a group) |
+| Weakness | UCDs describe quantities, not roles: "value" is not a UCD word, it is inferred from `phot.*` | new strings; three prefixes already in published files for photometry (PhotDM; `timeseries:` at ARI; `adhoc:` at GAVO, §3) |
 | Case rule | case-insensitive (SSA §2.11) | case-insensitive (SSA §2.11) |
 
 ## 7. Comparison
@@ -210,8 +225,8 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
 
 ## 8. Open questions
 
-1. **Group name:** `measure` (Meas 1.0 class `Measure`), `measurement` (the term GAVO uses in its MIVOT annotation,
-   `ivoa:Measurement`), or something else? Does the group also get a `utype`?
+1. **Group name:** `measure` (Meas 1.0 class `Measure`), `measurement` (the term GAVO uses in its MIVOT annotation of Gaia DR2
+   light curves, `ivoa:Measurement`, §3), or something else? Does the group also get a `utype`?
 2. **Role attribute and words:** B1 (UCD) or B2 (utype), §6.
 3. **A magnitude computed from a flux** (Gaia `sm_mag` from `sm_flux`): its own group with the same error, or a second
    value in the flux group? Meas has one value per Measure, so its own group fits better.

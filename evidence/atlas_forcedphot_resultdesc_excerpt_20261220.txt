@@ -1,0 +1,2 @@
+EXCERPT (HTML tags removed) from https://fallingstar-data.com/forcedphot/resultdesc/, 2026-12-20:
+MJD  Modified Julian date of the start of the exposure (all exposures are 30s).  Not corrected to Solar System barycentre .  

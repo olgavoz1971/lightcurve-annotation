@@ -1,0 +1,2 @@
+# EXCERPT: header line only of the VSX delimited answer (rows hold observer names and are left out)
+JD@@@mag@@@uncert@@@band@@@by@@@comCode@@@compStar1@@@compStar2@@@charts@@@comment@@@transformed@@@airmass@@@val@@@cmag@@@kmag@@@starName@@@obsAffil@@@mtype@@@adsRef@@@digitizer@@@credit@@@obsID@@@fainterThan@@@obsType@@@software@@@obsName@@@obsCountry

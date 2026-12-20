@@ -1,0 +1,61 @@
+# EXCERPT: first 60 lines of the archive answer (unchanged); full answer 936 lines
+# The All Sky Automated Survey Data
+# gp@astrouw.edu.pl
+#
+# ################   DESCRIPTION   ###############
+# The ASAS Photometric Catalog is maintained separately for each
+# observed field, so for some stars independent 'datasets' of
+# measurements are available. Their mean magnitudes may slightly differ.
+#
+# In each 'dataset' (starting with #dataset=0,1,2,...):
+# 'desig' is ASAS designation (they may differ (by 1) at the last
+# digit of the RA & DEC fields
+# 'cra', 'cdec' are initial Catalog coordinates
+# 'ndata' is number of points in each dataset
+# 'cmag_*',  'cmer_*' are reference magnitude & dispersion for each aperture
+# 'nskip_*' is number of data points skipped when calculating 'cmag' & 'cmer'
+# 'ra', 'dec', 'mag', 'mer' are coordinates, magnitude and dispersion
+# calculated directly from the data
+#
+# Each data row consists of the following fields:
+# -  HJD-2450000
+# -  magnitudes (one for each aperture)
+# -  frame errors describing average photometric quality of the frame (for each aperture)
+# -  frame number
+# -  grade :
+#    A - best data, no 29.999 (not measured) indication
+#    B - mean data, no 29.999 (not measured) indication
+#    C - A and B with 29.999 (not measured) indication
+#    D - worst data, probably useless
+#
+# ######### LIGHT CURVE BEGINS NEXT LINE ###########
+#ndata= 1
+#dataset= 1 ; 1 F0045-48_091
+#desig= 013725-4540.7
+#cra=    1.623661  01:37:25.2
+#cdec= -45.678247 -45:40:41.7
+#class= 0
+#cmag_0=  9.251
+#cmer_0=  0.000
+#nskip_0= 0
+#cmag_1=  9.234
+#cmer_1=  0.000
+#nskip_1= 0
+#cmag_2=  9.253
+#cmer_2=  0.000
+#nskip_2= 0
+#cmag_3=  9.265
+#cmer_3=  0.000
+#nskip_3= 0
+#cmag_4=  9.274
+#cmer_4=  0.000
+#nskip_4= 0
+#ra=    1.623661  01:37:25.2
+#dec= -45.678247 -45:40:41.7
+#     HJD      MAG_3  MAG_0  MAG_1  MAG_2  MAG_4    MER_3 MER_0 MER_1 MER_2 MER_4 GRADE FRAME
+   2521.77412  9.266  9.252  9.234  9.253  9.274    0.035 0.042 0.039 0.033 0.035  A 18454
+#ndata= 528
+#dataset= 2 ; 1 F0130-48_092
+#desig= 013725-4540.7
+#cra=    1.623620  01:37:25.0
+#cdec= -45.677897 -45:40:40.4

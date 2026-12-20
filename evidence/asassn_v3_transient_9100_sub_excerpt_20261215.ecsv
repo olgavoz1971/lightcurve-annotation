@@ -1,0 +1,64 @@
+# %ECSV 1.0
+# ---
+# delimiter: ','
+# datatype:
+# - {"name": "bjd", "datatype": "float64", "unit": "d", "description": "BJD_TDB at mid-exposure"}
+# - {"name": "jd", "datatype": "float64", "unit": "d", "description": "JD (UTC) at mid-exposure"}
+# - {"name": "curve", "datatype": "uint16", "description": "index into header.curves (field, band, aperture)"}
+# - {"name": "field", "datatype": "string", "description": "field of this curve"}
+# - {"name": "band", "datatype": "string", "description": "band of this curve"}
+# - {"name": "aperture", "datatype": "float32", "unit": "pix", "description": "aperture radius of this curve"}
+# - {"name": "flux", "datatype": "float64", "unit": "mJy", "description": "flux density"}
+# - {"name": "flux_err", "datatype": "float64", "unit": "mJy", "description": "flux density error"}
+# - {"name": "mag", "datatype": "float64", "unit": "mag", "description": "detected: magnitude; not detected: 5-sigma limit if one exists, else 99.999+zp (test 'detected' and 'limit', not 'mag')"}
+# - {"name": "mag_err", "datatype": "float64", "unit": "mag", "description": "magnitude error; 99.999 when not detected"}
+# - {"name": "limit", "datatype": "float64", "unit": "mag", "description": "5-sigma limiting magnitude; NaN if none"}
+# - {"name": "quality", "datatype": "uint16", "description": "Q5 quality bits (see /v3/flags)"}
+# - {"name": "good_image", "datatype": "int16"}
+# - {"name": "detected", "datatype": "uint8", "description": "1 = detected (> 5 sigma), 0 = not detected"}
+# - {"name": "camera", "datatype": "string", "description": "camera (dictionary 'camera')"}
+# - {"name": "image_num", "datatype": "uint32", "description": "image number; image name = camera + %06d"}
+# - {"name": "reference_index", "datatype": "int32", "description": "Index into header.reference_fluxes; -1 when no calibrated reference is available"}
+# meta:
+#   citation: "Please cite the Sky Patrol V3 paper (Shappee et al., in prep.), Kochanek et al. (2017) and Shappee et al. (2014), and give release 01cde388aeaa3acf (serve_id 759705e6228a4532). See https://asassn-v3.ifa.hawaii.edu/docs/citation.html"
+#   references: [{"id": "skypatrol-v3", "label": "Sky Patrol V3", "text": "Shappee, B. J., Kochanek, C. S., Stanek, K. Z., et al., in prep., \"ASAS-SN Sky Patrol V1.5 and V3: Recalibrated On-Demand Photometry and 100+ Million Static Light-Curves for Stars and Solar System Objects\""}, {"id": "kochanek2017", "label": "Kochanek et al. 2017", "text": "Kochanek, C. S., et al. 2017, PASP, 129, 104502", "doi": "10.1088/1538-3873/aa80d9", "bibcode": "2017PASP..129j4502K"}, {"id": "shappee2014", "label": "Shappee et al. 2014", "text": "Shappee, B. J., et al. 2014, ApJ, 788, 48", "doi": "10.1088/0004-637X/788/1/48", "bibcode": "2014ApJ...788...48S"}]
+#   acknowledgement: "ASAS-SN is supported by the Gordon and Betty Moore Foundation through grants GBMF5490 and GBMF10501, by the Alfred P. Sloan Foundation through grants G-2021-14192 and G-2026-79678, and by the U.S. National Science Foundation through grant AST-2407205."
+#   bibtex: |-
+#     @UNPUBLISHED{Shappee2026SkyPatrolV3,
+#       author  = {{Shappee}, B.~J. and {Kochanek}, C.~S. and {Stanek}, K.~Z. and others},
+#       title   = "{ASAS-SN Sky Patrol V1.5 and V3: Recalibrated On-Demand Photometry and 100+ Million
+#                  Static Light-Curves for Stars and Solar System Objects}",
+#       note    = {in preparation}, year = 2026
+#     }
+#     @ARTICLE{2017PASP..129j4502K,
+#       author  = {{Kochanek}, C.~S. and {Shappee}, B.~J. and {Stanek}, K.~Z. and others},
+#       title   = "{The All-Sky Automated Survey for Supernovae (ASAS-SN) Light Curve Server v1.0}",
+#       journal = {PASP}, year = 2017, volume = {129}, pages = {104502},
+#       doi     = {10.1088/1538-3873/aa80d9}, eprint = {1706.07060}
+#     }
+#     @ARTICLE{2014ApJ...788...48S,
+#       author  = {{Shappee}, B.~J. and {Prieto}, J.~L. and {Grupe}, D. and {Kochanek}, C.~S. and
+#                  {Stanek}, K.~Z. and others},
+#       title   = "{The Man behind the Curtain: X-Rays Drive the UV through NIR Variability
+#                  in the 2013 Active Galactic Nucleus Outburst in NGC 2617}",
+#       journal = {ApJ}, year = 2014, volume = {788}, pages = {48},
+#       doi     = {10.1088/0004-637X/788/1/48}, eprint = {1310.2241}
+#     }
+#   kind: "star_lc"
+#   dataset: "transients"
+#   release_id: "01cde388aeaa3acf78f36cdbd6911fa64dac5a03a00188b9462cae00f2f43ad8"
+#   object: {"id": 9100, "name": "AT 2025abao", "ra": 9.702325, "dec": 40.7691, "tier": "A", "kind": "transient", "transient_id": 9100, "transient_meta": {"id": 9100, "display_name": "MASTER OT J003848.65+404607.5", "discovery_name": "MASTER OT J003848.65+404607.5", "tns_name": "AT 2025abao", "classification": "LRN", "tns_url": "https://www.wis-tns.org/object/2025abao", "ra": 9.702325, "dec": 40.7691, "ztf_ids": [], "tier": "A", "default_aperture": 1.5, "discovery_jd": 2460968.31958, "discovery_date": "2025-10-19", "discovery_source": "TNS", "discovery_mag": 17.3, "discovery_filter": "Other-", "redshift": 0.0, "events": [{"kind": "discovery", "jd_utc": 2460968.31958, "source": "TNS"}], "discovery_credit": "MASTER", "discovery_credit_url": "https://www.wis-tns.org/object/2025abao/discovery-cert"}, "events": [{"kind": "discovery", "jd_utc": 2460968.31958, "source": "TNS"}]}
+#   serve_id: "759705e6228a4532"
+#   release_sha256: "01cde388aeaa3acf78f36cdbd6911fa64dac5a03a00188b9462cae00f2f43ad8"
+#   selection: {"product": "sub", "aperture": 1.5, "exclude_quality": 0, "uncertainty": "epoch", "error_model": "subtraction-reference-1"}
+#   quality: {"quality_namespace": "Q5-stored", "default_quality_mask": 23, "quality_bits": [{"bit": 0, "name": "BAD_PIXEL_APERTURE", "short": "BAD", "group": "stored"}, {"bit": 1, "name": "SATURATED_APERTURE", "short": "SAT", "group": "stored"}, {"bit": 2, "name": "IMAGE_NOT_GOOD", "short": "NOT GOOD", "group": "stored"}, {"bit": 3, "name": "SUBTRACTION_FAILED", "short": "NO SUB", "group": "stored"}, {"bit": 4, "name": "NEGATIVE_PIXEL", "short": "NEG", "group": "stored"}, {"bit": 5, "name": "SKY_FALLBACK", "short": "SKY", "group": "stored"}]}
+#   provenance: {"quality_version": "Q5 stored bits 0\u20135", "flux_unit": "mJy", "flux_err": "Per-exposure uncertainty; shared reference term omitted.", "reference_error": "Aperture count noise, shared by rows with the same reference_index (mJy)."}
+#   curves: [{"field": "F0042+42_0868", "band": "V", "aperture": 1.5, "count": 1531}, {"field": "F0042+42_0868", "band": "g", "aperture": 1.5, "count": 4116}]
+#   live: {"status": "merged", "layer": "class-transient-subtracted", "version": "class-tsub.e57ff8afbb5e012f4cfb0ce5292fd1a4ea77254513bdfe3e20b774edc19c3d98", "coverage": "complete", "rows": 60, "replaced": 0, "withdrawn": 0, "images": ["br879760", "br879761", "br879762", "br880274", "br880275", "br880276", "br881920", "br881921", "br881922", "cB397662", "cB397663", "cB397664", "cB398474", "cB398475", "cB398476", "cB398800", "cB398801", "cB398802", "cB399213", "cB399214", "cB399215", "cB399330", "cB399331", "cB399332", "cB399903", "cB399904", "cB399905", "cB400385", "cB400386", "cB400387", "cB401494", "cB401495", "cB401496", "cB402092", "cB402093", "cB402094", "cB402545", "cB402546", "cB402547", "cB403086", "cB403087", "cB403088", "cB403706", "cB403707", "cB403708", "cB404251", "cB404252", "cB404253", "cB404828", "cB404829", "cB404830", "cB406598", "cB406599", "cB406600", "cB407230", "cB407231", "cB407232", "cB407808", "cB407809", "cB407810"], "note": "Rows whose image is listed in live.images come from the live subtraction pipeline and are preliminary; the next release replaces them. Pin a serve ID (/v3/r/<serve_id>/...) for the reproducible release alone. serve_id and the citation refer to that release.", "first_bjd": 2461363.8941214685}
+#   reference_fluxes: [{"field": "F0042+42_0868", "camera": "bb", "band": "V", "aperture": 1.5, "reference_id": "0aac9b92e1ffda8d5493b5ec", "flux_mjy": 0.6000041535371954, "flux_err_mjy": 0.06578305617844679}, {"field": "F0042+42_0868", "camera": "br", "band": "g", "aperture": 1.5, "reference_id": "7e2b5fd1b3b662878a95b8db", "flux_mjy": 0.375846600299647, "flux_err_mjy": 0.04073918212167574}, {"field": "F0042+42_0868", "camera": "bB", "band": "g", "aperture": 1.5, "reference_id": "dbba006dd71dc3e657daff33", "flux_mjy": 0.4499936383927901, "flux_err_mjy": 0.03969719183744386}, {"field": "F0042+42_0868", "camera": "cB", "band": "g", "aperture": 1.5, "reference_id": "22e9bac3e9b0ad7d094c21f8", "flux_mjy": 0.4251264881748436, "flux_err_mjy": 0.040684648189757304}]
+#   n: 5647
+# schema: astropy-2.0
+bjd,jd,curve,field,band,aperture,flux,flux_err,mag,mag_err,limit,quality,good_image,detected,camera,image_num,reference_index
+2456221.8848091313,2456221.8792381654,0,F0042+42_0868,V,1.5,0.09383674369678807,0.06994991510497901,nan,nan,17.60038841431503,0,1,0,bb,20495,0
+2456223.893679779,2456223.8881185823,0,F0042+42_0868,V,1.5,0.0082590140314599,0.11285429685044987,nan,nan,17.08106114568936,4,0,0,bb,20930,0
+2456226.876745941,2456226.871209954,0,F0042+42_0868,V,1.5,-0.11884946725194528,0.11645825820166161,nan,nan,17.046930667849534,0,1,0,bb,25648,0

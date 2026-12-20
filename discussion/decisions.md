@@ -1,6 +1,10 @@
 # Positions reached so far
 
-Positions for discussion, not final decisions. Section numbers refer to the versions in [references.md](../references.md).
+Positions for discussion, not final decisions. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
+(Nebot et al.; dated 2020-05-05 on its title page, published 2023-11-22,
+<https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/>). It is the document this work extends.
+Other abbreviations are explained in the [README](../README.md#terms-used-in-these-documents). Section numbers
+refer to the versions in [references.md](../references.md).
 
 ## Working rules
 
@@ -70,11 +74,12 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
       the FITS default 0.5: many existing light curves do not use the middle.
     - Placement: a small GROUP around the time column with `<PARAM name="TIMEPIXR">`, following the pattern of VOTable
       1.5 §4.9 (a PARAM in a GROUP describes the FIELDs it references: the radio frequency example).
-    - Example: ASAS-3. The archive gives an HJD and does not say which moment. Comparison with SuperWASP shows the start
-      of the 180 s exposure, 90 s from the middle.
+    - Example: ASAS-3. The archive gives an HJD and does not say which moment. **[ours]** Our timing comparison with
+      SuperWASP indicates the start of the 180 s exposure, 90 s from the middle.
     - Evidence of variety: ATLAS forced photometry, "Modified Julian date of the start of the exposure (all exposures
       are 30s)" (<https://fallingstar-data.com/forcedphot/resultdesc/>); ASAS-SN V3, "BJD_TDB at mid-exposure" (file
-      header); SuperWASP, column `TMID`; FITS 4.0 Table 35 on `DATE-OBS`: "Keyword value was not restricted to mean the
+      header); SuperWASP, column `TMID` (provider's name); NGTS: the release says only "HJD (UTC)", the middle is
+      **[ours]**, inferred from MJD-OBS and MJD-END in the original file headers; FITS 4.0 Table 35 on `DATE-OBS`: "Keyword value was not restricted to mean the
       start time of an observation, and has historically also been used to indicate some form of mean observing date
       and time."
 

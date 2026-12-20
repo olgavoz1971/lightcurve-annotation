@@ -1,0 +1,11 @@
+EXCERPT (HTML tags removed) from https://www.astrouw.edu.pl/asas/explanations.html, 2026-12-20:
+average quality of the frame.  A - for the best frames, B - for worse, 
+C for missing data. 
+- A and B grades are determined statistically, looking at distribution of ERR_x's 
+- also ERR_x are not individual photometric errors, but average for the frame.
+- due to flatfielding and PSF problems same stars may differ
+"Grades" at the end correspond to the average quality of the frame.
+A- for the best frames, B - for worse, C for missing data.
+Also ERR_x are not individual photometric errors, but average for the
+frame.
+

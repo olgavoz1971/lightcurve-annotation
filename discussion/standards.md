@@ -1,6 +1,11 @@
 # What the existing standards already give
 
-Working notes. Versions and links: [references.md](../references.md).
+Working notes. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
+(Nebot et al.; dated 2020-05-05 on its title page, published 2023-11-22,
+<https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/>). It is the document this work extends.
+Other abbreviations (PhotDM, Meas, UCD, utype, VO-DML, App. C) are explained in the
+[README](../README.md#terms-used-in-these-documents); versions and links are in [references.md](../references.md).
+"Our pattern" marks a use that no cited document prescribes.
 
 ## A. Coupling (value, error, time, flag)
 
@@ -11,12 +16,18 @@ Working notes. Versions and links: [references.md](../references.md).
 - **VOTable 1.5 schema**, complexTypes `FieldRef` and `ParamRef`: attributes `ref` (required), `ucd`, `utype`. §9.1:
   "The FIELDref and PARAMref elements may have a utype and ucd attribute." So a role can sit on the reference inside a
   group, without changing the FIELD. One FIELD can have different roles in different groups.
-- **VOTable 1.5 §4.10:** group names as "a simple naming convention" (`primaryKey`, `foreignKey`, `order`). The Note's
-  `name="PHOTCAL"` follows this pattern.
+- **VOTable 1.5 §4.10:** group names as "a simple naming convention" (`primaryKey`, `foreignKey`, `order`). The Note follows
+  this pattern: it puts the calibration of one band (filter, zero point, magnitude system) into a GROUP with
+  `name="PHOTCAL"` (the Note §3.1), and every magnitude or flux column points to that group with its `ref` attribute.
 - **Meas 1.0 §4.1–4.2, §5:** terms to borrow: `Measure` (a value with its errors), `Error.statError`,
   `Error.sysError`; uncertainty shapes `Symmetrical`, `Asymmetrical1D` (plus/minus), `Bounds1D` (loLimit/hiLimit).
   Requirement [meas.003]: "A value must not be associated with more than one each of statistical and systematic
   errors." Nothing forbids one error serving two values.
+- **A signal-to-noise ratio is not an error in Meas 1.0.** Its uncertainties are extents around the value, in the
+  value's unit (§5.1–5.2), and Meas has no relative-error type. UCD list 1.6 also separates `stat.snr` ("Signal to noise
+  ratio") from `stat.error`. So a value with `flux_error` and `flux_over_error` (Gaia DR4, "SM flux divided by its
+  error") has one statistical error, and [meas.003] holds. Treating the ratio as a member of the value's group, with
+  `error = value / snr`, is our pattern.
 - **Meas 1.0 §4.1.1:** the UCD of a Measure should name the bare quantity: "phot.mag" is preferred over
   "phot.mag;em.IR.J".
 - **UCD list 1.6:** `stat.error.sys` (systematic error) exists next to `stat.error`.
@@ -87,6 +98,6 @@ midpoint is in no document we found; it would be our pattern.
 - **Meas `Bounds1D`** (loLimit/hiLimit) is the model term for an interval. Both limits have multiplicity 1 (§5.6), so a
   one-sided limit does not fit it directly.
 - **VOTable 1.5 §4.7, VALUES/OPTION:** an OPTION has a `name` and a `value`, so it could list the meanings of flag values.
-  Our pattern: VOTable describes OPTION as a "special value", not as flag meanings.
+  Using OPTION for the meanings of flag values would be our pattern: VOTable describes OPTION as a "special value".
 - **VOTable 1.5 §4.8, INFO:** "explanations about choices made by the data processing system". Using it for "rows left
   out by the publisher" is our pattern; the names would need agreement.
