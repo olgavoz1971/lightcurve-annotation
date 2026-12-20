@@ -159,9 +159,14 @@ Constraints:
   a `FIELDref`; both ways are valid and add up.
 - An error belongs to the value whose UCD begins with the second word of the error's UCD: `stat.error;phot.flux` to the
   `phot.flux` member, `stat.error;phot.mag` to the `phot.mag` member.
-- Each other role **MUST NOT** occur more than once in a group, except time: several time members **MAY** be given when
-  they differ in role or in the `TIMESYS` they reference. One of them **MAY** be marked as the main one with
-  `meta.main`, as the Note's own example does (`time.epoch;meta.main`, Note section 4.1).
+- A group holds at most one flux member and at most one magnitude member. Each of them has at most one statistical
+  error, one systematic error and one signal-to-noise ratio, following Meas 1.0 [meas.003] for the errors.
+- Several time members **MAY** be given when they differ in role or in the `TIMESYS` they reference. One of them
+  **MAY** be marked as the main one with `meta.main`, as the Note's own example does (`time.epoch;meta.main`, Note
+  section 4.1).
+- Several quality flags **MAY** be given: providers often publish more than one flag for one measurement. A reader
+  keeps them all.
+- A reader ignores a member whose role is not in the table above.
 - A column **MAY** be a member of several `measure` groups, for one time or one flag shared by several values.
 
 ### 3.3 Calibration: `PHOTCAL` extended
@@ -370,8 +375,10 @@ Columns as published by ESA; the `TIMESYS` is ESA's. Shown for G; BP and RP foll
   <FIELDref ref="g_flux_over_error" ucd="stat.snr;phot.flux"/>
   <FIELDref ref="g_mag"             ucd="phot.mag"/>
   <FIELDref ref="g_obs_time"        ucd="time.epoch"/>
+  <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>   <!-- per transit: shared by the three bands -->
+  <FIELDref ref="transit_proc_flags" ucd="meta.code.qual"/>
 </GROUP>
-<!-- the same for bp_* and rp_* -->
+<!-- the same for bp_* and rp_*, with the same two flag columns -->
 ```
 
 A script reads: `g_flux` and `g_mag` are the flux value and the magnitude value of one measurement, with
@@ -391,6 +398,8 @@ ESA's `PHOTCAL` group for G (as in 5.1) stays as published. Two `measure` groups
   <FIELDref ref="sm_flux_over_error" ucd="stat.snr;phot.flux"/>
   <FIELDref ref="sm_mag"             ucd="phot.mag"/>
   <FIELDref ref="sm_obs_time"        ucd="time.epoch"/>
+  <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>   <!-- per transit: in both groups -->
+  <FIELDref ref="transit_proc_flags" ucd="meta.code.qual"/>
 </GROUP>
 <GROUP name="measure">   <!-- arrays: element i with element i -->
   <FIELDref ref="af_flux"            ucd="phot.flux"/>
@@ -398,8 +407,13 @@ ESA's `PHOTCAL` group for G (as in 5.1) stays as published. Two `measure` groups
   <FIELDref ref="af_flux_over_error" ucd="stat.snr;phot.flux"/>
   <FIELDref ref="af_mag"             ucd="phot.mag"/>
   <FIELDref ref="af_obs_time"        ucd="time.epoch"/>
+  <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>
+  <FIELDref ref="transit_proc_flags" ucd="meta.code.qual"/>
 </GROUP>
 ```
+
+The flags given per CCD (`ccd_acq_flags` and others, arrays) are left out: the file does not say which of their
+elements belong to the sky mapper and which to the astrometric field.
 
 ### 5.3 TESS SPOC light curve (UC4, UC5)
 
@@ -488,12 +502,11 @@ filter identifier; it refers to Tonry et al. (2018a) for the passbands.
 1. The name of the coupling group (`measure`, from the Meas 1.0 class `Measure`, or `measurement`), and whether it gets
    a `utype`.
 2. Roles as UCDs on the `FIELDref` (section 3.2) or as utypes built from Meas 1.0 terms.
-3. More than one quality flag of one kind for one value (e.g. Gaia: per transit and per CCD).
-4. A value column that holds a limit in some rows, marked by a flag.
-5. The kind of an error that is not a per-measurement statistical error (e.g. a frame average, or a term shared by many
+3. A value column that holds a limit in some rows, marked by a flag.
+4. The kind of an error that is not a per-measurement statistical error (e.g. a frame average, or a term shared by many
    rows).
-6. The name of the `TIMEPIXR` group, and the UCD and utype of its `PARAM`.
-7. A calibration that changes from row to row (a filter column), kept open by the Note (GitHub issue #6).
+5. The name of the `TIMEPIXR` group, and the UCD and utype of its `PARAM`.
+6. A calibration that changes from row to row (a filter column), kept open by the Note (GitHub issue #6).
 
 ## References
 
@@ -521,7 +534,7 @@ Full entries and links: [references.md](../references.md).
 
 | Section | Difference | Justification |
 | --- | --- | --- |
-| 3.2 | New `measure` group with roles on `FIELDref`; one measurement per group | [coupling-group.md](../discussion/coupling-group.md); [decisions.md](../discussion/decisions.md), items 17, 18 |
+| 3.2 | New `measure` group with roles on `FIELDref`; one measurement per group | [coupling-group.md](../discussion/coupling-group.md); [decisions.md](../discussion/decisions.md), items 17, 18, 26 |
 | 3.2 | A column connected to `PHOTCAL` by `ref` or `FIELDref` | coupling-group.md, §4 |
 | 3.3 | `zeroPointFlux` UCD `phot.flux.density`; any flux unit; readers keep accepting `phot.mag;arith.zp` | decisions, items 9, 10, 20 |
 | 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter`; PhotDM defaults always applied | decisions, items 11, 12, 19, 21; [standards.md](../discussion/standards.md) |

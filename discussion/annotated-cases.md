@@ -70,12 +70,8 @@ Coupling:
 
 Fits. Each time is coupled with its own band, which `TIMESYS` alone cannot say.
 
-Open:
-
-- Two transit-level flags of the same kind (`meta.code.qual`) in one group: the proposal allows each role once (open
-  issue 3).
-
-The CCD-level flags are left out here.
+The two transit-level flags are shared by the three groups; the proposal allows several flags for one value. The
+CCD-level flags are left out: the file does not say which of their elements belong to which band.
 
 ## 2. Gaia DR4 epoch photometry per CCD
 
@@ -114,11 +110,8 @@ flags:
 Fits. Which error, magnitude and time belong to `sm_flux` and which to `af_flux` is now in the metadata, not only in
 the name prefixes.
 
-Open:
-
-- Several flags of one kind, as in case 1 (open issue 3).
-
-The CCD-level flags are left out here.
+The transit-level flags are in both groups. The CCD-level flags are left out: the file does not say which of their
+elements belong to the sky mapper and which to the astrometric field.
 
 ## 3. TESS SPOC light curves (2-min and full-frame images)
 
@@ -280,7 +273,7 @@ Remarks:
 - "If the flux is negative, then a magnitude is still quoted and denoted with a negative sign." A client deriving `m`
   from `uJy` follows the formula only for positive fluxes; the sign convention of `m` is ATLAS's own.
 - `mag5sig` is left out here, like the limit columns of other cases.
-- `F` changes from row to row in the result (open issue 7); one table per filter avoids it.
+- `F` changes from row to row in the result (open issue 6); one table per filter avoids it.
 - The page has a dated notice ("The c and o-band wallpaper was replaced at 2026-12-17 19:45 UTC"); it changes over
   time, so the evidence keeps its fetch date.
 
@@ -335,10 +328,10 @@ middle of the exposure in words, which the `TIMEPIXR` group states in the metada
 
 Open:
 
-- `mag` holds a limit in some rows, marked by `detected` (open issue 4). The `limit` column is left out here.
-- `band` changes from row to row (open issue 7); one table per band avoids it.
-- The calibration of `counts` is the per-row `zp`: a calibration that changes from row to row (open issue 7).
-- The reference error of `sub_ref` is a term shared by many rows, stored outside the columns (open issues 5 and 7).
+- `mag` holds a limit in some rows, marked by `detected` (open issue 3). The `limit` column is left out here.
+- `band` changes from row to row (open issue 6); one table per band avoids it.
+- The calibration of `counts` is the per-row `zp`: a calibration that changes from row to row (open issue 6).
+- The reference error of `sub_ref` is a term shared by many rows, stored outside the columns (open issues 4 and 6).
 - `ut_date` has no time system of its own in the file; it is left out of the groups.
 - The `PHOTCAL` groups of `flux` and `mag` are not shown: the file states the unit (mJy) and the band, but not the
   magnitude system or the zero-point flux.
@@ -361,9 +354,9 @@ Fits, for the value, its error and its time.
 
 Open:
 
-- `fainterThan` marks rows in which `mag` is a limit (open issue 4). VizieR uses `meta.code.error` for such flags
+- `fainterThan` marks rows in which `mag` is a limit (open issue 3). VizieR uses `meta.code.error` for such flags
   ([standards.md](standards.md), D); the proposal's role table has no role for it yet.
-- `band` changes from row to row (open issue 7).
+- `band` changes from row to row (open issue 6).
 - The time scale of `JD` is not stated in the header line.
 
 ## 9. ASAS-3
@@ -379,7 +372,7 @@ average for the frame". A star may have several datasets (fields), each a table 
 
 <GROUP name="measure">
   <FIELDref ref="MAG_0" ucd="phot.mag"/>
-  <FIELDref ref="MER_0" ucd="stat.error;phot.mag"/>   <!-- a frame average: open issue 5 -->
+  <FIELDref ref="MER_0" ucd="stat.error;phot.mag"/>   <!-- a frame average: open issue 4 -->
   <FIELDref ref="HJD"   ucd="time.epoch"/>
   <FIELDref ref="GRADE" ucd="meta.code.qual"/>
 </GROUP>
@@ -390,7 +383,7 @@ Fits. One time and one grade shared by five measurements.
 
 Open:
 
-- The kind of error (open issue 5): the frame average is written as a statistical error here, which it is not quite.
+- The kind of error (open issue 4): the frame average is written as a statistical error here, which it is not quite.
 - The time scale of the HJD is not stated, and neither is the position of the time stamp within the exposure. Our own
   timing comparison suggests the start ([decisions.md](decisions.md), item 14), but that is not a provider statement,
   so no `TIMEPIXR` is given.
@@ -430,15 +423,15 @@ Open:
 
 | Case | Coupling fits | Open |
 | --- | --- | --- |
-| 1 Gaia DR4 epoch | yes | several flags of one kind (3) |
-| 2 Gaia DR4 per CCD | yes | several flags of one kind (3) |
+| 1 Gaia DR4 epoch | yes | — |
+| 2 Gaia DR4 per CCD | yes | — |
 | 3 TESS SPOC | yes | — |
 | 4 TESS QLP | yes | whether the one error column holds for all apertures (provider) |
 | 5 TESS TARS | yes | — |
-| 6 ATLAS | yes | filter per row (7); no filter identifier on the page |
-| 7 ASAS-SN V3 | yes | limit in the value column (4); band and zero point per row (7); shared reference error (5, 7) |
-| 8 AAVSO | yes | limit flag (4); band per row (7) |
-| 9 ASAS-3 | yes | kind of error (5) |
+| 6 ATLAS | yes | filter per row (6); no filter identifier on the page |
+| 7 ASAS-SN V3 | yes | limit in the value column (3); band and zero point per row (6); shared reference error (4, 6) |
+| 8 AAVSO | yes | limit flag (3); band per row (6) |
+| 9 ASAS-3 | yes | kind of error (4) |
 | 10 MMT-9 | yes | — |
 
 The `measure` group fits every case: no case needs a new element or a new kind of group. What remains open is already

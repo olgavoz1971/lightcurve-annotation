@@ -201,7 +201,8 @@ tell one calibration written twice from two calibrations that happen to be equal
   <FIELDref ref="af_flux_over_error" ucd="stat.snr;phot.flux"/>
   <FIELDref ref="af_mag"             ucd="phot.mag"/>
   <FIELDref ref="af_obs_time"        ucd="time.epoch"/>
-  <FIELDref ref="ccd_acq_flags"      ucd="meta.code.qual"/>
+  <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>   <!-- per transit: in both groups -->
+  <FIELDref ref="transit_proc_flags" ucd="meta.code.qual"/>
 </GROUP>
 <GROUP name="measure">
   <FIELDref ref="sm_flux"            ucd="phot.flux"/>
@@ -210,10 +211,13 @@ tell one calibration written twice from two calibrations that happen to be equal
   <FIELDref ref="sm_mag"             ucd="phot.mag"/>
   <FIELDref ref="sm_obs_time"        ucd="time.epoch"/>
   <FIELDref ref="transit_acq_flags"  ucd="meta.code.qual"/>
+  <FIELDref ref="transit_proc_flags" ucd="meta.code.qual"/>
 </GROUP>
 ```
 
-ESA's PHOTCAL group stays unchanged; only the two measure groups are added. Calibration and coupling are separate
+ESA's PHOTCAL group stays unchanged; only the two measure groups are added. The flags given per transit are in both
+groups; the flags given per CCD are left out, because the file does not say which of their elements belong to the sky
+mapper and which to the astrometric field. Calibration and coupling are separate
 concepts, each in its own group.
 
 This approach also fits all our other cases (§1, cases 2–6). They will be annotated this way in a separate document.
@@ -282,8 +286,9 @@ finds no columns there. It also mixes calibration and coupling again.
 5. **A value column that holds a limit in some rows** (ASAS-SN `mag`, AAVSO `mag` with `fainterThan`): the group can say
    "this flag belongs to this value", but no document says "flag value 1 = this row is a limit". `meta.code.error`
    covers both limit and uncertainty flags in VizieR ([standards.md](standards.md), D).
-6. **Several flags of one kind for one value** (Gaia: per transit and per CCD): allow more than one `meta.code.qual`
-   member, as an exception to the "each role at most once" constraint (proposal, section 3.2)?
+6. **Several flags for one value** (Gaia: two flags per transit). Settled in the proposal (section 3.2): several
+   quality flags may be given, and a reader keeps them all. The limit of one per role (Meas 1.0 [meas.003]) concerns
+   errors, not flags.
 7. **Time in the measure group.** The proposal (section 3.2) allows several time members when they differ in role or in
    `TIMESYS`, with `meta.main` for the main one; this needs agreement. The proposal keeps `TIMEPIXR` in a separate group
    around the time column (section 3.4), because with several time members a `PARAM` in the measure group would not say

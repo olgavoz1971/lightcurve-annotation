@@ -158,3 +158,13 @@ refer to the versions in [references.md](../references.md).
 25. **A time system that the provider does not name is `UNKNOWN`.** ATLAS says only that its MJD is "not corrected to
     Solar System barycentre"; both `refposition` and `timescale` are `UNKNOWN` (values of the IVOA vocabularies cited
     by VOTable 1.5). (Proposal, section 5.4.)
+26. **Several quality flags per measurement.** A `measure` group may hold several quality flags; a reader keeps them
+    all. Providers often publish more than one flag for one measurement (Gaia DR4: `transit_acq_flags` and
+    `transit_proc_flags`; ASAS-SN: `quality` and `detected`); packing them into one integer, as TESS does with
+    `QUALITY`, is a provider's choice. The limit of one per role stays for the value and what describes its
+    uncertainty: at most one flux member and one magnitude member, each with at most one statistical error, one
+    systematic error (Meas 1.0 [meas.003]) and one signal-to-noise ratio. Several times stay allowed when they differ
+    in role or in `TIMESYS`. A reader ignores a member whose role is not in the role table, so that later roles do not
+    break older readers. Flags given per transit are members of every group of that transit; flags given per CCD in
+    arrays whose elements the file does not assign are left out. (Proposal, sections 3.2 and 5; the former open issue 3
+    is removed, and the later issues are renumbered.)
