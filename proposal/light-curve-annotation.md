@@ -14,7 +14,9 @@ column is and how the columns relate. The Note defines a calibration group (`PHO
 Real light curves show three gaps: which error, time and flags belong to which value is not stated; the calibration
 terms are incomplete and cannot describe fluxes in instrumental units; and the moment of the exposure to which a time
 stamp refers is not stated. We propose a coupling group, a completed calibration group, and a statement of the time
-stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards.
+stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards. With the
+completed calibration, a flux in instrumental units may carry two calibrations at once, one to magnitudes and one,
+linear, to physical units, so that magnitude columns become optional.
 
 ## Conformance-related definitions
 
@@ -47,7 +49,9 @@ We propose:
    its role stated on the `FIELDref`. It is separate from the calibration group: `PHOTCAL` says how a value is
    calibrated, `measure` says what belongs together.
 2. **A completed calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type and the
-   reference magnitude added, and zero points allowed in any flux unit.
+   reference magnitude added, and zero points allowed in any flux unit. A flux in instrumental units (e.g. electrons
+   per second) may then be connected to two `PHOTCAL` groups: a Pogson one, for magnitudes, and a linear one, for
+   fluxes in Jy.
 3. **The time stamp position**: `TIMEPIXR`, taken from FITS, stating where in the exposure a time stamp lies.
 
 Nothing here needs a new VOTable element or attribute, and files that follow the Note stay valid (section 4).
@@ -173,22 +177,68 @@ Appendix C, and the SVO Filter Profile Service writes it so, although PhotDM's o
 (`phot.flux.density`, optionally with `;arith.zp`), and that readers continue to accept `phot.mag;arith.zp` in files
 that follow the Note.
 
-New OPTIONAL `PARAM`s, from PhotDM 1.1 (section 3.4 and Appendix C); when absent, the PhotDM defaults apply:
+Further `PARAM`s from PhotDM 1.1 (section 3.4 and Appendix C). A client always needs the type of the zero point and
+the reference value, so it always applies them: when a `PARAM` is absent, the PhotDM default is implied. Writers MAY
+omit a `PARAM` whose value is the default. The softening parameter has no usable default and MUST be given for `Asinh`.
 
-| `name` | `ucd` | `utype` | value |
+| `name` | `ucd` | `utype` | value; default when absent |
 | --- | --- | --- | --- |
-| `zeroPointType` | `meta.code` | `photDM:PhotCal.zeroPoint.type` | `Pogson` (default), `Asinh` or `LinearFlux`; readers also accept PhotDM's integers 0, 1, 2 |
-| `referenceMagnitude` | `phot.mag` | `photDM:PhotCal.zeroPoint.referenceMagnitude.value` | the magnitude the zero-point flux produces, `unit="mag"`; default 0 |
-| `softeningParameter` | `phot.calib` | `photDM:AsinhZeroPoint.softeningParameter` | for `Asinh` only |
+| `zeroPointType` | `meta.code` | `photDM:PhotCal.zeroPoint.type` | `Pogson`, `Asinh` or `LinearFlux`; default `Pogson` |
+| `referenceMagnitude` | `phot.mag` (for `LinearFlux`: the UCD of the value column) | `photDM:PhotCal.zeroPoint.referenceMagnitude.value` | the reference value, `unit="mag"` (for `LinearFlux`: the unit of the value column); default 0 (for `LinearFlux`: 1) |
+| `softeningParameter` | `phot.calib` | `photDM:AsinhZeroPoint.softeningParameter` | for `Asinh`; no default |
 
 Utypes are compared without regard to letter case (SSA 1.1, section 2.11).
 
-**Why a reference magnitude.** Technically, `referenceMagnitude` can be left out and the whole zero point put into
-`zeroPointFlux`: for Gaia, the flux in electrons per second that gives magnitude 0, a number of order 10^10. Such a
-number would look strange and be inconvenient for researchers. Gaia publishes its zero point as a magnitude, the
-magnitude of a flux of 1 electron per second, and that is the number researchers know and should recognise in the file.
-A flux in instrumental units therefore gets its own `PHOTCAL` group, with `zeroPointFlux` = 1 in the unit of the column
-and `referenceMagnitude` = the published zero point (section 5.1).
+**On the zero-point type as a word.** PhotDM 1.1 defines the type as an integer (section 3.4.4, Table 2: 0 Pogson,
+1 Asinh, 2 LinearFlux; Appendix C: `int`, default 0). The words are the names of PhotDM's zero-point classes, and
+PhotDM's own MIVOT example writes `"Pogson"` as a string; so does the SVO Filter Profile Service. We propose the word,
+which explains itself in the file. Readers SHOULD also accept the integers.
+
+**Note on the reference magnitude.** `referenceMagnitude` could be left at 0 and the whole zero point put into
+`zeroPointFlux`: for Gaia G, the flux in electrons per second that gives magnitude 0, a number of order 10^10. Such a
+number is unfamiliar to researchers. Gaia publishes its zero point as a magnitude, the magnitude of a flux of 1 electron
+per second, and that number should be recognisable in the file. A flux in electrons per second therefore gets a
+`PHOTCAL` group with `zeroPointFlux` = 1 in the unit of the column and `referenceMagnitude` = the published zero point:
+for Gaia DR4 G, 25.6273 (the released value, passbands v3.5; arXiv:2612.05482). The magnitudes in the Gaia DR4 archive
+were computed with the processing zero point 25.6237 (passbands v3.4; arXiv:2612.03531, section 2.1), 0.0036 mag
+different. A flux and its magnitude in one `measure` group can be checked against each other only if each states its
+own calibration.
+
+For `LinearFlux`, PhotDM uses the same attribute for "the measurement of reference" (section 3.7). The
+`referenceMagnitude` `PARAM` then holds no magnitude but a value in the unit of the column it calibrates. For a flux in
+electrons per second: `ucd="phot.flux"`, `unit="'electron'.s**-1"`, and its value is the measurement that corresponds
+to `zeroPointFlux`.
+
+#### Two calibrations for one flux
+
+A flux in instrumental units can be calibrated in two ways, both with PhotDM terms only:
+
+- a `Pogson` zero point converts it to magnitudes (m = mR − 2.5 log10(f / f0); for Gaia G, f0 = 1 e⁻/s and
+  mR = 25.6273, as above);
+- a `LinearFlux` zero point converts it directly to a flux in Jy: F = f0 · m / mR (PhotDM 1.1, section 3.7), where m is
+  the flux in electrons per second, f0 a flux in Jy and mR the measurement in electrons per second that corresponds to
+  it.
+
+For Gaia DR4 G, the linear zero point is f0 = 3328.164 Jy (ESA's zero-point flux for G) with mR = 1.78205 × 10^10 e⁻/s,
+the G flux of a star of G = 0, 10^(0.4 · 25.6273) (derived by us from ESA's zero point). The two numbers are
+independent: when a new Jy calibration appears, only f0 changes; when the magnitude zero point changes, only mR.
+Written with six significant digits, mR adds a rounding error of about 3 × 10^-7, far below the precision of the zero
+point itself (10^-4 mag).
+
+The two routes give the same result: going through the magnitude, F = 3328.164 · 10^(−0.4 · (25.6273 − 2.5 log10 f))
+= 3328.164 · f / 10^(0.4 · 25.6273), which is the linear conversion. The linear group states this factor once.
+
+Consequences:
+
+- The flux column is connected to two `PHOTCAL` groups. The `ref` attribute of the Note holds one identifier only, so
+  both groups list the column by `FIELDref` (section 3.2).
+- A client chooses the group by its `zeroPointType`: `Pogson` for magnitudes, `LinearFlux` for physical fluxes.
+- Magnitude columns become optional. A provider may publish only the flux and its error; a client derives the
+  magnitude and its error from the `Pogson` group, and the flux in Jy from the `LinearFlux` group, where the relative
+  error is unchanged.
+
+PhotDM describes linear zero points as "commonly used in Radio, Far Infrared and X-ray spectral ranges" for "relative
+linear flux measurements". Using them for instrumental fluxes in the optical extends their use, not their meaning.
 
 ### 3.4 Time stamp position
 
@@ -229,12 +279,12 @@ on writers.
 
 **Convert a flux in electrons per second into Jy (Gaia DR4, section 5.1).**
 
-1. In the `measure` group, the flux value `g_flux` (unit `'electron'.s**-1`) and the magnitude value `g_mag` are found.
-2. The flux's `PHOTCAL` group gives `zeroPointFlux` f0 = 1 e⁻/s, `referenceMagnitude` mR and `zeroPointType` Pogson.
-   PhotDM 1.1 (section 3.4.1) gives f = f0 · 10^(−(m − mR)/2.5), so the magnitude is m = mR − 2.5 log10(f / f0).
-3. The magnitude's `PHOTCAL` group gives `zeroPointFlux` in Jy (3328.164 Jy for G) with mR = 0, so the flux density is
-   F = 3328.164 · 10^(−m/2.5) Jy.
-4. The relative error is kept: σ_F / F = σ_f / f, with σ_f from the error member of the flux value.
+1. In the `measure` group, the flux value `g_flux` (unit `'electron'.s**-1`) is found.
+2. Among the `PHOTCAL` groups of `g_flux`, the one with `zeroPointType` = `LinearFlux` gives f0 = 3328.164 Jy and
+   mR = 1.78205 × 10^10 e⁻/s. The flux density is F = f0 · f / mR (PhotDM 1.1, section 3.7).
+3. The relative error is kept: σ_F / F = σ_f / f, with σ_f from the error member of the flux value.
+4. Check, through the magnitude: the `Pogson` group of `g_flux` gives m = 25.6273 − 2.5 log10(f / 1 e⁻/s), and the
+   magnitude's own `PHOTCAL` group gives F = 3328.164 · 10^(−m/2.5) Jy, the same value.
 
 **Derive a missing magnitude error (Gaia DR4, section 5.1).**
 
@@ -294,8 +344,19 @@ Columns as published by ESA; the `TIMESYS` is ESA's. Shown for G; BP and RP foll
   <FIELDref ref="g_flux"/>
   <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="GAIA/GAIA4.G"/>
   <PARAM name="zeroPointFlux" ucd="phot.flux" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="'electron'.s**-1" value="1"/>
-  <PARAM name="referenceMagnitude" ucd="phot.mag" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="float" unit="mag" value="[G zero point, Gaia DR4 documentation]"/>
+  <PARAM name="referenceMagnitude" ucd="phot.mag" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="float" unit="mag" value="25.6273"/>
   <PARAM name="zeroPointType" ucd="meta.code" utype="photDM:PhotCal.zeroPoint.type" datatype="char" arraysize="*" value="Pogson"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
+</GROUP>
+
+<!-- linear calibration of the same flux, directly to Jy -->
+<GROUP name="PHOTCAL" ID="phot_sys-G-lin" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>Gaia G filter, DR4: flux in electrons per second to Jy</DESCRIPTION>
+  <FIELDref ref="g_flux"/>
+  <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="GAIA/GAIA4.G"/>
+  <PARAM name="zeroPointType" ucd="meta.code" utype="photDM:PhotCal.zeroPoint.type" datatype="char" arraysize="*" value="LinearFlux"/>
+  <PARAM name="zeroPointFlux" ucd="phot.flux.density" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="double" unit="Jy" value="3328.164"/>
+  <PARAM name="referenceMagnitude" ucd="phot.flux" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="double" unit="'electron'.s**-1" value="1.78205e10"/>
   <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
 </GROUP>
 
@@ -311,8 +372,10 @@ Columns as published by ESA; the `TIMESYS` is ESA's. Shown for G; BP and RP foll
 ```
 
 A script reads: `g_flux` and `g_mag` are the flux value and the magnitude value of one measurement, with
-`g_flux_error` as the error of the flux and `g_obs_time` as the time. The flux converts to a Vega magnitude with its own
-`PHOTCAL` group, and the magnitude to Jy with the other.
+`g_flux_error` as the error of the flux and `g_obs_time` as the time. `g_flux` has two calibrations: the `Pogson` group
+converts it to a Vega magnitude, the `LinearFlux` group directly to Jy (section 3.3). The value 1.78205 × 10^10 e⁻/s is
+10^(0.4 · 25.6273), derived by us from ESA's zero point. Without the `g_mag` column, the file would lose no
+information.
 
 ### 5.2 Gaia DR4 per-CCD photometry (UC3)
 
@@ -419,6 +482,12 @@ does not name the time scale.
 - The UCD1+ controlled vocabulary, version 1.6, IVOA Endorsed Note 2024-12-18.
 - Simple Spectral Access Protocol, version 1.1, IVOA Recommendation 2012-02-10.
 - Definition of the Flexible Image Transport System (FITS), version 4.0, 2018.
+- *Gaia Data Release 4: Physical properties of small Solar System bodies from G, BP, and RP
+  photometry*, arXiv:2612.05482 (v2), section 2 (released zero points, passbands v3.5).
+- *Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in
+  Space and Time*, arXiv:2612.03531 (v1), section 2.1 (processing zero points, passbands v3.4).
+- ESA, *Gaia DR4 passbands*, <https://www.cosmos.esa.int/web/gaia/dr4-passbands> (updated 2026-12-18): archive
+  magnitude offsets for passbands v3.5.
 - RFC 2119, Key words for use in RFCs to indicate requirement levels, 1997.
 
 Full entries and links: [references.md](../references.md).
@@ -433,4 +502,5 @@ Full entries and links: [references.md](../references.md).
 | 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter` | decisions, items 11, 12; [standards.md](../discussion/standards.md) |
 | 3.3 | Utypes compared without regard to letter case | decisions, item 8 |
 | 3.4 | `TIMEPIXR`; exposure time optional | decisions, items 13, 14 |
+| 3.3 | Two calibrations for one flux: `Pogson` and `LinearFlux` | PhotDM 1.1, sections 3.4–3.7 |
 | 3.5 | New: interpretation by clients (reader's guide) | — |
