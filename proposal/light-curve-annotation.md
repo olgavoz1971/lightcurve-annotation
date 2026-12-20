@@ -454,6 +454,15 @@ names neither the time scale nor the reference position, so both are `UNKNOWN`.
 ```xml
 <TIMESYS ID="atlas_mjd" refposition="UNKNOWN" timeorigin="MJD-origin" timescale="UNKNOWN"/>
 
+<!-- calibration of the magnitude, as ATLAS states it: m = -2.5*log10(uJy) + 23.9 -->
+<GROUP name="PHOTCAL" ID="phot_sys-ATLAS-o" ucd="phot" utype="PhotDM:PhotCal">
+  <FIELDref ref="m"/>
+  <PARAM name="zeroPointFlux" ucd="phot.flux.density" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="double" unit="uJy" value="1"/>
+  <PARAM name="referenceMagnitude" ucd="phot.mag" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="double" unit="mag" value="23.9"/>
+  <PARAM name="zeroPointType" ucd="meta.code" utype="photDM:PhotCal.zeroPoint.type" datatype="char" arraysize="*" value="Pogson"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="AB"/>
+</GROUP>
+
 <GROUP name="measure">
   <FIELDref ref="uJy"  ucd="phot.flux.density"/>
   <FIELDref ref="duJy" ucd="stat.error;phot.flux.density"/>
@@ -468,6 +477,11 @@ names neither the time scale nor the reference position, so both are `UNKNOWN`.
   <PARAM name="t_exptime" ucd="time.duration;obs.exposure" datatype="double" unit="s" value="30"/>
 </GROUP>
 ```
+
+The calibration is the one the ATLAS description gives: `m` is an "AB magnitude", and "An AB magnitude (m) and flux in
+microJanskys (uJy) are related simply by m = -2.5*log10(uJy) + 23.9"; it is written as a `Pogson` zero point in the unit
+of the flux, as for Gaia (section 3.3). `uJy` is already a flux density in a physical unit. The description gives no
+filter identifier; it refers to Tonry et al. (2018a) for the passbands.
 
 ## 6 Open issues
 
@@ -493,6 +507,10 @@ names neither the time scale nor the reference position, so both are `UNKNOWN`.
 - Definition of the Flexible Image Transport System (FITS), version 4.0, 2018.
 - *Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in
   Space and Time*, arXiv:2612.03531 (v1), section 2.1 (zero points used for the archive magnitudes).
+- ATLAS forced photometry, *Output Description*, <https://fallingstar-data.com/forcedphot/resultdesc/> (fetched
+  2026-12-20).
+- Tonry, J. L., et al. 2018, *ATLAS: A High-cadence All-sky Survey System*, PASP 130, 064505,
+  doi:10.1088/1538-3873/aabadf.
 - *TESS Instrument Handbook*, version 0.1 (draft of 6 December 2018), MAST,
   <https://archive.stsci.edu/missions-and-data/tess>, section 6.7.1.
 - RFC 2119, Key words for use in RFCs to indicate requirement levels, 1997.

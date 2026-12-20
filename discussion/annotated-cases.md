@@ -74,9 +74,8 @@ Open:
 
 - Two transit-level flags of the same kind (`meta.code.qual`) in one group: the proposal allows each role once (open
   issue 3).
-- `phot_ccd_proc_flags` ("CCD-level information on PhotPipe processing") and `xp_ccd_info_flags` ("CCD-level
-  information on the input BP/RP observations") are arrays. The file does not say which element belongs to which band
-  or CCD, so they are left out of the groups.
+
+The CCD-level flags are left out here.
 
 ## 2. Gaia DR4 epoch photometry per CCD
 
@@ -118,9 +117,8 @@ the name prefixes.
 Open:
 
 - Several flags of one kind, as in case 1 (open issue 3).
-- The CCD-level flags (`ccd_acq_flags`, `ccd_proc_flags`, `ccd_proc_geom`, `phot_ccd_proc_flags`) are arrays. The file
-  does not say whether their elements follow the `af_*` arrays or also include the sky mapper, so they are left out.
-  The proposal says nothing yet about how arrays of different lengths are paired.
+
+The CCD-level flags are left out here.
 
 ## 3. TESS SPOC light curves (2-min and full-frame images)
 
@@ -224,26 +222,67 @@ Remark: `refposition="BARYCENTER"` rests on the column comment ("BJD"); the file
 ## 6. ATLAS forced photometry
 
 [Evidence, result](../evidence/atlas_forcedphot_bt_com_excerpt_20261217.txt);
-[evidence, description](../evidence/atlas_forcedphot_resultdesc_excerpt_20261220.txt). Columns `MJD`, `m`, `dm`, `uJy`,
-`duJy`, `F` (the filter, `o` in the excerpt), `err`, `chi/N`, `mag5sig` and others. The description says: "Modified
-Julian date of the start of the exposure (all exposures are 30s). Not corrected to Solar System barycentre".
+[evidence, description](../evidence/atlas_forcedphot_resultdesc_excerpt_20261220.txt). The provider describes the
+columns used here as follows:
 
-Annotation: the proposal's example 5.4 (time system `UNKNOWN`, `TIMEPIXR` = 0, `t_exptime` = 30 s), with one table per
-filter, as the Note does (its section 4.2). A `PHOTCAL` group for `uJy` and `m` is needed as for every flux:
+| Column | ATLAS description |
+| --- | --- |
+| `MJD` | "Modified Julian date of the start of the exposure (all exposures are 30s). Not corrected to Solar System barycentre" |
+| `m` | "AB magnitude corresponding to the flux measurement" |
+| `dm` | "error on m (in magnitudes)" |
+| `uJy` | "flux in microJanskys" |
+| `duJy` | "error on uJy" |
+| `F` | "the ATLAS filter (typically c for cyan, or o for orange)" |
+| `err` | "tphot error code normally 0 for the 2 parameter fit." |
+| `mag5sig` | "five-sigma limit magnitude" |
+
+And: "An AB magnitude (m) and flux in microJanskys (uJy) are related simply by m = -2.5*log10(uJy) + 23.9". The filter
+bands and their throughput curves are in Tonry et al. (2018a), cited by the page.
+
+The table is split by `F`, one table per filter, as the Note does (its section 4.2). For the `o` filter:
 
 ```xml
+<TIMESYS ID="atlas_mjd" refposition="UNKNOWN" timeorigin="MJD-origin" timescale="UNKNOWN"/>
+
+<!-- calibration of the magnitude, as the page states it: m = -2.5*log10(uJy) + 23.9 -->
 <GROUP name="PHOTCAL" ID="phot_sys-ATLAS-o" ucd="phot" utype="PhotDM:PhotCal">
-  <FIELDref ref="uJy"/>
   <FIELDref ref="m"/>
-  <!-- not stated in our evidence: the filter identifier, the magnitude system and the zero point of m -->
+  <!-- not stated on the page: a filter identifier; the passband is in Tonry et al. (2018a) -->
+  <PARAM name="zeroPointFlux" ucd="phot.flux.density" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="double" unit="uJy" value="1"/>
+  <PARAM name="referenceMagnitude" ucd="phot.mag" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="double" unit="mag" value="23.9"/>
+  <PARAM name="zeroPointType" ucd="meta.code" utype="photDM:PhotCal.zeroPoint.type" datatype="char" arraysize="*" value="Pogson"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="AB"/>
+</GROUP>
+
+<GROUP name="measure">
+  <FIELDref ref="uJy"  ucd="phot.flux.density"/>
+  <FIELDref ref="duJy" ucd="stat.error;phot.flux.density"/>
+  <FIELDref ref="m"    ucd="phot.mag"/>
+  <FIELDref ref="dm"   ucd="stat.error;phot.mag"/>
+  <FIELDref ref="MJD"  ucd="time.epoch"/>
+  <FIELDref ref="err"  ucd="meta.code.qual"/>   <!-- [ours]: an error code of the fit, read as a quality flag -->
+</GROUP>
+
+<GROUP>
+  <FIELDref ref="MJD"/>
+  <PARAM name="TIMEPIXR" datatype="double" value="0"/>
+  <PARAM name="t_exptime" ucd="time.duration;obs.exposure" datatype="double" unit="s" value="30"/>
 </GROUP>
 ```
 
-Open:
+Fits. The page's own relation between `uJy` and `m` is written as a `Pogson` zero point in the unit of the flux, the
+pattern the proposal uses for Gaia: zero-point flux 1 µJy, reference magnitude 23.9, as published. With it, `uJy` and
+`m` are one measurement in one group. `uJy` is already a flux density in a physical unit and needs no calibration of
+its own; a client gets Jy by the unit alone.
 
-- Our evidence quotes the description of `MJD` only. The other columns (`err`, `chi/N`, `mag5sig`, …) are described
-  on the same ATLAS page; they are not annotated here until that description is in the evidence.
-- A filter column (`F`) that changes from row to row: open issue 7.
+Remarks:
+
+- "If the flux is negative, then a magnitude is still quoted and denoted with a negative sign." A client deriving `m`
+  from `uJy` follows the formula only for positive fluxes; the sign convention of `m` is ATLAS's own.
+- `mag5sig` is left out here, like the limit columns of other cases.
+- `F` changes from row to row in the result (open issue 7); one table per filter avoids it.
+- The page has a dated notice ("The c and o-band wallpaper was replaced at 2026-12-17 19:45 UTC"); it changes over
+  time, so the evidence keeps its fetch date.
 
 ## 7. ASAS-SN Sky Patrol V3
 
@@ -296,8 +335,7 @@ middle of the exposure in words, which the `TIMEPIXR` group states in the metada
 
 Open:
 
-- `mag` holds a limit in some rows, marked by `detected` (open issue 4); `limit` is a column of its own, and the
-  proposal's role table has no role for a limit.
+- `mag` holds a limit in some rows, marked by `detected` (open issue 4). The `limit` column is left out here.
 - `band` changes from row to row (open issue 7); one table per band avoids it.
 - The calibration of `counts` is the per-row `zp`: a calibration that changes from row to row (open issue 7).
 - The reference error of `sub_ref` is a term shared by many rows, stored outside the columns (open issues 5 and 7).
@@ -392,22 +430,19 @@ Open:
 
 | Case | Coupling fits | Open |
 | --- | --- | --- |
-| 1 Gaia DR4 epoch | yes | several flags of one kind (3); CCD-level flag arrays |
-| 2 Gaia DR4 per CCD | yes | several flags of one kind (3); CCD-level flag arrays |
+| 1 Gaia DR4 epoch | yes | several flags of one kind (3) |
+| 2 Gaia DR4 per CCD | yes | several flags of one kind (3) |
 | 3 TESS SPOC | yes | — |
 | 4 TESS QLP | yes | whether the one error column holds for all apertures (provider) |
 | 5 TESS TARS | yes | — |
-| 6 ATLAS | yes | filter per row (7); other columns not yet in our evidence |
-| 7 ASAS-SN V3 | yes | limit in the value column (4); limit column; band and zero point per row (7); shared reference error (5, 7) |
+| 6 ATLAS | yes | filter per row (7); no filter identifier on the page |
+| 7 ASAS-SN V3 | yes | limit in the value column (4); band and zero point per row (7); shared reference error (5, 7) |
 | 8 AAVSO | yes | limit flag (4); band per row (7) |
 | 9 ASAS-3 | yes | kind of error (5) |
 | 10 MMT-9 | yes | — |
 
 The `measure` group fits every case: no case needs a new element or a new kind of group. What remains open is already
-in the proposal's open issues, except two points:
-
-- arrays of different lengths in one table (Gaia per-CCD flags): how their elements are paired;
-- a separate limit column (ASAS-SN `limit`), for which the role table has no role.
+in the proposal's open issues.
 
 The cases also show that providers often do not state what calibration and time need (zero point, magnitude system,
 time scale, position of the time stamp). The annotation cannot add what a file does not say; it makes visible what is

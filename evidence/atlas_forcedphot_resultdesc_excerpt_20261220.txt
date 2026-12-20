@@ -1,2 +1,103 @@
-EXCERPT (HTML tags removed) from https://fallingstar-data.com/forcedphot/resultdesc/, 2026-12-20:
-MJD  Modified Julian date of the start of the exposure (all exposures are 30s).  Not corrected to Solar System barycentre .  
+# EXCERPT (HTML tags removed; site navigation above the notice left out; text otherwise unchanged) from https://fallingstar-data.com/forcedphot/resultdesc/, fetched 2026-12-20 with curl, no login. The page changes over time (see the dated notice).
+2026-12-18 07:50 UTC: ATTENTION: The c and o-band wallpaper was replaced at 2026-12-17 19:45 UTC. All diffs from that time onwards will be done against the new wallpaper. This MAY cause a discontinuity in the lightcurves of some objects that you are following.
+
+Output Description
+
+The photometric measurements are from a custom built
+point-spread-function fitting routine (written in C) called tphot,
+and is based on the algorithms discussed in Tonry (2011) and
+Sonnett et al. (2013) .
+
+The calibrated target image allows a calculation of the PSF shape and aperture correction
+(called apfit) as a function of the location on the CCD, and applies the apfit flux correction
+accordingly. That PSF is used on the difference image (when
+difference image photometry is requested) or the target image (when
+that mode is requested).
+
+The output of our forced photometry measurements is a space-separated plain
+text file with the following column entries:
+
+MJD Modified Julian date of the start of the exposure (all exposures are 30s). Not corrected to Solar System barycentre .
+
+m AB magnitude corresponding to the flux measurement
+
+dm error on m (in magnitudes)
+
+uJy flux in microJanskys
+
+duJy error on uJy
+
+F the ATLAS filter (typically c for cyan, or o for orange)
+
+err tphot error code normally 0 for the 2 parameter fit.
+
+chi/N reduced chi^2 of the PSF fit
+
+RA RA at which the PSF is forced (decimal degrees)
+
+Dec DEC at which the PSF is forced (decimal degrees)
+
+x x-pixel value at which the PSF is forced
+
+y y-pixel value at which the PSF is forced
+
+maj semi-major axis of the PSF fit from tphot (in pixels; 1.86" per pix)
+
+min semi-minor axis of the PSF fit from tphot (in pixels; 1.86" per pix)
+
+phi orientation of the PSF, measured counter-clockwise with respect to RA direction (CCD x-axis)
+
+apfit the aperture correction (in magnitudes) required by tphot
+
+mag5sig five-sigma limit magnitude
+
+PA_DEG fitted position angle between North and the detector Y-axis. Usually this will be a number close to
+zero or 180. If there is not a WCS for the exposure (and therefore no ZP_MAG or MAG5SIG), PA_DEG will contain exactly
+zero.
+Sky sky mag in 1 sq arcsec
+
+Obs the ATLAS data file on which the measurements were made
+
+When the forced photometry runs in difference imaging mode, it is
+measuring the difference (initially in ADU) between the target and the
+reference frame. This may be significantly positive (excess flux in
+the target frame over the reference), negative (flux deficit in the
+target compared to the reference) or close to zero (no significant
+difference between the two). We calibrate this flux in microJanskys
+(with an error) and these values are the most meaningful when the user
+is interested in difference imaging measurements. The photometric
+calibration comes from the zeropoint in the input image which is based
+on stars from the ATLAS Refcat2 ( Tonry et al. 2018b ).
+
+An AB magnitude (m) and flux in microJanskys (uJy) are related simply by
+
+m = -2.5*log10(uJy) + 23.9
+
+The error on the magnitude can be determined from a Taylor expansion
+of log10(uJy +/- duJy) when duJy/uJy is small
+
+The sign of the flux measurement and its error (duJy) are always
+statistically meaningful in the ATLAS forced photometry. The
+magnitude, m and its error dm, are of course not meaningful when the
+flux is small (below signal-to-noise m_3sig > -2.5*log10(3 * duJy) + 23.9
+
+If the flux is negative, then a magnitude is still quoted and denoted
+with a negative sign. The flux is multiplied by -1 and all
+the above still applies.
+
+The ATLAS filter bands and their throughput curves can be found in
+Tonry et al. (2018a) .
+
+For plotting the output text files, David Young has provided a Python plot script .
+
+If you notice any issues with the data or this website, please report an issue on GitHub or for urgent/security matters email Luke Shingles . This is an open-source volunteer project and feature requests may be considered as time allows.
+
+References
+
+Sonnett, S., Meech, K., Jedicke, R., Bus, S., Tonry, J., Hainaut, O. 2013, Testing Accuracy and Precision of Existing Photometry Algorithms on Moving Targets, Publications of the Astronomical Society of the Pacific, 125, 456–469, doi:10.1086/670593
+
+Tonry, J. L. 2011, An Early Warning System for Asteroid Impact, Publications of the Astronomical Society of the Pacific, 123, 58–73, doi:10.1086/657997
+
+Tonry, J. L., Denneau, L., Heinze, A. N., Stalder, B., Smith, K. W., Smartt, S. J., Stubbs, C. W., Weiland, H. J., Rest, A. 2018a, ATLAS: A High-cadence All-sky Survey System, Publications of the Astronomical Society of the Pacific, 130, 064505, doi:10.1088/1538-3873/aabadf
+
+Tonry, J. L., Denneau, L., Flewelling, H., Heinze, A. N., Onken, C. A., Smartt, S. J., Stalder, B., Weiland, H. J., Wolf, C. 2018b, The ATLAS All-Sky Stellar Reference Catalog, The Astrophysical Journal, 867, 105, doi:10.3847/1538-4357/aae386
