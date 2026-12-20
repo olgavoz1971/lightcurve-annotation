@@ -11,6 +11,10 @@ with its `ref` attribute (the Note §3.1). Every rule below is labelled **[doc]*
 (our pattern). Other abbreviations are explained in the [README](../README.md#terms-used-in-these-documents);
 versions and links are in [references.md](../references.md).
 
+This note gives the reasons for the coupling part of the proposal
+[Light curve annotation](../proposal/light-curve-annotation.md) (its section 3.2, and the reader's guide in section
+3.5). The proposal holds the resulting text; this note keeps the cases, the alternatives and the open questions.
+
 ## 1. What a script must learn
 
 For each measured value: its error(s), its time(s), its quality flag(s), its limit (if any), and its calibration. In a
@@ -38,8 +42,9 @@ But the Note already relies on an association, without stating it:
 
 - §3.2: for columns referencing a PHOTCAL group, "Clients can use any such column as a dependent variable of a time
   series"; §4.1: the error column references the same group as the magnitude. So the only way a reader can pair them is to collect the columns of one
-  group and tell them apart by UCD. The Note does not say this rule, and it fails on real data: in case 1 one group
-  holds two fluxes, two errors and two times; in case 6 one error belongs to two groups, which one `ref` cannot express.
+  group and tell them apart by UCD. The Note does not state this rule, and it does not cover every published case: in
+  case 1 one group holds two fluxes, two errors and two times; in case 6 one error belongs to two groups, which one
+  `ref` cannot express.
 - §3.2 also says, for columns referencing a TIMESYS, "Clients can use any such column as the independent variable of
   the time series". With one time per band this is ambiguous: Gaia DR4 epoch photometry has `g_obs_time`,
   `bp_obs_time` and `rp_obs_time` in one table. The provider ties each time to its band by listing it in that band's
@@ -47,7 +52,7 @@ But the Note already relies on an association, without stating it:
 - The mechanism we propose is not specific to time series. VOTable 1.5 §4.9 already defines GROUP for "a value and its
   error"; SSA 1.1 §2.11 already uses one GROUP per model instance. We only add how the role of each member is stated.
 
-So this is not a new topic: it makes explicit, and repairs, a rule the Note already depends on.
+So this is not a new topic: it makes explicit a rule the Note already relies on.
 
 ## 3. Building blocks the documents already give
 
@@ -93,6 +98,8 @@ Proposal [ours]:
    the value of another PHOTCAL group is allowed only if both calibrations are meant).
 3. The Note's MUST becomes: a value column MUST be connected to its PHOTCAL group(s) by `ref` or by `FIELDref`.
 4. What `ref` cannot express (several calibrations per column, coupling, the TIMEPIXR group) uses `FIELDref` only.
+   Several calibrations per column occur, for example, when a Gaia flux in electrons per second has a `Pogson` group,
+   for magnitudes, and a `LinearFlux` group, for Jy (proposal, section 3.3, "Two calibrations for one flux").
 
 Nobody has to give up `ref`; files that follow the Note stay valid.
 
@@ -241,34 +248,15 @@ stay unchanged; one measure group per band is added:
 
 Each band's time is coupled with its own flux, which TIMESYS alone cannot say (§2).
 
-**[To be improved: the place and form of the rules below.]**
-
-Rules [ours]:
-
-1. Every FIELDref in a measure group carries its role (§6 for the vocabulary).
-2. A group holds one measurement: one value, or several forms of the same value (a flux and the magnitude derived from
-   it, `phot.flux…` and `phot.mag…`). Each form is connected to a PHOTCAL group. An error belongs to the form named by
-   its second UCD word (`stat.error;phot.flux`, `stat.error;phot.mag`).
-3. Each other role occurs at most once per group (following SSA 1.1 §2.11 and Meas [meas.003]). Exception, time:
-   several time members are allowed when they differ in role (`time.epoch`, `time.start`, `time.end`) or in the TIMESYS
-   they reference (the same instant in several time scales). One of them may be marked as the main one with
-   `meta.main`, as the Note's own example does for its time column (`ucd="time.epoch;meta.main"`, §4.1).
-4. Only the value is calibrated. Its error is converted with the value's calibration, so the error need not be in a
-   PHOTCAL group.
-5. A column may be a member of several groups (a shared error, flag or time).
-   A signal-to-noise member (`stat.snr`) is not an error; a reader may derive the error from it (`value / snr`) only
-   when no error member is given.
-6. Array columns in one group are paired element by element.
-7. Readers: a FIELDref without a role may fall back to the FIELD's UCD, and say so (lenient reading of older files).
-
-The examples write the role as a UCD on the FIELDref (option B1 in §6); with utypes (B2) only the attribute changes.
+The rules for the `measure` group are now written in the proposal: as constraints in its section 3.2, and as
+interpretation by clients in its section 3.5. The examples here write the role as a UCD on the FIELDref (B1 in §6), as
+the proposal does.
 
 ### Considered and not proposed: coupling groups nested inside PHOTCAL
 
 Nesting the measure groups inside the PHOTCAL group (allowed by VOTable 1.5 §4.9) would state the calibration once, but
 the Note expects the PHOTCAL group to list its columns by FIELDref; with nesting, a reader that follows only the Note
-finds no columns there. It also mixes calibration and coupling again, and leaves no place for a value without a
-calibration.
+finds no columns there. It also mixes calibration and coupling again.
 
 ## 6. How the role is written
 
@@ -284,10 +272,10 @@ calibration.
 1. **Group name:** `measure` (Meas 1.0 class `Measure`), `measurement` (the term GAVO uses in its MIVOT annotation of Gaia DR2
    light curves, `ivoa:Measurement`, §3), or something else? Does the group also get a `utype`?
 2. **Role attribute and words:** B1 (UCD) or B2 (utype), §6.
-3. **Several forms of one value** (Gaia `sm_flux` and `sm_mag`). By rule 2 they share one coupling group, because they
-   are one measurement. The coupling group says only *what belongs together*; *how the forms relate* is said by their
-   PHOTCAL groups and nowhere else. One concept per group keeps the annotation clear and every statement in one place.
-   Is this separation agreed, or should a group also be allowed to state the relation of its forms?
+3. **A flux and its magnitude** (Gaia `sm_flux` and `sm_mag`). Settled in the proposal (section 3.2): one
+   measurement per group, which may be given both as a flux and as a magnitude; values that cannot be computed from each
+   other by their calibration (TESS `SAP_FLUX` and `PDCSAP_FLUX`) go into different groups. The group says only what
+   belongs together; how the flux and the magnitude relate is said by their PHOTCAL groups.
 4. **Kind of error.** ASAS-3: a frame-average error instead of a per-star error. ASAS-SN `sub_ref`: a per-exposure
    error plus a reference term shared by all rows of one reference image. `stat.error.sys` (Meas `Error.sysError`) is the
    nearest existing word for the shared term; for the frame average it is doubtful. Is the description enough?
@@ -295,11 +283,11 @@ calibration.
    "this flag belongs to this value", but no document says "flag value 1 = this row is a limit". `meta.code.error`
    covers both limit and uncertainty flags in VizieR ([standards.md](standards.md), D).
 6. **Several flags of one kind for one value** (Gaia: per transit and per CCD): allow more than one `meta.code.qual`
-   member, as an exception to rule 3?
-7. **Time in the measure group:** the exception to rule 3 (several time members) and the use of `meta.main` need
-   agreement. The TIMEPIXR group ([decisions.md](decisions.md), item 14) could become a PARAM of the measure group, or
-   stay a separate group around the time column; with several time members, a PARAM in the measure group would not say
-   which of them it describes.
+   member, as an exception to the "each role at most once" constraint (proposal, section 3.2)?
+7. **Time in the measure group.** The proposal (section 3.2) allows several time members when they differ in role or in
+   `TIMESYS`, with `meta.main` for the main one; this needs agreement. The proposal keeps `TIMEPIXR` in a separate group
+   around the time column (section 3.4), because with several time members a `PARAM` in the measure group would not say
+   which of them it describes; the name of that group is still open.
 8. **Calibration changing from row to row** (AAVSO `band`; the same mechanism would select the ASAS-SN reference
    error by `reference_index`; the Note's issue #6, still open): one TABLE per band, as the
    Note does, or a column whose values are IDs of PHOTCAL groups (proposed in issue #6)?

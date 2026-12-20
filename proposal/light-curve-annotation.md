@@ -249,8 +249,8 @@ linear flux measurements". Using them for instrumental fluxes in the optical ext
 - The `PARAM` stands in a `GROUP` that lists the time column by `FIELDref`, following VOTable 1.5, section 4.9 (a
   `PARAM` in a `GROUP` describes the `FIELD`s it references).
 - Writers SHOULD give the middle of the exposure and state it with `TIMEPIXR` = 0.5.
-- A missing `TIMEPIXR` means "not stated". A reader MAY assume 0.5, but must say so. This departs on purpose from the
-  FITS default: many existing light curves do not use the middle.
+- A missing `TIMEPIXR` means "not stated". A reader MAY assume 0.5, but SHOULD report that it did so. This departs on
+  purpose from the FITS default: many existing light curves do not use the middle.
 - The exposure time is OPTIONAL. If given, it is a column, or a `PARAM` when constant, with the UCD
   `time.duration;obs.exposure`.
 
@@ -295,7 +295,7 @@ on writers.
    equal to f / σ_f).
 3. The magnitude's `PHOTCAL` group gives `zeroPointType` (`Pogson` when absent). To first order:
    - `Pogson`: σ_m = (2.5 / ln 10) · σ_f / f ≈ 1.0857 · σ_f / f, or 1.0857 / SNR when only the ratio is given;
-   - `Asinh` (PhotDM 1.1, section 3.6.3): σ_m = (2.5 / ln 10) · σ_f / sqrt(f² + (2 b f0)²), with the zero-point flux f0
+   - `Asinh` (derived from the formula in PhotDM 1.1, section 3.6.3): σ_m = (2.5 / ln 10) · σ_f / sqrt(f² + (2 b f0)²), with the zero-point flux f0
      and the softening parameter b of the magnitude's `PHOTCAL` group, and f, σ_f expressed in the unit of f0 (if
      needed, converted with the flux's own `PHOTCAL` group first);
    - `LinearFlux`: the relative error carries over unchanged.
@@ -483,6 +483,7 @@ names neither the time scale nor the reference position, so both are `UNKNOWN`.
 
 - IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1, 2023-11-22.
 - VOTable Format Definition, version 1.5, IVOA Recommendation 2025-01-16.
+- Units in the VO (VOUnits), version 1.1, IVOA Recommendation 2023-12-15.
 - IVOA Photometry Data Model, version 1.1, IVOA Recommendation 2022-11-01.
 - Measurements Data Model, version 1.0, IVOA Recommendation 2022-10-04.
 - The UCD1+ controlled vocabulary, version 1.6, IVOA Endorsed Note 2024-12-18.
@@ -504,11 +505,13 @@ Full entries and links: [references.md](../references.md).
 
 | Section | Difference | Justification |
 | --- | --- | --- |
-| 3.2 | New `measure` group with roles on `FIELDref` | [coupling-group.md](../discussion/coupling-group.md) |
+| 3.2 | New `measure` group with roles on `FIELDref`; one measurement per group | [coupling-group.md](../discussion/coupling-group.md); [decisions.md](../discussion/decisions.md), items 17, 18 |
 | 3.2 | A column connected to `PHOTCAL` by `ref` or `FIELDref` | coupling-group.md, §4 |
-| 3.3 | `zeroPointFlux` UCD `phot.flux.density`; any flux unit | [decisions.md](../discussion/decisions.md), items 9, 10 |
-| 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter` | decisions, items 11, 12; [standards.md](../discussion/standards.md) |
+| 3.3 | `zeroPointFlux` UCD `phot.flux.density`; any flux unit; readers keep accepting `phot.mag;arith.zp` | decisions, items 9, 10, 20 |
+| 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter`; PhotDM defaults always applied | decisions, items 11, 12, 19, 21; [standards.md](../discussion/standards.md) |
 | 3.3 | Utypes compared without regard to letter case | decisions, item 8 |
+| 3.3 | Two calibrations for one flux: `Pogson` and `LinearFlux` | decisions, item 23; PhotDM 1.1, sections 3.4–3.7 |
 | 3.4 | `TIMEPIXR`; exposure time optional | decisions, items 13, 14 |
-| 3.3 | Two calibrations for one flux: `Pogson` and `LinearFlux` | PhotDM 1.1, sections 3.4–3.7 |
-| 3.5 | New: interpretation by clients (reader's guide) | — |
+| 3.4 | A missing `TIMEPIXR` means "not stated" (departs from the FITS default 0.5) | decisions, item 14 |
+| 3.5 | New: interpretation by clients (reader's guide) | decisions, item 18 |
+| 5 | Zero points in the examples: Gaia DR4 (released value), TESS (Instrument Handbook); ATLAS time system `UNKNOWN` | decisions, items 22, 24, 25 |

@@ -53,7 +53,7 @@ Each discussion document defines "the Note" at its top; the other short names ar
 | --- | --- |
 | [proposal/light-curve-annotation.md](proposal/light-curve-annotation.md) | The proposal: *Light curve annotation* (first draft) |
 | [references.md](references.md) | The standards and documents used, with versions and links |
-| [discussion/decisions.md](discussion/decisions.md) | Positions reached so far |
+| [discussion/decisions.md](discussion/decisions.md) | Decisions behind the proposal, with their reasons and sources |
 | [discussion/standards.md](discussion/standards.md) | What the existing standards already give, and where they disagree |
 | [discussion/coupling-group.md](discussion/coupling-group.md) | Which columns belong together: alternatives |
 | [evidence/](evidence/) | Small responses of public services, quoted as evidence |

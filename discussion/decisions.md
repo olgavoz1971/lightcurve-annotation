@@ -1,10 +1,13 @@
-# Positions reached so far
+# Decisions and their reasons
 
 The aim: a deterministic, rule-based script, reading only the VOTable metadata and never the column names, must find the role
 of each column (value, error, time, flag, limit), pair values with their errors, times and flags, convert fluxes and
 magnitudes into calibrated values, and interpret the time stamps.
 
-Positions for discussion, not final decisions. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
+This document records the decisions behind the proposal
+[Light curve annotation](../proposal/light-curve-annotation.md), with their reasons and sources. The proposal holds
+the resulting text; its Appendix A points to the items here. Item numbers are kept stable; later decisions are added at
+the end. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
 (Nebot et al.; dated 2020-05-05 on its title page, published 2023-11-22,
 <https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/>). It is the document this work extends.
 Other abbreviations are explained in the [README](../README.md#terms-used-in-these-documents). Section numbers
@@ -69,7 +72,8 @@ refer to the versions in [references.md](../references.md).
 
 13. **Exposure is never required.** The Note does not mention exposure. Exposures may differ from point to point. If
     given: a column, or a PARAM when constant, with the UCD `time.duration;obs.exposure` (ObsCore 1.1 `t_exptime`; SSA
-    1.1 `Char.TimeAxis.Coverage.Support.Extent`).
+    1.1 `Char.TimeAxis.Coverage.Support.Extent`). A constant exposure is written as a PARAM named `t_exptime`, the
+    ObsCore name, rather than a name of our own (proposal, section 5.4).
 14. **`TIMEPIXR`, from FITS 4.0 §9.4.2:** "the position within the pixel, from 0.0 to 1.0, to which the time-stamp
     refers". Optional. Valid for any exposure length, because it is a fraction. `TIMEDEL` (a fixed bin width) is not
     taken over.
@@ -78,7 +82,11 @@ refer to the versions in [references.md](../references.md).
       the FITS default 0.5: many existing light curves do not use the middle.
     - Placement: a small GROUP around the time column with `<PARAM name="TIMEPIXR">`, following the pattern of VOTable
       1.5 §4.9 (a PARAM in a GROUP describes the FIELDs it references: the radio frequency example).
-    - Example: ASAS-3. The archive gives an HJD and does not say which moment. **[ours]** Our timing comparison with
+    - Examples from providers: TESS SPOC states the middle in its FITS header (`TIMEPIXR = 0.5 / bin time beginning=0
+      middle=0.5 end=1`); ATLAS forced photometry states the start ("Modified Julian date of the start of the exposure
+      (all exposures are 30s)"). Both are in [evidence/](../evidence/README.md) and are used in the proposal (sections 2
+      and 5).
+    - A further case, **[ours]**: ASAS-3 gives an HJD and does not say which moment; our timing comparison with
       SuperWASP indicates the start of the 180 s exposure, 90 s from the middle.
     - Evidence of variety: ATLAS forced photometry, "Modified Julian date of the start of the exposure (all exposures
       are 30s)" (<https://fallingstar-data.com/forcedphot/resultdesc/>); ASAS-SN V3, "BJD_TDB at mid-exposure" (file
@@ -104,3 +112,49 @@ refer to the versions in [references.md](../references.md).
     - #4: a new VOTable element (FILTERSYS) found "no consensus". Hence no new elements or attributes here either.
     - #6: one table with a filter column (calibration per row) is still open ([coupling-group.md](coupling-group.md),
       open question 8).
+
+## Decisions made while writing the proposal (2026-12-20)
+
+17. **One measurement per `measure` group.** A group holds one value, which may be given both as a flux and as a
+    magnitude (Gaia `g_flux` and `g_mag`). Values that cannot be computed from each other by their calibration (TESS
+    `SAP_FLUX` and `PDCSAP_FLUX`) are different measurements and go into different groups, which may share the time
+    and the flag columns. An error belongs to the value whose UCD begins with the second word of the error's UCD. The
+    word "form", used in earlier drafts, is not a VO term and was dropped. (Proposal, section 3.2;
+    [coupling-group.md](coupling-group.md), open question 3.)
+18. **The rules are written the way IVOA documents write them:** requirements after the use cases (as in MIVOT 1.0,
+    section 2.2), an element description with constraints in MUST/MAY (as the Note describes `PHOTCAL`), and an
+    interpretation by clients (as MIVOT's reader's guide, section 4.2). (Proposal, sections 2, 3.2, 3.5.)
+19. **PhotDM defaults are always applied.** A client always needs the zero-point type and the reference value; when a
+    `PARAM` is absent, the PhotDM 1.1 default is implied (`Pogson`; reference value 0, or 1 for `LinearFlux`, section
+    3.7). Writers may omit defaults. `softeningParameter` has no usable default and must be given for `Asinh`.
+    (Proposal, section 3.3.)
+20. **Readers keep accepting the Note's zero-point UCD** `phot.mag;arith.zp`. Writers use a flux UCD (item 9), but the
+    Note prescribes the old UCD and providers follow it: ESA (Gaia DR4), GAVO (Gaia DR2), ARI (Gaia DR3), all in
+    [evidence/](../evidence/README.md); PhotDM 1.1's own 2MASS example (App. D.2) uses it too, against its Appendix C.
+    (Proposal, sections 3.3 and 4.)
+21. **The reference magnitude keeps a published zero point recognisable.** The whole zero point could be put into
+    `zeroPointFlux` (for Gaia G about 1.8 × 10^10 e⁻/s for magnitude 0), but such a number is unfamiliar to researchers.
+    Gaia publishes its zero point as the magnitude of 1 e⁻/s; so `zeroPointFlux` = 1 e⁻/s and `referenceMagnitude` =
+    the published value. (Proposal, section 3.3.)
+22. **Gaia DR4 zero point: the released value.** G = 25.6273 (passbands v3.5; arXiv:2612.05482 v2, section 2), which
+    the DR4 papers say "should be used by users post-release" (arXiv:2612.03531 v1, section 2.1). The archive
+    magnitudes were computed with the processing value 25.6237 (v3.4), 0.0036 mag different; the proposal says so,
+    because a flux and its magnitude can be checked against each other only if each states its calibration. ESA's page
+    on the DR4 passbands gives the offsets, not the zero points.
+23. **Two calibrations for one flux.** A flux in instrumental units may be connected to a `Pogson` group (to
+    magnitudes) and a `LinearFlux` group (to Jy, PhotDM 1.1 section 3.7). For Gaia G: f0 = 3328.164 Jy (ESA's value)
+    and mR = 1.78205 × 10^10 e⁻/s = 10^(0.4 · 25.6273) (derived by us). This form was chosen over the single factor
+    (f0 = 1.8676 × 10^-7 Jy, mR = 1) because the two numbers change independently: a new Jy calibration changes only
+    f0, a new magnitude zero point only mR. Six significant digits in mR add about 3 × 10^-7 relative error, far below
+    the zero point's own precision. Both routes give the same Jy value, and magnitude columns become optional.
+    PhotDM describes linear zero points for radio, far-infrared and X-ray; using them for optical instrumental fluxes
+    extends their use, not their meaning. (Proposal, section 3.3.)
+24. **TESS zero point as the mission states it:** `zeroPointFlux` = 15000 e⁻/s, `referenceMagnitude` = 10, from the
+    TESS Instrument Handbook, version 0.1 (draft of 6 December 2018), section 6.7.1, p. 37: "The TESS cameras create
+    15,000 e− /s for a star of m = 10" (that is 20.44 mag for 1 e⁻/s). The source does not say whether it applies to
+    `SAP_FLUX` or `PDCSAP_FLUX`; both are connected to the group, with a note. No linear group for TESS: the only Jy
+    zero point found (SVO, 2631.88 Jy) is SVO's computation, and mixing it with the Handbook would combine two
+    sources. (Proposal, section 5.3.)
+25. **A time system that the provider does not name is `UNKNOWN`.** ATLAS says only that its MJD is "not corrected to
+    Solar System barycentre"; both `refposition` and `timescale` are `UNKNOWN` (values of the IVOA vocabularies cited
+    by VOTable 1.5). (Proposal, section 5.4.)
