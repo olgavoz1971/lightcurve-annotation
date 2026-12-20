@@ -141,10 +141,13 @@ The group is defined by the following terms:
 
 Constraints:
 
-- A group **MUST** hold one measurement: one value, or several forms of the same value (a flux and the magnitude
-  derived from it). Each form **MUST** be connected to a `PHOTCAL` group, with the `ref` attribute as in the Note or by
-  being listed in the `PHOTCAL` group with a `FIELDref`; both ways are valid and add up.
-- An error belongs to the form named by the second word of its UCD (`stat.error;phot.flux`, `stat.error;phot.mag`).
+- A `measure` group **MUST** hold one measurement: one value, which **MAY** be given both as a flux and as a magnitude
+  (e.g. Gaia `g_flux` and `g_mag`). Values that cannot be computed from each other by their calibration, such as TESS
+  `SAP_FLUX` and `PDCSAP_FLUX`, are different measurements and go into different groups. Each value **MUST** be
+  connected to a `PHOTCAL` group, with the `ref` attribute as in the Note or by being listed in the `PHOTCAL` group with
+  a `FIELDref`; both ways are valid and add up.
+- An error belongs to the value whose UCD begins with the second word of the error's UCD: `stat.error;phot.flux` to the
+  `phot.flux` member, `stat.error;phot.mag` to the `phot.mag` member.
 - Each other role **MUST NOT** occur more than once in a group, except time: several time members **MAY** be given when
   they differ in role or in the `TIMESYS` they reference. One of them **MAY** be marked as the main one with
   `meta.main`, as the Note's own example does (`time.epoch;meta.main`, Note section 4.1).
@@ -165,7 +168,7 @@ that follow it write it so (ESA for Gaia DR4; GAVO and ARI for earlier Gaia rele
 which "is always what matters the most to describe a quantity" (UCD list 1.6, Appendix D.2), names a magnitude. A
 reader can then take the zero point for a magnitude. PhotDM 1.1 gives `phot.flux.density` for this utype in its
 Appendix C, and the SVO Filter Profile Service writes it so, although PhotDM's own 2MASS example (Appendix D.2) uses
-`phot.mag;arith.zp`: both forms occur even within PhotDM. We propose that writers use a flux UCD that matches the unit
+`phot.mag;arith.zp`: both UCDs occur even within PhotDM. We propose that writers use a flux UCD that matches the unit
 (`phot.flux.density`, optionally with `;arith.zp`), and that readers continue to accept `phot.mag;arith.zp` in files
 that follow the Note.
 
@@ -214,8 +217,8 @@ on writers.
 
 **Couple the columns.**
 
-1. In a group, the value forms are the members with the role value; each error belongs to the form named by the second
-   word of its UCD.
+1. In a group, the values are the members with the role value (a flux value, a magnitude value, or both); each error
+   belongs to the value whose UCD begins with the second word of the error's UCD.
 2. The time of a value is the time member of its group (the one marked `meta.main` if there are several).
 3. Array columns in one group are paired element by element.
 4. A signal-to-noise ratio is not an error. The error MAY be derived from it (value / ratio) only when the group has no
@@ -225,12 +228,12 @@ on writers.
 
 **Convert a flux in electrons per second into Jy (Gaia DR4, section 5.1).**
 
-1. In the `measure` group, the flux form `g_flux` (unit `'electron'.s**-1`) and the magnitude form `g_mag` are found.
+1. In the `measure` group, the flux value `g_flux` (unit `'electron'.s**-1`) and the magnitude value `g_mag` are found.
 2. The flux's `PHOTCAL` group gives `zeroPointFlux` f0 = 1 e⁻/s, `referenceMagnitude` mR and `zeroPointType` Pogson.
    PhotDM 1.1 (section 3.4.1) gives f = f0 · 10^(−(m − mR)/2.5), so the magnitude is m = mR − 2.5 log10(f / f0).
 3. The magnitude's `PHOTCAL` group gives `zeroPointFlux` in Jy (3328.164 Jy for G) with mR = 0, so the flux density is
    F = 3328.164 · 10^(−m/2.5) Jy.
-4. The relative error is kept: σ_F / F = σ_f / f, with σ_f from the error member of the flux form.
+4. The relative error is kept: σ_F / F = σ_f / f, with σ_f from the error member of the flux value.
 
 **Shift a time stamp to the middle of the exposure.**
 
@@ -289,9 +292,9 @@ Columns as published by ESA; the `TIMESYS` is ESA's. Shown for G; BP and RP foll
 <!-- the same for bp_* and rp_* -->
 ```
 
-A script reads: `g_flux` and `g_mag` are two forms of one measurement, with `g_flux_error` as the error of the flux and
-`g_obs_time` as the time. The flux converts to a Vega magnitude with its own `PHOTCAL` group, and the magnitude to Jy
-with the other.
+A script reads: `g_flux` and `g_mag` are the flux value and the magnitude value of one measurement, with
+`g_flux_error` as the error of the flux and `g_obs_time` as the time. The flux converts to a Vega magnitude with its own
+`PHOTCAL` group, and the magnitude to Jy with the other.
 
 ### 5.2 Gaia DR4 per-CCD photometry (UC3)
 
