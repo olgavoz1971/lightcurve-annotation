@@ -35,12 +35,19 @@ Versions as used in the discussion (checked 2026-12-19/20). Section numbers in t
 
 | Document | Version | Link |
 | --- | --- | --- |
+| Employing SimpleTimeSeries for representing time series (Graham, Solano, Cresitello-Dittmar, Laurino) | IVOA Note 2014-05-13 | <https://www.ivoa.net/documents/Notes/simpletimeseries/20140513/> |
+| Time Series Cube Data Model (Nádvorník, Škoda, Morris, Tvrdík) | IVOA Note, version 1.1; title page 2017-12-15, published 2019-03-18 | <https://www.ivoa.net/documents/Notes/CubeDM/20190318/> |
 | Source and discussion of the light-curve Note (issues and pull requests, 2020) | repository; the 2023 text equals the May 2020 text plus one author | <https://github.com/ivoa/TimeSeries> |
 | TimeSeries Discovery and Access, DAL procedure | draft, 2021 | <https://github.com/ivoa/TimeSeriesDiscoveryAndAccess> |
 | ObsCore Metadata Extension for Time Properties | DM WG draft, last change 2025-04-28 | <https://github.com/ivoa-std/ObscoreTimeExtension> |
 
-Still to be read (IVOA wiki, not reachable on 2026-12-20):
+Internal drafts on the IVOA wiki (read 2026-12-20; not published as IVOA documents, cited as background only):
 
-- TimeSeriesUtypes, InterOp November 2018, TDIG: <https://wiki.ivoa.net/internal/IVOA/InterOpNov2018TDIG/TimeSeriesUtypes.pdf>
-- IVOA TimeSeries data modeling and representation, version 1.0, Nebot et al., June 2018, internal draft:
+- TimeSeries utypes, F. Bonnarel, InterOp November 2018, TDIG session, 13 slides:
+  <https://wiki.ivoa.net/internal/IVOA/InterOpNov2018TDIG/TimeSeriesUtypes.pdf>
+- IVOA TimeSeries data modelling and representation, version 1.0 (Bonnarel, Louys, Nebot, Michel, Cresitello-Dittmar;
+  editor Nebot), dated 2018-11-04 on its title page; unfinished draft, not found among the published IVOA Notes:
   <https://wiki.ivoa.net/internal/IVOA/TimeSeries/TSSerializationNote.pdf>
+
+These documents predate Meas 1.0 and Coords 1.0 (2022), PhotDM 1.1 (2022), MIVOT 1.0 (2023) and VOTable 1.5 (2025);
+they are read with that in mind (see working rule 5 in [discussion/decisions.md](discussion/decisions.md)).

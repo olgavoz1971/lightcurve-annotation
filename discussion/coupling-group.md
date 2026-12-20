@@ -222,7 +222,7 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
    covers both limit and uncertainty flags in VizieR ([standards.md](standards.md), D).
 6. **Several flags of one kind for one value** (Gaia: per transit and per CCD): allow more than one `meta.code.qual`
    member, as an exception to rule 3?
-7. **Time in the measure group:** the TIMEPIXR group ([decisions.md](decisions.md), item 12) could become a PARAM of the
+7. **Time in the measure group:** the TIMEPIXR group ([decisions.md](decisions.md), item 14) could become a PARAM of the
    same group, or stay a separate group around the time column.
 8. **Calibration changing from row to row** (AAVSO `band`; the Note's issue #6, still open): one TABLE per band, as the
    Note does, or a column whose values are IDs of PHOTCAL groups (proposed in issue #6)?

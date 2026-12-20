@@ -8,22 +8,28 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
 2. **No "archive X annotates wrongly".** Archive cases show the variety of real data. For each case we show how such
    data would be annotated correctly.
 3. **Every rule is labelled** either "from document X §Y" or "our pattern".
-4. **Errors found in standards** (for example in PhotDM 1.1) are noted only to make better decisions. Correcting those
+4. **Positions of data centres and earlier authors** (for example CDS, VizieR practice, the authors of the Note) are
+   reported with their sources. Where we propose otherwise, we say so and why.
+5. **Every source is read with its date.** IVOA standards evolve: a position from 2018 or 2020 may refer to drafts that
+   later Recommendations replaced (for example the VO-DML mapping syntax → MIVOT 1.0, 2023; STC 2.0 drafts → Meas and
+   Coords 1.0, 2022; PhotDM 1.0 → 1.1, 2022; VOTable 1.4 → 1.5, 2025). We cite the date and say whether the context has
+   changed since.
+6. **Errors found in standards** (for example in PhotDM 1.1) are noted only to make better decisions. Correcting those
    documents is not the goal of this work.
 
 ## Photometric calibration
 
-5. **Magnitude system values:** keep the Note's words (`Vega`, `AB`; `ST` only if a use case appears). Remark that
+7. **Magnitude system values:** keep the Note's words (`Vega`, `AB`; `ST` only if a use case appears). Remark that
    PhotDM 1.1 uses other words: VO-DML enumeration `TypeOfMagSystem` = `VEGAmag`, `ABmag`, `STmag`; Table 4 lists
    VegaMag, ABMag, STMag; Appendix C gives the default "VegaMag". The SVO Filter Profile Service writes `Vega`
    ([evidence/svo_fps_2MASS.H_20261220.vot](../evidence/svo_fps_2MASS.H_20261220.vot)).
-6. **UTypes:** PhotDM 1.1 Appendix C (the UType table of the REC) is the source. Readers compare utypes without regard
+8. **UTypes:** PhotDM 1.1 Appendix C (the UType table of the REC) is the source. Readers compare utypes without regard
    to letter case. VOTable 1.5 §4.6: utypes are opaque strings, case-folded only where a standard says so. SSA 1.1 §2.11
    is such a standard: "Both UTYPEs and UCDs are case-insensitive, and case should be ignored when comparing string
    values for equality." In use are
    `PhotDM:`, `photDM:`, `photdm:`, and also differences inside the name (SVO: `photdm:PhotCal.ZeroPoint.type`;
    Appendix C: `photdm:PhotCal.zeroPoint.type`).
-7. **The UCD and the utype of a PARAM must describe the same quantity. To be highlighted.** The first word of a UCD is
+9. **The UCD and the utype of a PARAM must describe the same quantity. To be highlighted.** The first word of a UCD is
    "what matters the most to describe a quantity" (UCD list 1.6, App. D.2). So:
    - zero-point flux: `phot.flux.density` (optionally `;arith.zp`), as in PhotDM 1.1 App. C; not `phot.mag;arith.zp`
      (the Note §3.1);
@@ -33,14 +39,14 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
    A UCD whose first word contradicts the utype and the unit is an error. PhotDM 1.1's own 2MASS example (App. D)
    contradicts its App. C; the SVO Filter Profile Service today writes `phot.flux.density` with the utype
    `photdm:PhotCal.zeroPoint.flux.value`.
-8. **PhotDM does not restrict the zero-point flux to Jy.** `ZeroPoint.flux` is of type `Phot:Flux`, which has its own
+10. **PhotDM does not restrict the zero-point flux to Jy.** `ZeroPoint.flux` is of type `Phot:Flux`, which has its own
    `ucd` and `unitexpression` (VO-DML); App. C gives `Jy` and `phot.flux.density` as defaults only; §3.4.1 leaves "the
    characterization of the type of flux to the units". A zero point in electron/s is a non-default PhotDM value. In
    VOTable the PARAM's `unit` and `ucd` carry it.
-9. **Zero-point type as a word:** `Pogson`, `Asinh`, `LinearFlux` (PhotDM 1.1 §3.4.4, Table 2, and the class names).
+11. **Zero-point type as a word:** `Pogson`, `Asinh`, `LinearFlux` (PhotDM 1.1 §3.4.4, Table 2, and the class names).
    PhotDM also has integer forms (App. C: int, default 0; VO-DML: ivoa:integer {0=Pogson, 1=Asinh, 2=Linear}); readers
    should accept 0, 1, 2 too. SVO writes `ZeroPointType` = `Pogson` as a string.
-10. **A unit on the reference value of the zero point:** `mag` for Pogson and asinh (VOUnits 1.1: "The VOUnits symbol
+12. **A unit on the reference value of the zero point:** `mag` for Pogson and asinh (VOUnits 1.1: "The VOUnits symbol
     for magnitudes is mag"); for a linear zero point, the unit of the value column (PhotDM §3.7.1: "the measurement of
     reference"). Mention PhotDM §3.4.2, which calls the reference magnitude "a dimensionless variable".
     For a dimensionless value column (for example SDSS maggies, f/f0) and its linear reference value: writers use
@@ -53,10 +59,10 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
 
 ## Time
 
-11. **Exposure is never required.** The Note does not mention exposure. Exposures may differ from point to point. If
+13. **Exposure is never required.** The Note does not mention exposure. Exposures may differ from point to point. If
     given: a column, or a PARAM when constant, with the UCD `time.duration;obs.exposure` (ObsCore 1.1 `t_exptime`; SSA
     1.1 `Char.TimeAxis.Coverage.Support.Extent`).
-12. **`TIMEPIXR`, from FITS 4.0 §9.4.2:** "the position within the pixel, from 0.0 to 1.0, to which the time-stamp
+14. **`TIMEPIXR`, from FITS 4.0 §9.4.2:** "the position within the pixel, from 0.0 to 1.0, to which the time-stamp
     refers". Optional. Valid for any exposure length, because it is a fraction. `TIMEDEL` (a fixed bin width) is not
     taken over.
     - Writers SHOULD give the middle of the exposure and say so with `TIMEPIXR="0.5"`.
@@ -74,18 +80,18 @@ Positions for discussion, not final decisions. Section numbers refer to the vers
 
 ## Coupling
 
-13. **Roles on FIELDref/PARAMref:** we propose what we consider the better solution, explain why, and cite both what
+15. **Roles on FIELDref/PARAMref:** we propose what we consider the better solution, explain why, and cite both what
     VOTable says (§4.9; §9.1: "The FIELDref and PARAMref elements may have a utype and ucd attribute") and what the Note
     says (§3.1: FIELDs "MUST reference the group using the VOTable ref attribute"), including where they disagree.
     Alternatives: [coupling-group.md](coupling-group.md).
-14. **Background from the Note's own history** (<https://github.com/ivoa/TimeSeries>, issues of 2020):
+16. **Background from the Note's own history** (<https://github.com/ivoa/TimeSeries>, issues of 2020):
     - #9: the association of a value with its error was deferred, "a discussion on this topic would need a larger
       context". Our answer: [coupling-group.md](coupling-group.md), §2.
     - #5: the origin of filter metadata (archive or curator) was deferred for the same reason. This is our case of a
       zero point added by the publisher.
     - #8: reserved PARAM names were preferred over utypes: "when you define two ways to express the same thing, in the
       end both won't work reliably".
-    - #36: a controlled vocabulary for the magnitude system was asked for and not done (item 5).
+    - #36: a controlled vocabulary for the magnitude system was asked for and not done (item 7).
     - #4: a new VOTable element (FILTERSYS) found "no consensus". Hence no new elements or attributes here either.
     - #6: one table with a filter column (calibration per row) is still open ([coupling-group.md](coupling-group.md),
       open question 8).
