@@ -5,12 +5,12 @@
 ## Motivation
 
 This work started from a practical task: building a client that finds light curves of one object in many archives.
-Going through about twenty archives, I found that their light curves are very varied, and that much of this variety
-cannot be described with the IVOA Note
+Going through about twenty archives, we found that their light curves are very varied, and that this variety cannot
+always be fully described with the IVOA Note
 [Time Series: Annotation of light curves in VOTable](https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/TimeSeries.pdf)
 (version 0.1, 2023) as it stands.
 
-The annotation, as I understand it, is needed so that a script, reading only the metadata and never the column names,
+The annotation, as we understand it, is needed so that a script, reading only the metadata and never the column names,
 can recognise the role of each column, pair each value with its error, time and flags, convert between fluxes,
 magnitudes and calibrated units, and so compare light curves from different archives.
 
