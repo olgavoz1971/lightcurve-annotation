@@ -49,6 +49,20 @@ Other abbreviations (PhotDM, Meas, UCD, utype, VO-DML, App. C) are explained in 
 Further inside PhotDM 1.1: the MIVOT example writes `ZeroPoint.type` as `ivoa:string` `"Pogson"`; the UType example in
 App. D writes `zptype` with `datatype="float"`.
 
+**Practice: the SVO Filter Profile Service writes the zero-point type as a word.** For every filter it serves, e.g.
+2MASS H ([evidence/svo_fps_2MASS.H_20261220.vot](../evidence/svo_fps_2MASS.H_20261220.vot)):
+
+```xml
+<PARAM name="ZeroPointType" value="Pogson" ucd="meta.code" utype="photdm:PhotCal.ZeroPoint.type" datatype="char" arraysize="*"/>
+```
+
+SVO FPS is the main VO service for filter and calibration metadata. The Note's `filterIdentifier` syntax,
+"Facility/Subcategory.Band" (§3.1, e.g. `GAIA/GAIA2.G`), is the SVO FPS identifier form, although the Note does not
+name SVO. So the published practice for the type is the word (`Pogson`), as in PhotDM's own
+MIVOT example and in the Table 2 names, while App. C and the VO-DML define an integer. A word is also
+self-explanatory in the file. (Note also the letter case in SVO's utype, `ZeroPoint.type`, against App. C `zeroPoint.type`: see decisions,
+item 8.)
+
 **The UType names and the VO-DML ids differ by design.** UTypes (App. C) are for VOTable attributes; VO-DML ids are
 for MIVOT. For `utype` attributes, App. C is the list to use.
 
