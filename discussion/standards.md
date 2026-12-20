@@ -1,5 +1,9 @@
 # What the existing standards already give
 
+The aim: a deterministic script, reading only the VOTable metadata and never the column names, must find the role
+of each column (value, error, time, flag, limit), pair values with their errors, times and flags, convert fluxes and
+magnitudes into calibrated values, and interpret the time stamps.
+
 Working notes. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
 (Nebot et al.; dated 2020-05-05 on its title page, published 2023-11-22,
 <https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/>). It is the document this work extends.
