@@ -26,6 +26,9 @@ The main points of the proposed extension:
 Terms are reused from existing standards (VOTable, PhotDM, Meas, UCD, VOUnits, FITS); anything new is marked as our
 own pattern. The cases come from files the archives publish.
 
+**The proposal:** [Light curve annotation](proposal/light-curve-annotation.md). The documents in
+[discussion/](discussion/) give the reasons behind it.
+
 ## Terms used in these documents
 
 Each discussion document defines "the Note" at its top; the other short names are listed here.
@@ -48,6 +51,7 @@ Each discussion document defines "the Note" at its top; the other short names ar
 
 | Path | What |
 | --- | --- |
+| [proposal/light-curve-annotation.md](proposal/light-curve-annotation.md) | The proposal: *Light curve annotation* (first draft) |
 | [references.md](references.md) | The standards and documents used, with versions and links |
 | [discussion/decisions.md](discussion/decisions.md) | Positions reached so far |
 | [discussion/standards.md](discussion/standards.md) | What the existing standards already give, and where they disagree |

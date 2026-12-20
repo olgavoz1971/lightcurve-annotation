@@ -10,11 +10,11 @@ Note defines and adds what is needed for a light curve to be interpreted from it
 ## Abstract
 
 Light curves published by different archives can be read and compared by software only if the metadata say what each
-column is and how the columns relate. The Note defines a calibration group (`PHOTCAL`) and reuses `TIMESYS` for this.
-Real light curves show three gaps: which error, time and flags belong to which value is not stated; the calibration
-terms are incomplete and cannot describe fluxes in instrumental units; and the moment of the exposure to which a time
-stamp refers is not stated. We propose a coupling group, a completed calibration group, and a statement of the time
-stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards.
+column is and how the columns relate. The Note gives the basis for this: a calibration group (`PHOTCAL`) and the use of
+`TIMESYS`. The variety of light curves that archives publish suggests three extensions: stating which error, time and
+flags belong to which value; calibration terms that also cover fluxes in instrumental units; and the moment of the
+exposure to which a time stamp refers. We propose a coupling group, a completed calibration group, and a statement of
+the time stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards.
 
 ## Conformance-related definitions
 
@@ -24,22 +24,25 @@ RFC 2119.
 ## 1 Introduction
 
 The Note describes how a light curve is published in a VOTable: a `PHOTCAL` group per photometric band, columns
-referencing it, a `TIMESYS` for the time columns, and ObsCore `PARAM`s marking the table as a light curve. The aim of
+referencing it, a `TIMESYS` for the time columns, and ObsCore `PARAM`s marking the table as a light curve. It gives a
+simple, practical basis, and providers use it: ESA for Gaia DR4, GAVO and ARI for earlier Gaia releases. The aim of
 this document is that a deterministic, rule-based script, reading only the metadata and never the column names, can
 recognise the role of each column, pair each value with its error, time and flags, convert between fluxes, magnitudes
 and calibrated units, and interpret the time stamps.
 
-Light curves from real archives show where the Note, as it stands, is not enough:
+The Note was meant as a minimal first step, and its authors left some topics for a wider discussion. The variety of
+light curves that archives publish shows where an extension would help:
 
-- **Coupling.** The Note connects a column only to its calibration. In a table with more than one value (several
-  bands, several measurements per row, or several algorithms), nothing says which error, time and flags belong to which
+- **Coupling.** The Note connects a column to its calibration; the association of a value with its error was left for
+  "a larger context" (GitHub issue #9 of the Note). In a table with more than one value (several bands, several
+  measurements per row, or several algorithms), the metadata do not yet say which error, time and flags belong to which
   value; only the column names suggest it.
-- **Calibration.** The `PHOTCAL` terms are a subset of the Photometry Data Model (PhotDM) and partly inconsistent with
-  PhotDM 1.1: the zero point has a magnitude UCD but a flux unit, and the type of zero point (Pogson, asinh, linear) and
-  the reference magnitude are missing. Fluxes in instrumental units, such as electrons per second, cannot be calibrated
-  from the metadata.
+- **Calibration.** The `PHOTCAL` terms take from the Photometry Data Model (PhotDM) what magnitudes with a zero point
+  in Jy need. PhotDM 1.1, published in 2022 after the Note was drafted, offers more: the type of zero point (Pogson,
+  asinh, linear) and the reference magnitude, and it gives the zero-point flux a flux UCD. With these, fluxes in
+  instrumental units, such as electrons per second, can also be calibrated from the metadata.
 - **Time stamp.** A time stamp may refer to the start, the middle or the end of the exposure, and archives differ in
-  this. The Note does not say how to state it.
+  this. The Note does not cover this yet.
 
 We propose:
 
@@ -58,7 +61,7 @@ Nothing here needs a new VOTable element or attribute, and files that follow the
 
 The Note's use cases (supernova classification, long-term analysis of variable stars, microlensing events, follow-up
 of supernovae) all require that photometry of one object be combined, in one band or in several. Combining needs three
-things the Note does not give: which error and time belong to which value, a calibration that works in any unit, and
+things beyond the scope of the Note: which error and time belong to which value, a calibration that works in any unit, and
 the position of each time stamp in its exposure. The use cases below describe the data that make this hard. Each is
 taken from files the archives publish (see [evidence](../evidence/README.md)).
 
@@ -444,10 +447,10 @@ of the fluxes.
 
 Columns as in the ATLAS result (`MJD`, `uJy`, `duJy`, `m`, `dm`); one table per filter (Note, section 4.2). The time
 stamp is the start of a 30 s exposure; the description says the MJD is "not corrected to Solar System barycentre" but
-does not name the time scale.
+names neither the time scale nor the reference position, so both are `UNKNOWN`.
 
 ```xml
-<TIMESYS ID="atlas_mjd" refposition="TOPOCENTER" timeorigin="MJD-origin" timescale="UNKNOWN"/>
+<TIMESYS ID="atlas_mjd" refposition="UNKNOWN" timeorigin="MJD-origin" timescale="UNKNOWN"/>
 
 <GROUP name="measure">
   <FIELDref ref="uJy"  ucd="phot.flux.density"/>
@@ -460,7 +463,7 @@ does not name the time scale.
 <GROUP>
   <FIELDref ref="MJD"/>
   <PARAM name="TIMEPIXR" datatype="double" value="0"/>
-  <PARAM name="exposure" ucd="time.duration;obs.exposure" datatype="double" unit="s" value="30"/>
+  <PARAM name="t_exptime" ucd="time.duration;obs.exposure" datatype="double" unit="s" value="30"/>
 </GROUP>
 ```
 
