@@ -14,9 +14,7 @@ column is and how the columns relate. The Note defines a calibration group (`PHO
 Real light curves show three gaps: which error, time and flags belong to which value is not stated; the calibration
 terms are incomplete and cannot describe fluxes in instrumental units; and the moment of the exposure to which a time
 stamp refers is not stated. We propose a coupling group, a completed calibration group, and a statement of the time
-stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards. With the
-completed calibration, a flux in instrumental units may carry two calibrations at once, one to magnitudes and one,
-linear, to physical units, so that magnitude columns become optional.
+stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards.
 
 ## Conformance-related definitions
 
@@ -319,7 +317,7 @@ on writers.
 ## 5 Serialisation examples
 
 The examples use the columns of real files (see [evidence](../evidence/README.md)); `DATA` and unrelated columns are
-omitted. Values in square brackets are still to be filled in from the providers' documentation.
+omitted.
 
 ### 5.1 Gaia DR4 epoch photometry (UC1, UC2)
 
@@ -410,8 +408,8 @@ identifier is the one of the SVO Filter Profile Service.
   <FIELDref ref="SAP_FLUX"/>
   <FIELDref ref="PDCSAP_FLUX"/>
   <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="TESS/TESS.Red"/>
-  <PARAM name="zeroPointFlux" ucd="phot.flux" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="'electron'.s**-1" value="1"/>
-  <PARAM name="referenceMagnitude" ucd="phot.mag" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="float" unit="mag" value="[TESS zero point, TESS documentation]"/>
+  <PARAM name="zeroPointFlux" ucd="phot.flux" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="'electron'.s**-1" value="15000"/>
+  <PARAM name="referenceMagnitude" ucd="phot.mag" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="float" unit="mag" value="10"/>
   <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
 </GROUP>
 
@@ -433,6 +431,11 @@ identifier is the one of the SVO Filter Profile Service.
   <PARAM name="TIMEPIXR" datatype="double" value="0.5"/>
 </GROUP>
 ```
+
+The zero point is written as the TESS Instrument Handbook states it: "The TESS cameras create 15,000 e− /s for a star
+of m = 10" (version 0.1, draft of 6 December 2018, section 6.7.1, p. 37), that is 20.44 mag for 1 e⁻/s. The source does
+not say whether this applies to `SAP_FLUX`, to `PDCSAP_FLUX` or to both; here both are connected to the group. The
+Handbook gives the figure as an approximation, in a section on saturation.
 
 `SAP_BKG` is in no `measure` group, so it is not a dependent variable of the table (section 3.5), although its unit is that
 of the fluxes.
@@ -486,6 +489,8 @@ does not name the time scale.
   photometry*, arXiv:2612.05482 (v2), section 2 (released zero points, passbands v3.5).
 - *Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in
   Space and Time*, arXiv:2612.03531 (v1), section 2.1 (processing zero points, passbands v3.4).
+- *TESS Instrument Handbook*, version 0.1 (draft of 6 December 2018), MAST,
+  <https://archive.stsci.edu/missions-and-data/tess>, section 6.7.1.
 - ESA, *Gaia DR4 passbands*, <https://www.cosmos.esa.int/web/gaia/dr4-passbands> (updated 2026-12-18): archive
   magnitude offsets for passbands v3.5.
 - RFC 2119, Key words for use in RFCs to indicate requirement levels, 1997.
