@@ -1,6 +1,6 @@
 # Which columns belong together: the coupling group
 
-The aim: a deterministic script, reading only the VOTable metadata and never the column names, must find which
+The aim: a deterministic, rule-based script, reading only the VOTable metadata and never the column names, must find which
 columns belong together and what role each one plays (value, error, time, flag, limit).
 
 Discussion note. **"The Note"** in this document is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1
@@ -20,7 +20,7 @@ learn this without reading names, also for data like these (column names as the 
 | # | Data | Difficulty |
 | --- | --- | --- |
 | 1 | MMT-9: magnitude in white light (`Mag`), magnitude corrected to V (`MagCalib`; the archive states "MagCalib = Mag + (B-V)*ColorTerm"), one error (`Magerr`) for both | one error serves two values with different calibrations |
-| 2 | ASAS-SN V3: `flux`, `flux_err` (mJy), `mag`, `mag_err`, `limit` (mag), `quality` (bits), `detected` (0/1); the service publishes the difference flux (`sub`) and the reference-added flux (`sub_ref`) as separate products; **[ours, hypothetical]** if both were published in one table, they would share the error of the difference image, the limit and the quality | limit, quality and error serve two fluxes; in `mag`, a non-detection holds the limit ("detected: magnitude; not detected: 5-sigma limit") |
+| 2 | ASAS-SN V3: `flux`, `flux_err` (mJy), `mag`, `mag_err`, `limit` (mag), `quality` (bits), `detected` (0/1), `reference_index`. In the reference-added product (`sub_ref`), `flux_err` is the "per-exposure uncertainty; shared reference term omitted". The reference term ("shared by rows with the same reference_index") is published once per reference image in the file header, and each row selects it with `reference_index` | one value with two error parts, one per row and one shared by many rows and stored outside the columns; in `mag`, a non-detection holds the limit ("detected: magnitude; not detected: 5-sigma limit") |
 | 3 | Gaia DR4 epoch photometry per CCD: `sm_flux`, `sm_flux_error`, `sm_flux_over_error`, `sm_mag`, `sm_obs_time`, and the same five `af_*` as arrays of up to 9; all ten listed by FIELDref, without roles, in one PHOTCAL group (the FIELDs carry no `ref` to it); flag columns `transit_acq_flags`, `ccd_acq_flags` (array), … with `meta.code.qual` | two values of each kind in one calibration; two time columns; arrays; flags per transit and per CCD |
 | 4 | AAVSO: `mag`, `uncert`, `fainterThan` (0/1), `band` | the limit is in the value column, marked by a flag; the band changes from row to row |
 | 5 | ASAS-3: `MAG_0`…`MAG_4` and `MER_0`…`MER_4` for five apertures (data file); the help page calls the errors `ERR_x`: "ERR_x are not individual photometric errors, but average for the frame" | which kind of error |
@@ -105,7 +105,7 @@ The calibration group also does the coupling.
 
 - Case 1: works (the error is listed in both PHOTCAL groups).
 - Case 3: needs two PHOTCAL groups with the same calibration copied.
-- Case 2: the limit, the quality and the time sit in a group named PHOTCAL.
+- Case 2: the two error parts, the limit, the quality and the time sit in a group named PHOTCAL.
 - One group, two jobs: "how is it calibrated" and "what belongs together".
 
 ### B. A separate coupling group with explicit roles (preferred)
@@ -146,24 +146,22 @@ Examples below write the role as a UCD on the FIELDref (option B1 in §6); with 
 </GROUP>
 ```
 
-**Case 2, ASAS-SN, difference flux and total flux in one table**
+**Case 2, ASAS-SN, reference-added flux with both error parts.** Written as a publisher would write it if the shared
+reference term were given as a column (the value repeated in all rows of one reference image):
 
 ```xml
 <GROUP name="measure">
-  <FIELDref ref="flux_diff"     ucd="phot.flux.density"/>
-  <FIELDref ref="flux_diff_err" ucd="stat.error;phot.flux.density"/>
-  <FIELDref ref="limit"         ucd="phot.mag;stat.max"/>
-  <FIELDref ref="quality"       ucd="meta.code.qual"/>
-  <FIELDref ref="bjd"           ucd="time.epoch"/>
-</GROUP>
-<GROUP name="measure">
-  <FIELDref ref="flux_total"    ucd="phot.flux.density"/>   <!-- difference flux + reference flux -->
-  <FIELDref ref="flux_diff_err" ucd="stat.error;phot.flux.density"/>
-  <FIELDref ref="limit"         ucd="phot.mag;stat.max"/>
-  <FIELDref ref="quality"       ucd="meta.code.qual"/>
-  <FIELDref ref="bjd"           ucd="time.epoch"/>
+  <FIELDref ref="flux"         ucd="phot.flux.density"/>               <!-- difference flux + reference flux -->
+  <FIELDref ref="flux_err"     ucd="stat.error;phot.flux.density"/>    <!-- per exposure -->
+  <FIELDref ref="ref_flux_err" ucd="stat.error.sys;phot.flux.density"/><!-- shared by the rows of one reference image -->
+  <FIELDref ref="limit"        ucd="phot.mag;stat.max"/>
+  <FIELDref ref="quality"      ucd="meta.code.qual"/>
+  <FIELDref ref="bjd"          ucd="time.epoch"/>
 </GROUP>
 ```
+
+Whether the shared term is a systematic error in the Meas sense is open question 4. Keeping it as metadata, one value
+per reference image selected by `reference_index`, needs the same mechanism as open question 8.
 
 **Case 3, Gaia DR4 per CCD.** One PHOTCAL group for the fluxes, and two measure groups:
 
@@ -219,7 +217,7 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
 | | A | B | C |
 | --- | --- | --- | --- |
 | One error for two values (case 1) | yes | yes | yes |
-| Flags and limits shared by two values (case 2) | yes, inside PHOTCAL | yes | yes, inside PHOTCAL |
+| Two error parts, a limit and a flag for one value (case 2) | yes, inside PHOTCAL | yes | yes, inside PHOTCAL |
 | Two values, one calibration (case 3) | calibration copied | yes | yes |
 | One value, several calibrations | yes | yes | group copied |
 | Explicit roles | yes | yes | yes |
@@ -233,8 +231,9 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
 2. **Role attribute and words:** B1 (UCD) or B2 (utype), §6.
 3. **A magnitude computed from a flux** (Gaia `sm_mag` from `sm_flux`): its own group with the same error, or a second
    value in the flux group? Meas has one value per Measure, so its own group fits better.
-4. **Kind of error** (ASAS-3 frame average; ASAS-SN "shared reference term omitted"): `stat.error.sys` exists, but these
-   are not systematic errors in the Meas sense. Is the description enough?
+4. **Kind of error.** ASAS-3: a frame-average error instead of a per-star error. ASAS-SN `sub_ref`: a per-exposure
+   error plus a reference term shared by all rows of one reference image. `stat.error.sys` (Meas `Error.sysError`) is the
+   nearest existing word for the shared term; for the frame average it is doubtful. Is the description enough?
 5. **A value column that holds a limit in some rows** (ASAS-SN `mag`, AAVSO `mag` with `fainterThan`): the group can say
    "this flag belongs to this value", but no document says "flag value 1 = this row is a limit". `meta.code.error`
    covers both limit and uncertainty flags in VizieR ([standards.md](standards.md), D).
@@ -242,5 +241,6 @@ Cost of B: one new group name. Readers that know only the Note ignore the new gr
    member, as an exception to rule 3?
 7. **Time in the measure group:** the TIMEPIXR group ([decisions.md](decisions.md), item 14) could become a PARAM of the
    same group, or stay a separate group around the time column.
-8. **Calibration changing from row to row** (AAVSO `band`; the Note's issue #6, still open): one TABLE per band, as the
+8. **Calibration changing from row to row** (AAVSO `band`; the same mechanism would select the ASAS-SN reference
+   error by `reference_index`; the Note's issue #6, still open): one TABLE per band, as the
    Note does, or a column whose values are IDs of PHOTCAL groups (proposed in issue #6)?

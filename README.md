@@ -3,7 +3,7 @@
 **Status: work in progress, for discussion. This is not an IVOA document.**
 
 This repository collects use cases from real archives and proposals for annotating photometric time series in
-VOTable. The goal is that a deterministic script can, from the metadata alone and without reading column names:
+VOTable. The goal is that a deterministic, rule-based script can, from the metadata alone and without reading column names:
 
 - find the role of each column (value, error, time, quality flag, limit);
 - pair values with their errors, flags and times;

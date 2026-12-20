@@ -1,6 +1,6 @@
 # What the existing standards already give
 
-The aim: a deterministic script, reading only the VOTable metadata and never the column names, must find the role
+The aim: a deterministic, rule-based script, reading only the VOTable metadata and never the column names, must find the role
 of each column (value, error, time, flag, limit), pair values with their errors, times and flags, convert fluxes and
 magnitudes into calibrated values, and interpret the time stamps.
 
