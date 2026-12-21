@@ -102,6 +102,17 @@ forced photometry gives "Modified Julian date of the start of the exposure (all 
 combines the two must know this; with exposures of tens of seconds to minutes, the difference matters for fast
 variability and for timing.
 
+### UC6 Faint and negative fluxes
+
+Forced photometry and difference imaging give fluxes that can be zero or negative. They are measurements, not missing
+data. Rubin publishes such fluxes in nJy: "Forced fluxes on difference images can be negative. It is not recommended
+to convert forced fluxes to magnitudes, but if they are positive, … the corresponding AB magnitude (m) is:
+m = -2.5log(f) + 31.4". SDSS publishes asinh magnitudes, which "behave reasonably at low signal-to-noise ratio and even
+at negative values of flux, where the logarithm in the Pogson magnitude fails", and fluxes relative to the flux of a
+zero-magnitude object (maggies). The SDSS Stripe 82 light curves give both for every point. A script must know that a
+magnitude is an asinh magnitude, and with which softening parameter, or it reads faint points as Pogson magnitudes; and
+it must calibrate a flux that has no unit because it is a fraction of the zero-point flux.
+
 ### Requirements
 
 The use cases lead to the following requirements on the annotation.
@@ -495,6 +506,60 @@ microJanskys (uJy) are related simply by m = -2.5*log10(uJy) + 23.9"; it is writ
 of the flux, as for Gaia (section 3.3). `uJy` is already a flux density in a physical unit. The description gives no
 filter identifier; it refers to Tonry et al. (2018a) for the passbands.
 
+### 5.5 SDSS Stripe 82 light curve (UC6)
+
+Columns of the SDSS Stripe 82 Light-Motion Curve Catalogue (Bramich et al. 2008, Table 3). The catalogue is plain text,
+so the `FIELD` names here are ours. A file gives five rows per epoch, one per band; the example shows the u band, one
+table per band (Note, section 4.2). The softening parameter (b = 1.4 × 10^-10 for u) and the zero-point flux (3631 Jy)
+are those of the SDSS documentation; the light curve files give neither.
+
+```xml
+<TIMESYS ID="hjd" refposition="HELIOCENTER" timeorigin="MJD-origin" timescale="UNKNOWN"/>
+
+<!-- calibration of the asinh magnitude -->
+<GROUP name="PHOTCAL" ID="phot_sys-u-asinh" ucd="phot" utype="PhotDM:PhotCal">
+  <FIELDref ref="psf_lup"/>
+  <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="SLOAN/SDSS.u"/>
+  <PARAM name="zeroPointType" ucd="meta.code" utype="photDM:PhotCal.zeroPoint.type" datatype="char" arraysize="*" value="Asinh"/>
+  <PARAM name="zeroPointFlux" ucd="phot.flux.density" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="double" unit="Jy" value="3631"/>
+  <PARAM name="softeningParameter" ucd="phot.calib" utype="photDM:AsinhZeroPoint.softeningParameter" datatype="double" unit="" value="1.4e-10"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="AB"/>
+</GROUP>
+
+<!-- linear calibration of the flux relative to f0 (maggies), directly to Jy -->
+<GROUP name="PHOTCAL" ID="phot_sys-u-lin" ucd="phot" utype="PhotDM:PhotCal">
+  <FIELDref ref="psf_flux"/>
+  <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="SLOAN/SDSS.u"/>
+  <PARAM name="zeroPointType" ucd="meta.code" utype="photDM:PhotCal.zeroPoint.type" datatype="char" arraysize="*" value="LinearFlux"/>
+  <PARAM name="zeroPointFlux" ucd="phot.flux.density" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="double" unit="Jy" value="3631"/>
+  <PARAM name="referenceMagnitude" ucd="phot.flux" utype="photDM:PhotCal.zeroPoint.referenceMagnitude.value" datatype="double" unit="" value="1"/>
+  <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="AB"/>
+</GROUP>
+
+<GROUP name="measure">
+  <FIELDref ref="psf_flux"     ucd="phot.flux"/>            <!-- unit="": a fraction of f0 -->
+  <FIELDref ref="psf_flux_err" ucd="stat.error;phot.flux"/>
+  <FIELDref ref="psf_lup"      ucd="phot.mag"/>
+  <FIELDref ref="psf_lup_err"  ucd="stat.error;phot.mag"/>
+  <FIELDref ref="hjd"          ucd="time.epoch"/>
+  <FIELDref ref="phot_cal_tag" ucd="meta.code.qual"/>       <!-- "1 = Calibrated, 0 = Uncalibrated" -->
+  <FIELDref ref="flag1"        ucd="meta.code.qual"/>
+  <FIELDref ref="flag2"        ucd="meta.code.qual"/>
+</GROUP>
+```
+
+A script reads: `psf_flux` and `psf_lup` are one measurement. The `Asinh` group converts the magnitude to a flux, also
+where the flux is negative; the `LinearFlux` group converts `psf_flux` directly, F = 3631 Jy · f. For the first u point
+of the evidence file, a flux of −2.28815 × 10^-11 with an asinh magnitude of 24.7233, both routes give −8.31 × 10^-8 Jy
+(computed by us). A Pogson magnitude does not exist for this point.
+
+SDSS states that its standard source is "close to but not exactly the AB source (3631 Jy)", with uAB = uSDSS − 0.04
+mag; the Jy values are as good as that. The time column is described as "Heliocentric Julian date (days)", with values
+near 51800; the paper does not give the offset. We read them as HJD − 2400000.5 (`MJD-origin`): in the 46,170 points
+we checked (the first 300 files of one archive file), the day fractions lie between 0.1 and 0.5, which with this origin
+is 02:24–12:00 UT, night at Apache Point Observatory; with the origin 2400000 it would be daytime. The time scale is
+not stated.
+
 ## 6 Open issues
 
 1. The name of the coupling group (`measure`, from the Meas 1.0 class `Measure`, or `measurement`), and whether it gets
@@ -524,6 +589,14 @@ filter identifier; it refers to Tonry et al. (2018a) for the passbands.
   doi:10.1088/1538-3873/aabadf.
 - *TESS Instrument Handbook*, version 0.1 (draft of 6 December 2018), MAST,
   <https://archive.stsci.edu/missions-and-data/tess>, section 6.7.1.
+- Bramich, D. M., et al. 2008, *Light and Motion in SDSS Stripe 82: The Catalogues*, MNRAS 386, 887, arXiv:0801.4894,
+  section 2.5 and Table 3; data at <https://das.sdss.org/value_added/stripe_82_variability/SDSS_82_public/>.
+- SDSS DR17, *Measures of Flux and Magnitude*, <https://www.sdss4.org/dr17/algorithms/magnitudes/>, and *Flux
+  Calibration*, <https://www.sdss4.org/dr17/algorithms/fluxcal/> (fetched 2026-12-21).
+- Lupton, R. H., Gunn, J. E., Szalay, A. S. 1999, *A Modified Magnitude System that Produces Well-Behaved Magnitudes,
+  Colors, and Errors Even for Low Signal-to-Noise Ratio Measurements*, AJ 118, 1406, arXiv:astro-ph/9903081.
+- Rubin Observatory, Data Preview 2, tutorial 201.06, *ForcedSourceOnDiaObject table*,
+  <https://dp2.lsst.io/tutorials/notebook/201/notebook-201-06.html> (fetched 2026-12-21).
 - RFC 2119, Key words for use in RFCs to indicate requirement levels, 1997.
 
 Full entries and links: [references.md](../references.md).

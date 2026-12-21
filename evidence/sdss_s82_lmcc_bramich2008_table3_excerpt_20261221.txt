@@ -1,0 +1,38 @@
+# EXCERPT. Bramich et al. 2008, MNRAS 386, 887, arXiv:0801.4894 (v1), section 2.5 and Table 3, text extracted from the arXiv PDF on 2026-12-21 (layout ours, words unchanged).
+
+Section 2.5: The ASCII light-motion curve file contains a header line describing the column meanings, followed by exactly five rows for each epoch (one row for each wave band) in strict time order.
+
+Table 3. The list of columns that make up a light-motion curve in the LMCC along with a brief description.
+
+Column Number Column Name Type Description
+
+1 Run INTEGER SDSS imaging run
+2 Rerun INTEGER Version of the SDSS frames pipeline used to process the data
+3 Field INTEGER SDSS field number along a strip
+4 Camcol INTEGER SDSS camera column
+5 Filter INTEGER SDSS wave band (0 = u, 1 = g, 2 = r, 3 = i, 4 = z)
+6 Object Type INTEGER Object classification (3 = Galaxy, 6 = Star)
+7 RA DOUBLE Right ascension J2000 (deg)
+8 Dec DOUBLE Declination J2000 (deg)
+9 Row FLOAT CCD row coordinate (pix)
+10 Column FLOAT CCD column coordinate (pix)
+11 HJD DOUBLE Heliocentric Julian date (days)
+12 PSF Luptitude FLOAT PSF magnitude (lup)∗
+13 PSF Luptitude Error FLOAT Uncertainty on the PSF magnitude (lup)∗
+14 PSF Flux FLOAT PSF flux normalised by the flux from a zero-th magnitude object
+15 PSF Flux Error FLOAT Uncertainty on the PSF flux
+16 Exp Luptitude FLOAT Exponential magnitude (lup)∗
+17 Exp Luptitude Error FLOAT Uncertainty on the exponential magnitude (lup)∗
+18 Exp Flux FLOAT Exponential flux normalised by the flux from a zero-th magnitude object
+19 Exp Flux Error FLOAT Uncertainty on the exponential flux
+20 Sky FLOAT Sky background brightness (lup arcsec−2 )∗
+21 Sky Error FLOAT Uncertainty on the sky background brightness (lup arcsec−2 )∗
+22 FWHM FLOAT Full-width half-maximum of the PSF (arcsec)
+23 Photometric Calibration Tag INTEGER Flag indicating the photometric calibration status (1 = Calibrated, 0 = Uncalibrated)
+24 Photometric Zero Point FLOAT Fractional flux offset applied to the flux values
+25 Flag 1 LONG Object flags (tsObj file tag FLAGS)
+26 Flag 2 LONG More object flags (tsObj file tag FLAGS2)
+27 Astrometric Calibration Tag INTEGER Flag indicating the astrometric calibration status (1 = Calibrated, 0 = Uncalibrated)
+28 RA Correction DOUBLE Correction applied to right ascension (deg)
+29 Dec Correction DOUBLE Correction applied to declination (deg)
+∗ See Lupton, Gunn & Szalay (1999) and Stoughton et al. (2002) for the definition of a luptitude.

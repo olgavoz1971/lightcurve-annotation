@@ -1,9 +1,9 @@
 # Annotated cases
 
 This document applies the proposal [Light curve annotation](../proposal/light-curve-annotation.md) to every light curve
-we use as evidence: the cases of [coupling-group.md](coupling-group.md), §1, and ATLAS forced photometry. It checks
-whether the proposal fits all of them, and lists what remains open. The proposal itself shows only a few of these
-annotations (its section 5).
+we use as evidence: the cases of [coupling-group.md](coupling-group.md), §1, ATLAS forced photometry, and SDSS Stripe
+82. It checks whether the proposal fits all of them, and lists what remains open. The proposal itself shows only a few
+of these annotations (its section 5).
 
 **"The Note"** is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1 (Nebot et al.; dated
 2020-05-05 on its title page, published 2023-11-22, <https://www.ivoa.net/documents/Notes/LightCurveTimeSeries/20231122/>).
@@ -419,7 +419,35 @@ Open:
 - `Date` and `Time` are strings without a time system; they are left out of the groups. The time scale of `MJD` is
   not stated.
 
-## 11. What the cases show
+## 11. SDSS Stripe 82 (asinh magnitudes and maggies)
+
+[Evidence, light curve](../evidence/sdss_s82_lmcc_lc_03_00_00.041_+00_56_14.995_excerpt_20261221.txt);
+[evidence, column descriptions](../evidence/sdss_s82_lmcc_bramich2008_table3_excerpt_20261221.txt);
+[evidence, SDSS documentation](../evidence/sdss_dr17_magnitudes_fluxcal_excerpt_20261221.txt). The Light-Motion Curve
+Catalogue (Bramich et al. 2008) gives, for every point, a "PSF Luptitude" (an asinh magnitude) and a "PSF flux
+normalised by the flux from a zero-th magnitude object" (a flux in maggies, f/f0), each with its error; the same for an
+exponential profile; "Heliocentric Julian date (days)"; a "Photometric Calibration Tag" (1 = Calibrated, 0 =
+Uncalibrated) and two object flags. A file has "exactly five rows for each epoch (one row for each wave band)". Many u
+points have a negative flux and a finite asinh magnitude.
+
+Annotation: the proposal's example 5.5, an `Asinh` group for the magnitude and a `LinearFlux` group for the flux, both
+with f0 = 3631 Jy; b = 1.4 × 10^-10 for u from the SDSS documentation.
+
+Fits. The flux and the asinh magnitude are one measurement; both calibrations give the same Jy, also for negative
+fluxes. The PSF and the exponential-profile values are two measurements, in two groups that share the time and flags.
+
+Open:
+
+- The light curve files give neither b nor f0; they come from the SDSS documentation, and SDSS is only "close to"
+  AB (uAB = uSDSS − 0.04 mag).
+- The band changes from row to row (open issue 6); one table per band avoids it.
+- The offset of the time column is not stated. **[ours]** The values (near 51800) are HJD − 2400000.5: in 46,170 points
+  (the first 300 files of `LMCC.RA_03_to_04.tar.bz2`) the day fractions lie between 0.1 and 0.5, that is 02:24–12:00
+  UT, night at Apache Point Observatory; with the origin 2400000 the observations would fall in daytime. The time scale
+  is not stated.
+- "Photometric Zero Point", a "Fractional flux offset applied to the flux values", is already applied and is left out.
+
+## 12. What the cases show
 
 | Case | Coupling fits | Open |
 | --- | --- | --- |
@@ -433,6 +461,7 @@ Open:
 | 8 AAVSO | yes | limit flag (3); band per row (6) |
 | 9 ASAS-3 | yes | kind of error (4) |
 | 10 MMT-9 | yes | — |
+| 11 SDSS Stripe 82 | yes | band per row (6); b and f0 only in the documentation |
 
 The `measure` group fits every case: no case needs a new element or a new kind of group. What remains open is already
 in the proposal's open issues.

@@ -1,0 +1,52 @@
+# EXCERPT (HTML tags removed) from https://www.sdss4.org/dr17/algorithms/magnitudes/ (sections "Flux units: maggies and nanomaggies" and "SDSS Asinh Magnitudes") and https://www.sdss4.org/dr17/algorithms/fluxcal/ (AB conversion), fetched 2026-12-21 with curl.
+
+== magnitudes ==
+ Flux units: maggies and nanomaggies 
+ In SDSS-III/IV, we express all fluxes in terms of nanomaggies, which are a convenient linear unit. For example, quantities labeled petroFlux , psfFlux , etc. are (unless otherwise stated) in these units. In each case, there is a corresponding asinh magnitude , such as petroMag , psfMag etc., explained further below. 
+ A "maggy" is the flux f of the source relative to the standard source f 0 (which defines the zeropoint of the magnitude scale). Therefore, a "nanomaggy" is 10 -9 times a maggy. To relate these quantities to standard magnitudes, an object with flux f given in nMgy has a Pogson magnitude : 
+ m  = [22.5 mag] - 2.5 log 10   f . 
+ Note that magnitudes listed in the SDSS catalog, however, are not standard Pogson magnitudes, but asinh magnitudes . 
+ The standard source for each SDSS band is close to but not exactly the AB source (3631 Jy), meaning that a nanomaggy is approximately 3.631×10 -6  Jy. However, our current understanding is that the absolute calibration of the SDSS system has some percent-level offsets relative to AB, discussed in detail in the section on AB calibration . 
+ Back to Top 
+ SDSS Asinh Magnitudes 
+ Magnitudes within the SDSS are expressed as inverse hyperbolic sine (or "asinh") magnitudes, described in detail by Lupton, Gunn & Szalay (1999) . They are sometimes referred to informally as luptitudes . The transformation from linear flux measurements to asinh magnitudes is designed to be virtually identical to the standard astronomical magnitude at high signal-to-noise ratio, but to behave reasonably at low signal-to-noise ratio and even at negative values of flux, where the logarithm in the Pogson magnitude fails. This allows us to report a magnitude even in the absence of a formal detection; we quote no upper limits in our photometry. 
+ The asinh magnitudes are characterized by a softening parameter b , the typical 1-sigma noise of the sky in a PSF aperture in 1′′ seeing. The relation between detected flux f and asinh magnitude m is: 
+ m = -2.5/ln(10) * [asinh(( f / f 0 )/(2 b )) + ln( b )]. 
+ Here, f 0 is given by the classical zero point of the magnitude scale, i.e. , f 0 is the flux of an object with conventional magnitude of zero. The quantity b is measured relative to f 0 , and thus is in maggies; it is given in the table of asinh softening parameters below (Table 21 in the EDR paper ), along with the asinh magnitude associated with a zero flux object. The table also lists the flux corresponding to 10 f 0 , above which the asinh magnitude and the traditional logarithmic magnitude differ by less than 1% in flux. For details on converting asinh magnitudes to other flux measures, see converting counts to magnitudes . 
+ Asinh Softening Parameters 
+ Filter 
+ b 
+ Zero-flux Magnitude [ m ( f / f 0 = 0)] 
+ m ( f / f 0 = 10 b ) 
+ u 
+ 1.4×10 -10 
+ 24.63 
+ 22.12 
+ g 
+ 0.9×10 -10 
+ 25.11 
+ 22.60 
+ r 
+ 1.2×10 -10 
+ 24.80 
+ 22.29 
+ i 
+ 1.8×10 -10 
+ 24.36 
+ 21.85 
+ z 
+ 7.4×10 -10 
+ 22.83 
+ 20.32 
+ Back to Top 
+ Fiber Magnitudes: fiberMag and fiber2Mag 
+ Fiber magnitudes reflect the flux contained within the aperture of an spectroscopic fiber in each band. In the case of fiberMag we assume an aperture appropriate to the SDSS spectrograph (3′′ in diameter). In the case of fiber2Mag we assume an aperture appropriate to the BOSS spectrograph (2′′ in diameter). 
+
+== fluxcal ==
+ Conversion from SDSS ugriz magnitudes to AB ugriz magnitudes 
+ The SDSS photometry is intended to be on the AB system (Oke & Gunn 1983) , by which a magnitude 0 object should have the same counts as a source of F ν = 3631 Jy. However, this is known not to be exactly true, such that the photometric zeropoints are slightly off the AB standard. We continue to work to pin down these shifts. Our present estimate, based on comparison to the STIS standards of Bohlin, Dickinson, & Calzetti (2001) and confirmed by SDSS photometry and spectroscopy of fainter hot white dwarfs, is that the u band zeropoint is in error by 0.04 mag, u AB = u SDSS - 0.04 mag, and that g, r , and i are close to AB. The z band zeropoint is not as certain at this time, but there is mild evidence that it may be shifted by about 0.02 mag in the sense z AB = z SDSS + 0.02 mag. 
+ The large shift in the u band was expected because the adopted magnitude of the SDSS standard BD+17 in Fukugita et al. (1996) was computed at zero airmass, thereby making the assumed u response bluer than that of the USNO system response. 
+ These statements are certainly not precise to better than 0.01 mag; in addition, they depend on the system response of the SDSS 2.5-meter, which was measured by Doi et al. (2010) and found to differ somewhat from the curves used to estimate the offsets just mentioned, and to probably be a function of time. They estimate the u-g change due to these differences to be at the 0.01 to 0.02 mag level. 
+ As explained in the preceding section, the SDSS system is nearly an AB system. Assuming you know the correction from SDSS zeropoints to AB zeropoints (see above) , you can turn the AB magnitudes into a flux density using the AB zeropoint flux density. The AB system is defined such that every filter has a zero-point flux density of 3631 Jy (1 Jy = 1 Jansky = 10 -26 W Hz -1 m -2 = 10 -23 erg s -1 Hz -1 cm -2 ). 
+ To obtain a flux density from SDSS data, you need to work out f/f 0 (e.g. from the asinh magnitudes in the photoObj files by using the inverse of the relations given on the magnitudes page ). This number is then the also the object's flux density, expressed as fraction of the AB zeropoint flux density. Therefore, the conversion to flux density is 
+ S = 3631 Jy * f/f 0 

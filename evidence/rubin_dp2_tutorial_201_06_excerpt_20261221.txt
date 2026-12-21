@@ -1,0 +1,5 @@
+# EXCERPT (HTML tags removed, whitespace collapsed) from https://dp2.lsst.io/tutorials/notebook/201/notebook-201-06.html (Rubin Data Preview 2, tutorial 201.06, ForcedSourceOnDiaObject table), fetched 2026-12-21 with curl.
+
+2.2.3. Fluxes and flags ¶ A forced fit of the Point Spread Function (PSF) at the object's coordinates in each individual visit_image and difference_image . psfFlux , psfFluxErr psfDiffFlux , psfDiffFluxErr Forced fluxes on difference images can be negative. It is not recommended to convert forced fluxes to magnitudes, but if they are positive, the fluxes ($f$) are in nanojanskies and the corresponding AB magnitude ($m$) is: $m = -2.5\log(f) + 31.4$. Flags A variety of flags indicating whether pixels that are saturated, or affected by cosmic rays, contributed to the source's measurements. pixelFlags_*
+
+psfFlux float Flux derived from linear least-squares fit of psf model forced on the calexp nJy psfFluxErr float Uncertainty on the flux derived from linear least-squares fit of psf model forced on the calexp nJy psfFlux_flag boolean Failure to derive linear le
