@@ -68,10 +68,8 @@ Nothing here needs a new VOTable element or attribute, and files that follow the
 ## 2 Use cases
 
 The Note's use cases (supernova classification, long-term analysis of variable stars, microlensing events, follow-up
-of supernovae) all require that photometry of one object be combined, in one band or in several. Combining needs three
-things beyond the scope of the Note: which error and time belong to which value, a calibration that works in any unit and
-can be refined without breaking existing scripts, and the position of each time stamp in its exposure. The use cases below describe the data that make this hard. Each is
-taken from files the archives publish (see [evidence](../evidence/README.md)).
+of supernovae) hold for this proposal as well. Besides them, the use cases below describe data that a script cannot yet
+interpret from the metadata alone. Each is taken from what the archives publish (see [evidence](../evidence/README.md)).
 
 ### UC1 Absolute calibration from the metadata alone
 
