@@ -188,11 +188,11 @@ refer to the versions in [references.md](../references.md).
     `TABLE` and `VALUES` it means "the same, reused"), and it would widen the proposal to non-photometric series, which
     the Note leaves out ("Non-photometric time series will replace this mechanism with some other requirement",
     Note, section 3.2). A rule "at most one ancillary member per UCD" was dropped as a corner case; it is open issue 7.
-    (Proposal, sections 3.2, 3.5, 5.3; UC4.)
+    (Proposal, sections 3.2, 3.5, 5.3; UC3.)
 29. **Refined calibrations are added, never replaced.** Gaia DR4 made its archive magnitudes with the zero points of the
     intermediate passbands v3.4 (G 25.6237) and published the official v3.5 (G 25.6273, "recommended"); the fluxes are
     "unaffected" (ESA DR4 passbands page and `zeropt_v3.4.txt`, `zeropt_v3.5.txt`, in
-    [evidence](../evidence/README.md)). This is the new use case UC7, with the requirement "Stability". A refined
+    [evidence](../evidence/README.md)). This is the new use case UC6, with the requirement "Stability". A refined
     calibration is a new `PHOTCAL` group; the old one stays, and a magnitude column keeps the group it was computed
     with. Each group carries the PhotDM 1.1 term `PhotCal.identifier` as the `PARAM` `photCalIdentifier`; two groups
     of the same `zeroPointType` for one column MUST have different identifiers, and a script chooses by identifier. A
@@ -201,5 +201,5 @@ refer to the versions in [references.md](../references.md).
     `ref` stays on the original group, and new groups are listed by `FIELDref`. A hypothetical refinement with
     real-looking numbers was rejected: readers drop the word "hypothetical" and take the numbers as fact. The Gaia
     calibration details (BP and RP, the Jy zero point of the new set) are out of the proposal's scope. This updates
-    item 22: the released value is now named in UC7, while the examples keep 25.6237, the value of the archive
-    magnitudes. (Proposal, UC7, requirements, section 3.3.)
+    item 22: the released value is now named in UC6, while the examples keep 25.6237, the value of the archive
+    magnitudes. (Proposal, UC6, requirements, section 3.3.)

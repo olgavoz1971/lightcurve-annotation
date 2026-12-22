@@ -78,18 +78,14 @@ instrumental units. Gaia DR4 publishes fluxes in electrons per second and magnit
 groups give a zero point in Jy only. Gaia DR4 also gives magnitudes without errors; the error follows from the flux
 error, if the script knows that the magnitude was computed from that flux.
 
-### UC2 Several bands in one table
-
-Gaia DR4 epoch photometry gives G, BP and RP in one row, each with its own time (`g_obs_time`, `bp_obs_time`,
-`rp_obs_time`). A script must take each band's time for that band's flux.
-
-### UC3 Several measurements of one band in one row
+### UC2 Several values in one row
 
 Gaia DR4 per-CCD photometry gives, in each row, one value from the sky mapper (`sm_flux`, with its error, magnitude and
 time) and up to nine from the astrometric field (`af_flux` and the others, as arrays). All are in the G band, under one
-calibration. A script must pair each value with its own error and time.
+calibration. Gaia DR4 epoch photometry gives G, BP and RP in one row, each with its own time and calibration. A script
+must pair each value with its own error and time.
 
-### UC4 Several algorithms in one file
+### UC3 Several algorithms in one file
 
 A TESS light curve from the SPOC pipeline gives two fluxes for the same data: simple aperture photometry (`SAP_FLUX`)
 and the corrected flux (`PDCSAP_FLUX`), each with its error, sharing one `TIME` and one `QUALITY` flag. Next to them is
@@ -97,14 +93,14 @@ the background (`SAP_BKG`, with its error), a flux in the same unit that is not 
 describes the conditions of one, e.g. for masking points where the background is high. A script must find each flux
 with its error, time and flags, must not take the background for a value, and must know which flux it belongs to.
 
-### UC5 Position of the time stamp in the exposure
+### UC4 Position of the time stamp in the exposure
 
 TESS states that its time stamps refer to the middle of the exposure (`TIMEPIXR = 0.5` in the FITS header). ATLAS
 forced photometry gives "Modified Julian date of the start of the exposure (all exposures are 30s)". A script that
 combines the two must know this; with exposures of tens of seconds to minutes, the difference matters for fast
 variability and for timing.
 
-### UC6 Faint and negative fluxes
+### UC5 Faint and negative fluxes
 
 Forced photometry and difference imaging give fluxes that can be zero or negative. They are measurements, not missing
 data. Rubin publishes such fluxes in nJy: "Forced fluxes on difference images can be negative. It is not recommended
@@ -115,7 +111,7 @@ zero-magnitude object (maggies). The SDSS Stripe 82 light curves give both for e
 magnitude is an asinh magnitude, and with which softening parameter, or it reads faint points as Pogson magnitudes; and
 it must calibrate a flux that has no unit because it is a fraction of the zero-point flux.
 
-### UC7 A calibration refined after release
+### UC6 A calibration refined after release
 
 Gaia DR4 computed the magnitudes in its archive with the zero points of an intermediate passband set, v3.4 (for G,
 25.6237), and published the official set, v3.5, next to it (for G, 25.6273, "recommended"). ESA asks users "to
@@ -283,12 +279,12 @@ linear flux measurements". Using them for instrumental fluxes in the optical ext
 #### Refined calibrations
 
 A refined calibration is added as a new `PHOTCAL` group; the old group stays, so that a script written for it finds it
-unchanged (UC7). Each group then carries its own `photCalIdentifier`, which PhotDM 1.1 defines as "a unique identifier
+unchanged (UC6). Each group then carries its own `photCalIdentifier`, which PhotDM 1.1 defines as "a unique identifier
 of the Photometry calibration instance". Two groups of the same `zeroPointType` for one column MUST have different
 identifiers, and a script chooses between them by identifier; no group is marked as preferred. The `DESCRIPTION` of
 each group explains the difference to people.
 
-For Gaia DR4 G (UC7), the flux `g_flux` keeps its `Pogson` group with 25.6237 and gets a second one with 25.6273; a
+For Gaia DR4 G (UC6), the flux `g_flux` keeps its `Pogson` group with 25.6237 and gets a second one with 25.6273; a
 `LinearFlux` group gets a second one with the new mR (see "Two calibrations for one flux"). The flux values do not change. The magnitude
 column `g_mag` keeps the group it was computed with. A provider that connects a column to its group with the `ref`
 attribute keeps `ref` on the original group and lists the new group by `FIELDref` only, so that a client that knows
@@ -438,7 +434,7 @@ converts it to a Vega magnitude, the `LinearFlux` group directly to Jy (section 
 10^(0.4 · 25.6237), derived by us from the Gaia zero point. Without the `g_mag` column, the file would lose no
 information.
 
-### 5.2 Gaia DR4 per-CCD photometry (UC3)
+### 5.2 Gaia DR4 per-CCD photometry (UC2)
 
 ESA's `PHOTCAL` group for G (as in 5.1) stays as published. Two `measure` groups are added:
 
@@ -466,7 +462,7 @@ ESA's `PHOTCAL` group for G (as in 5.1) stays as published. Two `measure` groups
 The flags given per CCD (`ccd_acq_flags` and others, arrays) are left out: the file does not say which of their
 elements belong to the sky mapper and which to the astrometric field.
 
-### 5.3 TESS SPOC light curve (UC4, UC5)
+### 5.3 TESS SPOC light curve (UC3, UC4)
 
 Columns and time keywords as in the SPOC FITS file (`TIME` is BJD − 2457000 in TDB; `TIMEPIXR = 0.5`). The filter
 identifier is the one of the SVO Filter Profile Service.
@@ -513,7 +509,7 @@ Handbook gives the figure as an approximation, in a section on saturation.
 background is not a dependent variable of the table (section 3.5), although its unit is that of the fluxes. The file
 does not say whether the background also describes `PDCSAP_FLUX`, so it is not listed there.
 
-### 5.4 ATLAS forced photometry (UC5)
+### 5.4 ATLAS forced photometry (UC4)
 
 Columns as in the ATLAS result (`MJD`, `uJy`, `duJy`, `m`, `dm`); one table per filter (Note, section 4.2). The time
 stamp is the start of a 30 s exposure; the description says the MJD is "not corrected to Solar System barycentre" but
@@ -551,7 +547,7 @@ microJanskys (uJy) are related simply by m = -2.5*log10(uJy) + 23.9"; it is writ
 of the flux, as for Gaia (section 3.3). `uJy` is already a flux density in a physical unit. The description gives no
 filter identifier; it refers to Tonry et al. (2018a) for the passbands.
 
-### 5.5 SDSS Stripe 82 light curve (UC6)
+### 5.5 SDSS Stripe 82 light curve (UC5)
 
 Columns of the SDSS Stripe 82 Light-Motion Curve Catalogue (Bramich et al. 2008, Table 3). The catalogue is plain text,
 so the `FIELD` names here are ours. A file gives five rows per epoch, one per band; the example shows the u band, one
@@ -662,7 +658,7 @@ Full entries and links: [references.md](../references.md).
 | 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter`; PhotDM defaults always applied | decisions, items 11, 12, 19, 21; [standards.md](../discussion/standards.md) |
 | 3.3 | Utypes compared without regard to letter case | decisions, item 8 |
 | 3.3 | Two calibrations for one flux: `Pogson` and `LinearFlux` | decisions, item 23; PhotDM 1.1, sections 3.4–3.7 |
-| 3.3 | Refined calibrations added as new groups; `photCalIdentifier` (UC7) | decisions, item 29 |
+| 3.3 | Refined calibrations added as new groups; `photCalIdentifier` (UC6) | decisions, item 29 |
 | 3.4 | `TIMEPIXR`; exposure time optional | decisions, items 13, 14 |
 | 3.4 | A missing `TIMEPIXR` means "not stated" (departs from the FITS default 0.5) | decisions, item 14 |
 | 3.5 | New: interpretation by clients (reader's guide) | decisions, item 18 |
