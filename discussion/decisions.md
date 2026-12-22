@@ -168,3 +168,38 @@ refer to the versions in [references.md](../references.md).
     break older readers. Flags given per transit are members of every group of that transit; flags given per CCD in
     arrays whose elements the file does not assign are left out. (Proposal, sections 3.2 and 5; the former open issue 3
     is removed, and the later issues are renumbered.)
+27. **Only values are calibrated by a `PHOTCAL` group.** A `Pogson` or `Asinh` zero point applied to a flux error gives
+    nonsense (a `LinearFlux` one would give the right answer), and with two calibrations for one flux the error would
+    sit in a group that must not be applied to it. The `measure` group already pairs the error with its value. Writers
+    SHOULD NOT list errors, signal-to-noise ratios, times or flags in a `PHOTCAL` group. Not a MUST: the Note's own
+    example gives `flux_error` the attribute `ref="phot_sys-G"` (Note, section 4.2), and files that follow the Note stay
+    valid. For files without `measure` groups, the fallback of section 3.5 no longer takes a column with a `stat.error`,
+    `stat.error.sys` or `stat.snr` UCD for a value. (Proposal, sections 3.3 and 3.5.)
+28. **Ancillary members.** A client may need the TESS background (`SAP_BKG`) as a curve of its own, linked to the flux
+    it belongs to, e.g. to mask points where the background is high; the same holds for seeing, airmass, centroids
+    and the exposure time. A role for each would never end, so the role table gets one row, "ancillary quantity: any
+    other UCD". An ancillary member is not a value (a background is `instr.background`, not `phot.flux`), and its error
+    is paired by the existing rule, which now says "member" instead of "value". The sentence "a reader ignores a member
+    whose role is not in the role table" (item 26) is removed: with this row no role is unknown, and a script that does
+    not need a member simply does not use it. A column shared by several values (one background for several apertures)
+    is listed in each group, as `TIME` is. `SAP_BKG` is listed only in the `SAP_FLUX` group: the file does not say that
+    it describes `PDCSAP_FLUX`. Considered and not taken: a measurement of any quantity with a nested
+    `GROUP name="related" ref="…"` between groups, because VOTable 1.5 gives `GROUP/@ref` no general meaning (for
+    `TABLE` and `VALUES` it means "the same, reused"), and it would widen the proposal to non-photometric series, which
+    the Note leaves out ("Non-photometric time series will replace this mechanism with some other requirement",
+    Note, section 3.2). A rule "at most one ancillary member per UCD" was dropped as a corner case; it is open issue 7.
+    (Proposal, sections 3.2, 3.5, 5.3; UC4.)
+29. **Refined calibrations are added, never replaced.** Gaia DR4 made its archive magnitudes with the zero points of the
+    intermediate passbands v3.4 (G 25.6237) and published the official v3.5 (G 25.6273, "recommended"); the fluxes are
+    "unaffected" (ESA DR4 passbands page and `zeropt_v3.4.txt`, `zeropt_v3.5.txt`, in
+    [evidence](../evidence/README.md)). This is the new use case UC7, with the requirement "Stability". A refined
+    calibration is a new `PHOTCAL` group; the old one stays, and a magnitude column keeps the group it was computed
+    with. Each group carries the PhotDM 1.1 term `PhotCal.identifier` as the `PARAM` `photCalIdentifier`; two groups
+    of the same `zeroPointType` for one column MUST have different identifiers, and a script chooses by identifier. A
+    `DESCRIPTION` alone was not enough, because a script cannot choose by free text. No group is marked as preferred.
+    Group `ID`s stay the same in later files (SHOULD: VOTable makes an `ID` unique only within one document). A column's
+    `ref` stays on the original group, and new groups are listed by `FIELDref`. A hypothetical refinement with
+    real-looking numbers was rejected: readers drop the word "hypothetical" and take the numbers as fact. The Gaia
+    calibration details (BP and RP, the Jy zero point of the new set) are out of the proposal's scope. This updates
+    item 22: the released value is now named in UC7, while the examples keep 25.6237, the value of the archive
+    magnitudes. (Proposal, UC7, requirements, section 3.3.)

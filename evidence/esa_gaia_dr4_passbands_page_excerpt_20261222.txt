@@ -1,0 +1,13 @@
+# EXCERPT (HTML tags removed; site navigation and the figures left out; text otherwise unchanged) from https://www.cosmos.esa.int/web/gaia/dr4-passbands, fetched 2026-12-22 with curl. The page heading and introduction, the section "Intermediate passbands for G, GBP and GRP used in Gaia DR4 data processing", and the page date.
+Passbands
+Gaia DR4 Passbands
+The Gaia DR4 passbands consist of the published G, GBP and GRP passbands complemented with the GRVS passband. Apart from the final Gaia DR4 passbands defining the Gaia photometric system for Gaia Data Release 4, a set of intermediate passbands is published as well, as was used in the data processing.
+Intermediate passbands for G, GBP and GRP used in Gaia DR4 data processing
+During the processing pipeline execution for Gaia DR4, an intermediate passband set (designated v3.4) was derived using an early, provisional XP instrument model to generate the integrated magnitudes published in the archive tables. These intermediate transmission curves are being published because they were utilised in the processing pipeline, specifically by Coordination Unit 8 (CU8) to evaluate bolometric corrections and for the simulation parameter files.
+Users processing data downloaded from the Gaia DR4 archive must account for a timing difference between the generation of archive magnitudes and the final passband standardisation. Subsequent validation over extended stellar samples revealed minor residual colour-dependent systematic trends in the v3.4 synthetic photometry. To eliminate these colour terms, the passband calibration pipeline was subsequently re-run using the definitive XP calibration to produce the updated, official v3.5 passband system.
+To align the published archive magnitudes with the official v3.5 photometric system, users should apply the following small additive offsets:
+Gtrue = Garchive + 0.0036
+GBP,true = GBP,archive + 0.0060
+GRP,true = GRP,archive
+Integrated photoelectron fluxes (measured in e⁻ s⁻¹) are fundamental raw quantities and are unaffected by these zero-point shifts.
+Published: 02/12/2026 / Updated: 18/12/2026

@@ -122,18 +122,21 @@ layout with a 30-min cadence. Two fluxes from different processing stages, `SAP_
 (`BJD - 2457000, days`, `TIMESYS = 'TDB'`, `TIMEREF = 'SOLARSYSTEM'`) and one `QUALITY` for all of them;
 `TIMEPIXR = 0.5`.
 
-Annotation: the proposal's example 5.3. Two `measure` groups share `TIME` and `QUALITY`; one `PHOTCAL` group with the
+Annotation: the proposal's example 5.3. Two `measure` groups share `TIME` and `QUALITY`; `SAP_BKG` and `SAP_BKG_ERR`
+are ancillary members of the `SAP_FLUX` group; one `PHOTCAL` group with the
 zero point of the TESS Instrument Handbook (15,000 e⁻/s for magnitude 10; [decisions.md](decisions.md), item 24); the
 `TIMEPIXR` group with 0.5.
 
 Fits. `SAP_FLUX` and `PDCSAP_FLUX` cannot be computed from each other by a calibration, so they are two measurements in
-two groups. `SAP_BKG` and `SAP_BKG_ERR` are in no `measure` group, so a reader does not take the background for a
-measurement, although its unit is the same.
+two groups. `SAP_BKG` (`instr.background`) is an ancillary member, so a reader does not take the background for a
+value, although its unit is the same, and knows which flux it belongs to. The file does not say whether it also
+describes `PDCSAP_FLUX`, so it is not listed there.
 
 Remarks:
 
 - `TIMECORR` ("barycentric correction") and `CADENCENO` ("unique cadence number") are not times of the measurement and
-  stay out of the groups.
+  stay out of the groups. The centroids (`PSF_CENTR1`, `MOM_CENTR1` and others) could be ancillary members; the example
+  leaves them out.
 - The exposure time is not given per time stamp: `EXPOSURE` is the "time on source" for the whole sector (19.54 d).
   `t_exptime` is optional and is left out.
 
@@ -346,7 +349,7 @@ Open:
   <FIELDref ref="mag"         ucd="phot.mag"/>
   <FIELDref ref="uncert"      ucd="stat.error;phot.mag"/>
   <FIELDref ref="JD"          ucd="time.epoch"/>
-  <FIELDref ref="fainterThan" ucd="meta.code.error"/>   <!-- a limit flag: role not in the proposal -->
+  <FIELDref ref="fainterThan" ucd="meta.code.error"/>   <!-- a limit flag: read as an ancillary member -->
 </GROUP>
 ```
 
@@ -355,7 +358,8 @@ Fits, for the value, its error and its time.
 Open:
 
 - `fainterThan` marks rows in which `mag` is a limit (open issue 3). VizieR uses `meta.code.error` for such flags
-  ([standards.md](standards.md), D); the proposal's role table has no role for it yet.
+  ([standards.md](standards.md), D); the proposal's role table has no role for it yet, so a reader takes it as an
+  ancillary member and does not learn that `mag` is then a limit.
 - `band` changes from row to row (open issue 6).
 - The time scale of `JD` is not stated in the header line.
 

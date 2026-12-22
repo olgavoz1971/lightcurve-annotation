@@ -12,8 +12,8 @@ Note defines and adds what is needed for a light curve to be interpreted from it
 Light curves published by different archives can be read and compared by software only if the metadata say what each
 column is and how the columns relate. The Note gives the basis for this: a calibration group (`PHOTCAL`) and the use of
 `TIMESYS`. The variety of light curves that archives publish suggests three extensions: stating which error, time and
-flags belong to which value; calibration terms that also cover fluxes in instrumental units; and the moment of the
-exposure to which a time stamp refers. We propose a coupling group, an extended calibration group, and a statement of
+flags belong to which value; calibration terms that also cover fluxes in instrumental units and calibrations refined
+after release; and the moment of the exposure to which a time stamp refers. We propose a coupling group, an extended calibration group, and a statement of
 the time stamp position, using only existing VOTable elements and terms from existing IVOA and FITS standards.
 
 ## Acknowledgments
@@ -44,20 +44,21 @@ topics for a wider discussion. The variety of light curves that archives publish
   value; only the column names suggest it.
 - **Calibration.** The `PHOTCAL` terms take from the Photometry Data Model (PhotDM) what magnitudes with a zero point
   in Jy need. PhotDM 1.1, published in 2022 after the Note was drafted, offers more: the type of zero point (Pogson,
-  asinh, linear) and the reference magnitude, and it gives the zero-point flux a flux UCD. With these, fluxes in
-  instrumental units, such as electrons per second, can also be calibrated from the metadata.
+  asinh, linear), the reference magnitude and an identifier of the calibration, and it gives the zero-point flux a flux
+  UCD. With these, fluxes in instrumental units, such as electrons per second, can also be calibrated from the
+  metadata, and a calibration refined after release can be added beside the old one.
 - **Time stamp.** A time stamp may refer to the start, the middle or the end of the exposure, and archives differ in
   this. This is outside the scope of the Note.
 
 We propose:
 
-1. **A coupling group** (`measure`): a `GROUP` that lists one value together with its errors, times and flags, each with
-   its role stated on the `FIELDref`. It is separate from the calibration group: `PHOTCAL` says how a value is
+1. **A coupling group** (`measure`): a `GROUP` that lists one value together with its errors, times, flags and the
+   quantities that describe its conditions, each with its role stated on the `FIELDref`. It is separate from the calibration group: `PHOTCAL` says how a value is
    calibrated, `measure` says what belongs together.
 2. **An extended calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type and the
    reference magnitude added, and zero points allowed in any flux unit. A flux in instrumental units (e.g. electrons
    per second) may then be connected to two `PHOTCAL` groups: a Pogson one, for magnitudes, and a linear one, for
-   fluxes in Jy.
+   fluxes in Jy. A refined calibration is added as a new group with its own identifier.
 3. **The time stamp position**: `TIMEPIXR`, taken from FITS, stating where in the exposure a time stamp lies.
 
 Nothing here needs a new VOTable element or attribute, and files that follow the Note stay valid (section 4).
@@ -66,8 +67,8 @@ Nothing here needs a new VOTable element or attribute, and files that follow the
 
 The Note's use cases (supernova classification, long-term analysis of variable stars, microlensing events, follow-up
 of supernovae) all require that photometry of one object be combined, in one band or in several. Combining needs three
-things beyond the scope of the Note: which error and time belong to which value, a calibration that works in any unit, and
-the position of each time stamp in its exposure. The use cases below describe the data that make this hard. Each is
+things beyond the scope of the Note: which error and time belong to which value, a calibration that works in any unit and
+can be refined without breaking existing scripts, and the position of each time stamp in its exposure. The use cases below describe the data that make this hard. Each is
 taken from files the archives publish (see [evidence](../evidence/README.md)).
 
 ### UC1 Absolute calibration from the metadata alone
@@ -92,8 +93,9 @@ calibration. A script must pair each value with its own error and time.
 
 A TESS light curve from the SPOC pipeline gives two fluxes for the same data: simple aperture photometry (`SAP_FLUX`)
 and the corrected flux (`PDCSAP_FLUX`), each with its error, sharing one `TIME` and one `QUALITY` flag. Next to them is
-the background (`SAP_BKG`), a flux in the same unit that is not a measurement of the target. A script must find each
-flux with its error, time and flags, and must not take the background for a value.
+the background (`SAP_BKG`, with its error), a flux in the same unit that is not a measurement of the target but
+describes the conditions of one, e.g. for masking points where the background is high. A script must find each flux
+with its error, time and flags, must not take the background for a value, and must know which flux it belongs to.
 
 ### UC5 Position of the time stamp in the exposure
 
@@ -113,6 +115,16 @@ zero-magnitude object (maggies). The SDSS Stripe 82 light curves give both for e
 magnitude is an asinh magnitude, and with which softening parameter, or it reads faint points as Pogson magnitudes; and
 it must calibrate a flux that has no unit because it is a fraction of the zero-point flux.
 
+### UC7 A calibration refined after release
+
+Gaia DR4 computed the magnitudes in its archive with the zero points of an intermediate passband set, v3.4 (for G,
+25.6237), and published the official set, v3.5, next to it (for G, 25.6273, "recommended"). ESA asks users "to
+align the published archive magnitudes with the official v3.5 photometric system" by small offsets, and states that the
+fluxes in e⁻ s⁻¹ "are unaffected by these zero-point shifts" (ESA, Gaia DR4 passbands page and its files
+`zeropt_v3.4.txt` and `zeropt_v3.5.txt`). One flux then has two published calibrations, and the magnitude column was
+made with one of them. A script must tell the calibrations apart from the metadata, and scripts written for the first
+one must not break when the second is added.
+
 ### Requirements
 
 The use cases lead to the following requirements on the annotation.
@@ -124,6 +136,8 @@ The use cases lead to the following requirements on the annotation.
 3. **One concept per group.** Calibration, coupling and the time stamp position are stated in separate groups, so each
    statement is made once and in one place.
 4. **Metadata only.** Roles and relations of columns are stated in the metadata. A client never needs the column names.
+5. **Stability.** A refined calibration is added, not replaced: a script written for the earlier calibration finds it
+   unchanged.
 
 ## 3 Annotation
 
@@ -139,8 +153,8 @@ The use cases lead to the following requirements on the annotation.
 
 ### 3.2 The `measure` `GROUP`
 
-The `measure` group couples one measurement with the columns that belong to it: its errors, its time or times, and its
-quality flags. It does not describe calibration; each value is calibrated through its `PHOTCAL` group (section 3.3).
+The `measure` group couples one measurement with the columns that belong to it: its errors, its time or times, its
+quality flags, and the quantities that describe its conditions. It does not describe calibration; each value is calibrated through its `PHOTCAL` group (section 3.3).
 VOTable 1.5 already provides the means: a `GROUP` for "a value and its error" (section 4.9), and `FIELDref` elements
 that "may have a utype and ucd attribute" (section 9.1).
 
@@ -158,6 +172,7 @@ The group is defined by the following terms:
   | signal-to-noise ratio | `stat.snr;…` |
   | time | `time.epoch`, `time.start`, `time.end` |
   | quality flag | `meta.code.qual` |
+  | ancillary quantity | any other UCD, e.g. `instr.background`, `instr.obsty.seeing`, `obs.airMass`, `pos.cartesian.x`, `time.duration;obs.exposure` |
 
 - **`DESCRIPTION`** OPTIONAL.
 
@@ -168,8 +183,11 @@ Constraints:
   `SAP_FLUX` and `PDCSAP_FLUX`, are different measurements and go into different groups. Each value **MUST** be
   connected to a `PHOTCAL` group, with the `ref` attribute as in the Note or by being listed in the `PHOTCAL` group with
   a `FIELDref`; both ways are valid and add up.
-- An error belongs to the value whose UCD begins with the second word of the error's UCD: `stat.error;phot.flux` to the
-  `phot.flux` member, `stat.error;phot.mag` to the `phot.mag` member.
+- An error belongs to the member whose UCD begins with the second word of the error's UCD: `stat.error;phot.flux` to
+  the `phot.flux` member, `stat.error;phot.mag` to the `phot.mag` member, `stat.error;instr.background` to the
+  `instr.background` member.
+- An ancillary member describes the conditions of the measurement and is not a value. A background flux is therefore
+  written `instr.background`, not `phot.flux`.
 - A group holds at most one flux member and at most one magnitude member. Each of them has at most one statistical
   error, one systematic error and one signal-to-noise ratio, following Meas 1.0 [meas.003] for the errors.
 - Several time members **MAY** be given when they differ in role or in the `TIMESYS` they reference. One of them
@@ -177,10 +195,13 @@ Constraints:
   section 4.1).
 - Several quality flags **MAY** be given: providers often publish more than one flag for one measurement. A reader
   keeps them all.
-- A reader ignores a member whose role is not in the table above.
 - A column **MAY** be a member of several `measure` groups, for one time or one flag shared by several values.
 
 ### 3.3 Calibration: `PHOTCAL` extended
+
+**Members.** A `PHOTCAL` group calibrates values. An error is converted through its value (section 3.5), never by the
+group alone. Writers SHOULD NOT list errors, signal-to-noise ratios, times or flags in a `PHOTCAL` group; in files that
+follow the Note, an error that references the group with `ref` is accepted.
 
 Changes to the Note's `PARAM`s:
 
@@ -205,6 +226,7 @@ omit a `PARAM` whose value is the default. The softening parameter has no usable
 | `zeroPointType` | `meta.code` | `photDM:PhotCal.zeroPoint.type` | `Pogson`, `Asinh` or `LinearFlux`; default `Pogson` |
 | `referenceMagnitude` | `phot.mag` (for `LinearFlux`: the UCD of the value column) | `photDM:PhotCal.zeroPoint.referenceMagnitude.value` | the reference value, `unit="mag"` (for `LinearFlux`: the unit of the value column); default 0 (for `LinearFlux`: 1) |
 | `softeningParameter` | `phot.calib` | `photDM:AsinhZeroPoint.softeningParameter` | for `Asinh`, dimensionless, `unit=""` (VOUnits 1.1, section 2.8); no default |
+| `photCalIdentifier` | `meta.id` | `photDM:PhotCal.identifier` | an identifier of the calibration, `datatype="char"`; no default; required when a column has two groups of the same `zeroPointType` (see "Refined calibrations" below) |
 
 Utypes are compared without regard to letter case (SSA 1.1, section 2.11).
 
@@ -249,13 +271,32 @@ Consequences:
 
 - The flux column is connected to two `PHOTCAL` groups. The VOTable `ref` attribute holds one identifier only, so
   both groups list the column by `FIELDref` (section 3.2).
-- A client chooses the group by its `zeroPointType`: `Pogson` for magnitudes, `LinearFlux` for physical fluxes.
+- A client chooses the group by its `zeroPointType`: `Pogson` for magnitudes, `LinearFlux` for physical fluxes; and,
+  among groups of the same type, by their `photCalIdentifier`.
 - Magnitude columns become optional. A provider may publish only the flux and its error; a client derives the
   magnitude and its error from the `Pogson` group, and the flux in Jy from the `LinearFlux` group, where the relative
   error is unchanged.
 
 PhotDM describes linear zero points as "commonly used in Radio, Far Infrared and X-ray spectral ranges" for "relative
 linear flux measurements". Using them for instrumental fluxes in the optical extends their use, not their meaning.
+
+#### Refined calibrations
+
+A refined calibration is added as a new `PHOTCAL` group; the old group stays, so that a script written for it finds it
+unchanged (UC7). Each group then carries its own `photCalIdentifier`, which PhotDM 1.1 defines as "a unique identifier
+of the Photometry calibration instance". Two groups of the same `zeroPointType` for one column MUST have different
+identifiers, and a script chooses between them by identifier; no group is marked as preferred. The `DESCRIPTION` of
+each group explains the difference to people.
+
+For Gaia DR4 G (UC7), the flux `g_flux` keeps its `Pogson` group with 25.6237 and gets a second one with 25.6273; a
+`LinearFlux` group gets a second one with the new mR (see "Two calibrations for one flux"). The flux values do not change. The magnitude
+column `g_mag` keeps the group it was computed with. A provider that connects a column to its group with the `ref`
+attribute keeps `ref` on the original group and lists the new group by `FIELDref` only, so that a client that knows
+only the Note reads the file as before. Providers SHOULD keep the `ID` of a group the same in later files and never
+reuse it for another calibration.
+
+A flux in instrumental units needs only a new group when the zero point is refined, while magnitudes must be shifted
+or recomputed. This is one more reason to publish the instrumental fluxes.
 
 ### 3.4 Time stamp position
 
@@ -281,18 +322,19 @@ on writers.
 2. In each, read the `ucd` of every `FIELDref`. Its first words give the role (table in section 3.2). A `FIELDref`
    without a `ucd` MAY be read with the UCD of its `FIELD`; the client should report that it did so.
 3. If the table has no `measure` group, fall back to the Note: every column referencing a `PHOTCAL` group is a value,
-   every column referencing a `TIMESYS` is a time, and the pairing is unknown.
+   except a column whose UCD begins with `stat.error`, `stat.error.sys` or `stat.snr`; every column referencing a
+   `TIMESYS` is a time; and the pairing is unknown.
 
 **Couple the columns.**
 
 1. In a group, the values are the members with the role value (a flux value, a magnitude value, or both); each error
-   belongs to the value whose UCD begins with the second word of the error's UCD.
+   belongs to the member whose UCD begins with the second word of the error's UCD.
 2. The time of a value is the time member of its group (the one marked `meta.main` if there are several).
 3. Array columns in one group are paired element by element.
 4. A signal-to-noise ratio is not an error. The error MAY be derived from it (value / ratio) only when the group has no
    error member.
-5. The dependent variables of the table are the values of the `measure` groups. Columns in no `measure` group (e.g. a
-   background flux) are not dependent variables, whatever their unit.
+5. The dependent variables of the table are the values of the `measure` groups. Ancillary members (e.g. a background
+   flux) and columns in no `measure` group are not dependent variables, whatever their unit.
 
 **Convert a flux in electrons per second into Jy (Gaia DR4, section 5.1).**
 
@@ -446,6 +488,8 @@ identifier is the one of the SVO Filter Profile Service.
   <FIELDref ref="SAP_FLUX_ERR" ucd="stat.error;phot.flux"/>
   <FIELDref ref="TIME"         ucd="time.epoch"/>      <!-- the same column ... -->
   <FIELDref ref="QUALITY"      ucd="meta.code.qual"/>
+  <FIELDref ref="SAP_BKG"      ucd="instr.background"/>
+  <FIELDref ref="SAP_BKG_ERR"  ucd="stat.error;instr.background"/>
 </GROUP>
 <GROUP name="measure">
   <FIELDref ref="PDCSAP_FLUX"     ucd="phot.flux"/>
@@ -465,8 +509,9 @@ of m = 10" (version 0.1, draft of 6 December 2018, section 6.7.1, p. 37), that i
 not say whether this applies to `SAP_FLUX`, to `PDCSAP_FLUX` or to both; here both are connected to the group. The
 Handbook gives the figure as an approximation, in a section on saturation.
 
-`SAP_BKG` is in no `measure` group, so it is not a dependent variable of the table (section 3.5), although its unit is that
-of the fluxes.
+`SAP_BKG` ("aperture phot. background flux") and its error are ancillary members of the `SAP_FLUX` group, so the
+background is not a dependent variable of the table (section 3.5), although its unit is that of the fluxes. The file
+does not say whether the background also describes `PDCSAP_FLUX`, so it is not listed there.
 
 ### 5.4 ATLAS forced photometry (UC5)
 
@@ -570,6 +615,8 @@ not stated.
    rows).
 5. The name of the `TIMEPIXR` group, and the UCD and utype of its `PARAM`.
 6. A calibration that changes from row to row (a filter column), kept open by the Note (GitHub issue #6).
+7. Two ancillary members of the same kind in one group (e.g. a local and a global background), each with an error: the
+   pairing rule of section 3.2 does not tell their errors apart.
 
 ## References
 
@@ -583,6 +630,8 @@ not stated.
 - Definition of the Flexible Image Transport System (FITS), version 4.0, 2018.
 - *Gaia Data Release 4: Classical pulsating stars, a gold mine for exploring the Milky Way in
   Space and Time*, arXiv:2612.03531 (v1), section 2.1 (zero points used for the archive magnitudes).
+- ESA, *Gaia DR4 Passbands*, <https://www.cosmos.esa.int/web/gaia/dr4-passbands> (updated 2026-12-18, fetched
+  2026-12-22), and its archive `gaia-dr4-passbands-20261218.zip`, files `zeropt_v3.4.txt` and `zeropt_v3.5.txt`.
 - ATLAS forced photometry, *Output Description*, <https://fallingstar-data.com/forcedphot/resultdesc/> (fetched
   2026-12-20).
 - Tonry, J. L., et al. 2018, *ATLAS: A High-cadence All-sky Survey System*, PASP 130, 064505,
@@ -607,10 +656,13 @@ Full entries and links: [references.md](../references.md).
 | --- | --- | --- |
 | 3.2 | New `measure` group with roles on `FIELDref`; one measurement per group | [coupling-group.md](../discussion/coupling-group.md); [decisions.md](../discussion/decisions.md), items 17, 18, 26 |
 | 3.2 | A column connected to `PHOTCAL` by `ref` or `FIELDref` | coupling-group.md, §4 |
+| 3.2 | Ancillary members (background, seeing, exposure time, …) in the `measure` group; errors paired with any member | decisions, item 28 |
+| 3.3, 3.5 | Only values are calibrated by `PHOTCAL`; errors through their value | decisions, item 27 |
 | 3.3 | `zeroPointFlux` UCD `phot.flux.density`; any flux unit; readers keep accepting `phot.mag;arith.zp` | decisions, items 9, 10, 20 |
 | 3.3 | `zeroPointType` as a word; `referenceMagnitude` with unit `mag`; `softeningParameter`; PhotDM defaults always applied | decisions, items 11, 12, 19, 21; [standards.md](../discussion/standards.md) |
 | 3.3 | Utypes compared without regard to letter case | decisions, item 8 |
 | 3.3 | Two calibrations for one flux: `Pogson` and `LinearFlux` | decisions, item 23; PhotDM 1.1, sections 3.4–3.7 |
+| 3.3 | Refined calibrations added as new groups; `photCalIdentifier` (UC7) | decisions, item 29 |
 | 3.4 | `TIMEPIXR`; exposure time optional | decisions, items 13, 14 |
 | 3.4 | A missing `TIMEPIXR` means "not stated" (departs from the FITS default 0.5) | decisions, item 14 |
 | 3.5 | New: interpretation by clients (reader's guide) | decisions, item 18 |
