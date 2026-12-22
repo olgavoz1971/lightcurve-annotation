@@ -213,9 +213,10 @@ optionally with `;arith.zp`, so that a reader does not take the zero point for a
 UCD names the quantity, here a magnitude, while the unit and the value describe a flux. Readers continue to accept it in
 files that follow the Note (section 4).
 
-Further `PARAM`s from PhotDM 1.1 (section 3.4 and Appendix C). A client always needs the type of the zero point and
-the reference value, so it always applies them: when a `PARAM` is absent, the PhotDM default is implied. Writers MAY
-omit a `PARAM` whose value is the default. The softening parameter has no usable default and MUST be given for `Asinh`.
+Further `PARAM`s from PhotDM 1.1 (section 3.4 and Appendix C) are listed below. A client always needs the zero-point
+type and the reference magnitude to apply a calibration. When `zeroPointType` or `referenceMagnitude` is absent, the
+PhotDM default in the table is implied, and writers MAY omit either of them when its value is the default. The
+softening parameter has no usable default and MUST be given for `Asinh`.
 
 | `name` | `ucd` | `utype` | value; default when absent |
 | --- | --- | --- | --- |
