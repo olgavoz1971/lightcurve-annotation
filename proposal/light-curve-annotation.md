@@ -53,7 +53,7 @@ topics for a wider discussion. The variety of light curves that archives publish
 We propose:
 
 1. **A coupling group** (`measure`): a `GROUP` that lists one value together with its errors, times, flags and the
-   quantities that describe its conditions, each with its role stated on the `FIELDref`. It is separate from the calibration group: `PHOTCAL` says how a value is
+   quantities that describe its conditions, each with a UCD on its `FIELDref` from which its role follows. It is separate from the calibration group: `PHOTCAL` says how a value is
    calibrated, `measure` says what belongs together.
 2. **An extended calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type and the
    reference magnitude added, and zero points allowed in any flux unit. A flux in instrumental units (e.g. electrons

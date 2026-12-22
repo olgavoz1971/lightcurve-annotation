@@ -1,0 +1,34 @@
+# EXCERPT (HTML tags removed; table cells separated by "|"; text otherwise unchanged) from https://catalog.unwise.me/catalogs.html (unWISE Catalog data products), fetched 2026-12-22 with curl: the section "Individual-image Catalogs", the section "Flux Scale" and the first paragraph of "unWISE Flags".
+Individual-image Catalogs
+crowdsource analyzes each single-band unWISE tile individually to determine the position and flux of all sources in the image.  The resulting output catalog has the following fields:
+x  |           f8  |   x coordinate (pix)  |
+y  |           f8  |   y coordinate (pix)  |
+flux  |           f4  |   flux (Vega nMgy)  |
+dx  |           f4  |   uncertainty in x  |
+dy  |           f4  |   uncertainty in y  |
+dflux  |           f4  |   uncertainty in flux (statistical only)  |
+qf  |           f4  |   "quality factor"  |
+rchi2  |           f4  |   average \(\chi^2\) per pixel, weighted by PSF  |
+fracflux  |           f4  |   fraction of flux in this object's PSF that comes from this object  |
+fluxlbs  |           f4  |   local-background-subtracted flux (Vega nMgy)  |
+dfluxlbs  |           f4  |   uncertainty in local-background-subtracted flux |
+fwhm  |           f4  |   full-width at half-maximum of PSF (pixels)  |
+spread_model  |           f4  |   SExtractor spread_model parameter  |
+dspread_model  |           f4  |   uncertainty in spread_model  |
+flags_unwise  |           i4  |   unWISE Coadd Flags flags at central pixel  |
+flags_info  |           i4  |   additional informational flags at central pixel  |
+sky  |           f4  |   sky (Vega nMgy)  |
+ra  |           f8  |   right ascension (degree)  |
+dec  |           f8  |   declination (degree)  |
+unwise_detid  |           i8  |   unique ID  |
+nm  |           i4  |   number of single-exposure images of this part of sky in coadd  |
+primary  |           i2  |   the center of this source is in the primary region of its coadd  |
+The "quality factor" is a concept inherited from PS1.  It tabulates the PSF-weighted fraction of pixels contributing to this detection.  Good detections will have quality factors close to one.  Heavily saturated detections will have quality factors close to zero.
+The x and y coordinates are defined so that in Python, image[x, y] gives the value of the pixel (x, y).  This means that in terms of layout in memory, the y index increases faster than the x index.  This is in contrast to the usual convention, so caveat emptor.
+Flux Scale
+All fluxes are in "Vega nMgy", so that the Vega magnitude of a source is given by \(22.5-2.5\log(\mathrm{flux})\).  The absolute calibration is ultimately inherited from AllWISE through the calibration of Meisner et al. (2017).  This inheritance depends on details of the PSF normalization at large radii, which is uncertain.  To improve the agreement between unWISE and AllWISE fluxes, we recommend subtracting 4 mmag from unWISE W1 and 32 mmag from unWISE W2 fluxes.
+Corresponding AB magnitudes are given by the following equations:
+\(m_{\mathrm{W1}, \mathrm{AB}} = m_{\mathrm{W1}, \mathrm{Vega}} + 2.699\)
+\(m_{\mathrm{W2}, \mathrm{AB}} = m_{\mathrm{W2}, \mathrm{Vega}} + 3.339\)
+unWISE Flags
+The unWISE flags simply give the value of the unWISE mask image for the central pixel of the unWISE catalog source, after "collapsing" the time-resolved masks into a smaller number of bits appropriate for static sources.  All bits mark features of very bright stars.  These flags are described in more detail here.

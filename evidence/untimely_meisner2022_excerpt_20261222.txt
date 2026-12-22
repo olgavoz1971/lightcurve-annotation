@@ -1,0 +1,40 @@
+# EXCERPT from Meisner, A. M., Caselden, D., Schlafly, E. F., "unTimely: a Full-sky, Time-Domain unWISE Catalog", arXiv:2209.14327v1 (2022-09-28), doi:10.3847/1538-3881/aca2ab, fetched 2026-12-22 (PDF, text extracted with pdftotext -layout; two-column layout, so neighbouring column text is interleaved). Table 1; the caption of Figure 6; section 5 (zero-point consistency), last paragraph; the closing remark on a light curve service.
+## Table 1
+
+                          Table 1. Detection catalog columns newly introduced for the unTimely Catalog.
+            Column           Description
+            EPOCH            unWISE epoch number, as defined in §2
+            FORWARD          boolean — were input frames acquired pointing forward (1) or backward (0) along Earth’s orbit?
+            MJDMIN           MJD value of earliest contributing exposure
+            MJDMAX           MJD value of latest contributing exposure
+            MJDMEAN          mean of MJDMIN and MJDMAX
+## Figure 6 caption
+Figure 6. Six infrared variable quasars drawn from the SDSS DR14 quasar catalog (Pâris et al. 2018). The solid (dashed)
+line in each panel is the unTimely Catalog W1 (W2) Vega magnitude. The “radio = true” or “radio = false” annotation is
+determined by whether (true) or not (false) the SDSS DR14 quasar catalog reports a FIRST (Becker et al. 1994) counterpart.
+A lack of FIRST counterpart could indicate either a FIRST non-detection or a sky region outside the FIRST footprint. We
+visually inspected each of these quasars using WiseView (Caselden et al. 2018) to validate that the variability shown is not
+spurious. Note that the unTimely Catalog reports only fluxes, not magnitudes. The unTimely FLUX column’s units are Vega
+nanomaggies, which are also the native flux units for the unWISE Catalog (see https://catalog.unwise.me/catalogs.html for
+details).
+## Section 5, last paragraph
+.1%. Users with science applications that may demand            unTimely can be used to optimize unWISE-based PSF
+photometric zeropoint consistency at the better than          subtraction searches for faint brown dwarf companions
+±2% (±3%) level in W1 (W2) should consider comput-            to nearby stars, by providing a best-fit flux and centroid
+ing small zeropoint recalibration offsets on a per (band,     for the primary during each WISE sky pass. The un-
+epoch, coadd id) triplet basis, to remove features like       Timely Catalog may also be a valuable proving ground
+the ∼2+% offset seen here during the first sky pass. We       for advanced (machine learning) moving object detec-
+have not computed an all-sky lookup table of photomet-        tion linking algorithms beyond standard approaches like
+ric zeropoint recalibration parameters, though we may         DBSCAN (Ester et al. 1996).
+## Closing remarks
+     • At present, the unTimely Catalog only exists as            gesting “unTimely” as the name for our catalog. We
+       a (large) set of FITS files. It would be helpful to        thank Phil Lucas for valuable comments on a prelimi-
+       host the unTimely Catalog in a database at an              nary version of this manuscript. We thank Roc Cutri for
+       archiving facility such as NOIRLab’s Astro Data            sharing WISE/NEOWISE single-exposure completeness
+       Lab (Fitzpatrick et al. 2019, 2014) and/or IRSA.           and reliability data.
+       It would also be useful to have an unTimely Cata-
+       log ‘light curve service’ such that one could easily
+       collect the light curve of a particular (stationary)         Facilities: IRSA (NEOWISE Team 2020a,b; WISE
+       object of interest — this application would ben-           Team 2020; NEOWISE-R Team 2020), NEOWISE,
+       efit from an unTimely table that groups epochal            NERSC, WISE
+       detections into objects.                                     Software: Astropy (Astropy Collaboration et al.

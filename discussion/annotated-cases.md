@@ -1,8 +1,8 @@
 # Annotated cases
 
 This document applies the proposal [Light curve annotation](../proposal/light-curve-annotation.md) to every light curve
-we use as evidence: the cases of [coupling-group.md](coupling-group.md), §1, ATLAS forced photometry, and SDSS Stripe
-82. It checks whether the proposal fits all of them, and lists what remains open. The proposal itself shows only a few
+we use as evidence: the cases of [coupling-group.md](coupling-group.md), §1, ATLAS forced photometry, SDSS Stripe
+82, and unTimely. It checks whether the proposal fits all of them, and lists what remains open. The proposal itself shows only a few
 of these annotations (its section 5).
 
 **"The Note"** is the IVOA Note *Time Series: Annotation of light curves in VOTable*, version 0.1 (Nebot et al.; dated
@@ -451,7 +451,97 @@ Open:
   is not stated.
 - "Photometric Zero Point", a "Fractional flux offset applied to the flux values", is already applied and is left out.
 
-## 12. What the cases show
+## 12. unTimely (WISE W1 and W2, Vega nanomaggies)
+
+[Evidence, epoch catalogue](../evidence/untimely_0000m016_w1_e000_excerpt_20261222.txt);
+[evidence, column descriptions](../evidence/unwise_catalogs_page_excerpt_20261222.txt);
+[evidence, paper](../evidence/untimely_meisner2022_excerpt_20261222.txt). The unTimely Catalog (Meisner, Caselden &
+Schlafly 2022, arXiv:2209.14327) gives one FITS detection catalogue per tile, band and epoch; each epoch is a
+time-resolved unWISE coadd, here of the frames between MJD 55366.303 and 55369.412. The light curve of an object is
+the set of its rows in the epoch catalogues of its tile: the release at NERSC holds no light curve files (only the
+tile directories and an index), and the paper (2022) says that "It would also be useful to have an unTimely Catalog 'light curve service'". The columns, as described on
+the unWISE catalogue page: `flux` ("flux (Vega nMgy)") and `dflux` ("uncertainty in flux (statistical only)");
+`fluxlbs` ("local-background-subtracted flux (Vega nMgy)") and `dfluxlbs`; `sky` ("sky (Vega nMgy)"); `qf` ("quality
+factor"), `flags_unwise` and `flags_info`; and, new in unTimely, `MJDMIN` ("MJD value of earliest contributing
+exposure"), `MJDMAX` ("MJD value of latest contributing exposure") and `MJDMEAN` ("mean of MJDMIN and MJDMAX"). The
+FITS columns have no `TUNIT`; the primary header gives `MAGZP = 22.5 / Magnitude zeropoint (in Vega mag)`. The page
+states: "the Vega magnitude of a source is given by 22.5−2.5log(flux)", and "m_W1,AB = m_W1,Vega + 2.699" (W2:
++ 3.339).
+
+Annotation, W1, for a table that holds the rows of one object from all epochs:
+
+```xml
+<TIMESYS ID="mjd" refposition="UNKNOWN" timeorigin="MJD-origin" timescale="UNKNOWN"/>
+
+<GROUP name="PHOTCAL" ID="phot_sys-W1-Vega" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>WISE W1: unWISE Vega nanomaggies to Vega magnitudes</DESCRIPTION>
+  <FIELDref ref="flux"/>
+  <FIELDref ref="fluxlbs"/>
+  <PARAM name="filterIdentifier"   … value="WISE/WISE.W1"/>
+  <PARAM name="photCalIdentifier"  ucd="meta.id" utype="photDM:PhotCal.identifier" datatype="char" arraysize="*" value="unWISE/W1/Vega"/>   <!-- [ours] -->
+  <PARAM name="zeroPointType"      … value="Pogson"/>
+  <PARAM name="zeroPointFlux"      ucd="phot.flux" … unit="" value="1"/>
+  <PARAM name="referenceMagnitude" ucd="phot.mag"  … unit="mag" value="22.5"/>
+  <PARAM name="magnitudeSystem"    … value="Vega"/>
+</GROUP>
+
+<GROUP name="PHOTCAL" ID="phot_sys-W1-AB" ucd="phot" utype="PhotDM:PhotCal">
+  <DESCRIPTION>WISE W1: unWISE Vega nanomaggies to AB magnitudes (22.5 + 2.699)</DESCRIPTION>
+  <FIELDref ref="flux"/>
+  <FIELDref ref="fluxlbs"/>
+  <PARAM name="filterIdentifier"   … value="WISE/WISE.W1"/>
+  <PARAM name="photCalIdentifier"  ucd="meta.id" utype="photDM:PhotCal.identifier" datatype="char" arraysize="*" value="unWISE/W1/AB"/>     <!-- [ours] -->
+  <PARAM name="zeroPointType"      … value="Pogson"/>
+  <PARAM name="zeroPointFlux"      ucd="phot.flux" … unit="" value="1"/>
+  <PARAM name="referenceMagnitude" ucd="phot.mag"  … unit="mag" value="25.199"/>
+  <PARAM name="magnitudeSystem"    … value="AB"/>
+</GROUP>
+
+<GROUP name="measure">
+  <FIELDref ref="flux"         ucd="phot.flux"/>
+  <FIELDref ref="dflux"        ucd="stat.error;phot.flux"/>
+  <FIELDref ref="MJDMEAN"      ucd="time.epoch;meta.main"/>
+  <FIELDref ref="MJDMIN"       ucd="time.start"/>
+  <FIELDref ref="MJDMAX"       ucd="time.end"/>
+  <FIELDref ref="flags_unwise" ucd="meta.code.qual"/>
+  <FIELDref ref="flags_info"   ucd="meta.code.qual"/>
+</GROUP>
+<GROUP name="measure">
+  <FIELDref ref="fluxlbs"      ucd="phot.flux"/>
+  <FIELDref ref="dfluxlbs"     ucd="stat.error;phot.flux"/>
+  <FIELDref ref="MJDMEAN"      ucd="time.epoch;meta.main"/>
+  <FIELDref ref="MJDMIN"       ucd="time.start"/>
+  <FIELDref ref="MJDMAX"       ucd="time.end"/>
+  <FIELDref ref="flags_unwise" ucd="meta.code.qual"/>
+  <FIELDref ref="flags_info"   ucd="meta.code.qual"/>
+</GROUP>
+```
+
+Fits. `flux` and `fluxlbs` come from two ways of treating the background and cannot be computed from each other, so
+they are two measurements in two groups that share the times and flags. The three time columns have three roles
+(start, end and the main time stamp), which the proposal allows. The flux has two calibrations of the same type, Vega
+and AB magnitudes, both stated by the provider; they are told apart by `photCalIdentifier` (proposal, section 3.3).
+As in SDSS (case 11), the flux has no unit because it is a fraction of a zero-point flux, here 10^-9 of the flux of a
+Vega magnitude 0 object.
+
+Open:
+
+- The release holds no light curves, only epoch catalogues; the annotation above is for a table that someone
+  builds from them.
+- No identifier is given for the two calibrations; the identifiers above are **[ours]**.
+- The time scale and reference position of the MJD values are not stated, and neither is the point of the exposure to
+  which `MJDMIN` and `MJDMAX` refer. A coadd spans days (here 3.1 d), and `MJDMEAN` is the middle of that span, not of
+  one exposure; the proposal's `TIMEPIXR` speaks of one exposure, so the start and end columns state more here.
+- `sky` would be an ancillary member (`instr.background`), but the documentation does not say which of the two fluxes
+  it describes, so it is left out. `qf`, a "PSF-weighted fraction of pixels contributing to this detection", has no
+  exact UCD; it is left out too.
+- The page recommends "subtracting 4 mmag from unWISE W1 and 32 mmag from unWISE W2 fluxes" to agree with AllWISE,
+  for the unWISE Catalog; whether this holds for unTimely is not said. The paper suggests "zeropoint recalibration
+  offsets on a per (band, epoch, coadd id) triplet basis", which it has not computed; such offsets would be a
+  calibration that changes from row to row (open issue 6).
+- Some fluxes are zero or negative (1 of 34,163 rows in this file); the provider gives no asinh calibration.
+
+## 13. What the cases show
 
 | Case | Coupling fits | Open |
 | --- | --- | --- |
@@ -466,6 +556,7 @@ Open:
 | 9 ASAS-3 | yes | kind of error (4) |
 | 10 MMT-9 | yes | — |
 | 11 SDSS Stripe 82 | yes | band per row (6); b and f0 only in the documentation |
+| 12 unTimely | yes | no light curve file; time scale and time stamp of a coadd not stated; calibration identifiers ours |
 
 The `measure` group fits every case: no case needs a new element or a new kind of group. What remains open is already
 in the proposal's open issues.
