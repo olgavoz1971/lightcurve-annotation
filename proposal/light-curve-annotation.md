@@ -186,9 +186,9 @@ Constraints:
   written `instr.background`, not `phot.flux`.
 - A group holds at most one flux member and at most one magnitude member. Each of them has at most one statistical
   error, one systematic error and one signal-to-noise ratio, following Meas 1.0 [meas.003] for the errors.
-- Several time members **MAY** be given when they differ in role or in the `TIMESYS` they reference. One of them
-  **MAY** be marked as the main one with `meta.main`, as the Note's own example does (`time.epoch;meta.main`, Note
-  section 4.1).
+- A group **MUST** have at least one time member. Several time members **MAY** be given when they differ in role or
+  in the `TIMESYS` they reference. One of them **MAY** be marked as the main one with `meta.main`, as the Note's own
+  example does (`time.epoch;meta.main`, Note section 4.1).
 - Several quality flags **MAY** be given: providers often publish more than one flag for one measurement. A reader
   keeps them all.
 - A column **MAY** be a member of several `measure` groups, for one time or one flag shared by several values.
