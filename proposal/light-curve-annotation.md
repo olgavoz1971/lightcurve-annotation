@@ -614,6 +614,9 @@ not stated.
 6. A calibration that changes from row to row (a filter column), kept open by the Note (GitHub issue #6).
 7. Two ancillary members of the same kind in one group (e.g. a local and a global background), each with an error: the
    pairing rule of section 3.2 does not tell their errors apart.
+8. A recommended calibration among several `PHOTCAL` groups of the same `zeroPointType` for one column (section 3.3,
+   "Refined calibrations"). One option is to add `meta.main` to the group's UCD (`phot;meta.main`), but a group marked
+   this way must still be found by readers that know only the Note.
 
 ## References
 

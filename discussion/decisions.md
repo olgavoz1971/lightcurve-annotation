@@ -197,6 +197,8 @@ refer to the versions in [references.md](../references.md).
     with. Each group carries the PhotDM 1.1 term `PhotCal.identifier` as the `PARAM` `photCalIdentifier`; two groups
     of the same `zeroPointType` for one column MUST have different identifiers, and a script chooses by identifier. A
     `DESCRIPTION` alone was not enough, because a script cannot choose by free text. No group is marked as preferred.
+    A mark for the recommended group was considered and left as open issue 8, because Note-only readers that compare
+    `ucd="phot"` exactly would miss a marked group.
     Group `ID`s stay the same in later files (SHOULD: VOTable makes an `ID` unique only within one document). A column's
     `ref` stays on the original group, and new groups are listed by `FIELDref`. A hypothetical refinement with
     real-looking numbers was rejected: readers drop the word "hypothetical" and take the numbers as fact. The Gaia
