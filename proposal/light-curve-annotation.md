@@ -55,10 +55,12 @@ We propose:
 1. **A coupling group** (`measure`): a `GROUP` that lists one value together with its errors, times, flags and the
    quantities that describe its conditions, each with a UCD on its `FIELDref` from which its role follows. It is separate from the calibration group: `PHOTCAL` says how a value is
    calibrated, `measure` says what belongs together.
-2. **An extended calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type and the
-   reference magnitude added, and zero points allowed in any flux unit. A flux in instrumental units (e.g. electrons
-   per second) may then be connected to two `PHOTCAL` groups: a Pogson one, for magnitudes, and a linear one, for
-   fluxes in Jy. A refined calibration is added as a new group with its own identifier.
+2. **An extended calibration group**: the `PHOTCAL` terms aligned with PhotDM 1.1, with the zero-point type, the
+   reference magnitude and an identifier of the calibration added, and zero points allowed in any flux unit. A flux in
+   instrumental units (e.g. electrons per second) may then be connected to more than one `PHOTCAL` group: for
+   example, a Pogson one for magnitudes and a linear one for fluxes in Jy. When a provider refines a calibration after
+   release, the refined one is published as an additional group beside the old one, and the identifier tells them
+   apart.
 3. **The time stamp position**: `TIMEPIXR`, taken from FITS, stating where in the exposure a time stamp lies.
 
 Nothing here needs a new VOTable element or attribute, and files that follow the Note stay valid (section 4).
