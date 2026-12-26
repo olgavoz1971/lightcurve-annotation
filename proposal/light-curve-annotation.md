@@ -646,6 +646,14 @@ not stated.
     uses (section 3.3, "Refined calibrations", only describes keeping `ref` on the original group), and no order for a
     group reached by `FIELDref`. Open: whether a value MUST or SHOULD keep `ref` to one of its groups, or both routes
     stay equal and the Note's MUST is relaxed.
+11. The uncertainty of a calibration. PhotDM 1.1 defines `photDM:PhotCal.zeroPoint.referenceMagnitude.error` (UCD
+    `stat.error;phot.mag`, default 0; section 3.4.3 and Appendix C), and `photDM:PhotCal.zeroPoint.flux.error` (UCD
+    `stat.error;phot.flux.density`; Appendix C). Neither the Note nor this proposal lists them, although providers
+    publish such uncertainties: Gaia DR4 gives G 25.6237 ± 0.0042 mag (`zeropt_v3.4.txt`, column `e_ZpVEG`, "VEGAMAG
+    system zero point uncertainty"). In a `Pogson` group the error of the reference magnitude is in mag; in a
+    `LinearFlux` group, where the reference magnitude has the unit of the value column, no text defines it. Open:
+    whether these terms are added, and how a client uses them, e.g. whether it combines them with the error of each
+    value.
 
 ## References
 
