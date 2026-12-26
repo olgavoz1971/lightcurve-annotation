@@ -205,3 +205,13 @@ refer to the versions in [references.md](../references.md).
     calibration details (BP and RP, the Jy zero point of the new set) are out of the proposal's scope. This updates
     item 22: the released value is now named in UC6, while the examples keep 25.6237, the value of the archive
     magnitudes. (Proposal, UC6, requirements, section 3.3.)
+30. **`PARAMref` in `PHOTCAL`; placement left open.** VOTable 1.5 lets a `GROUP` hold "any mixture of FIELDreferences,
+    PARAMeters, PARAMreferences and other GROUPs" (section 4.9), and a `PARAMref` may carry a `utype` and a `ucd`
+    (section 9.1). The proposal now says so explicitly for calibration terms: the `PARAMref` carries the term's `utype`,
+    and the value, unit and datatype come from the referenced `PARAM`. Light curves built on the fly from a database
+    often have the filter identifier, the zero point and the effective wavelength as `PARAM`s of the table already;
+    referring to them writes each value once. Where the groups are placed is left as open issue 9: section 4.9 says a
+    `FIELDref` refers to a `FIELD` "defined elsewhere in the parent TABLE" and a `PARAMref` to a `PARAM` "defined
+    elsewhere in the parent TABLE or RESOURCE", which the schema does not enforce; the Note puts `PHOTCAL` at `RESOURCE`
+    level, reached by `ref` (Note, sections 3, 4.1, 4.2), while the groups we propose list columns by `FIELDref`.
+    (Proposal, section 3.3; open issue 9.)

@@ -227,6 +227,14 @@ softening parameter has no usable default and MUST be given for `Asinh`.
 
 Utypes are compared without regard to letter case (SSA 1.1, section 2.11).
 
+**`PARAM` or `PARAMref`.** A calibration term MAY be given in the `PHOTCAL` group as a `PARAMref` to a `PARAM` of the
+table, instead of a `PARAM` of its own. VOTable 1.5 allows this: a `GROUP` may hold "any mixture of FIELDreferences,
+PARAMeters, PARAMreferences and other GROUPs" (section 4.9), and a `PARAMref` may carry a `utype` and a `ucd` (section
+9.1). The `PARAMref` carries the term's `utype`, and the reader takes the value, unit and datatype from the referenced
+`PARAM`. This suits light curves built on the fly from a database: the filter identifier, the zero point and the
+effective wavelength are often already `PARAM`s of the table, and the group refers to them instead of repeating them,
+so each value is written once.
+
 **On the zero-point type as a word.** PhotDM 1.1 defines the type as an integer (section 3.4.4, Table 2: 0 Pogson,
 1 Asinh, 2 LinearFlux; Appendix C: `int`, default 0). The words are the names of PhotDM's zero-point classes, and
 PhotDM's own MIVOT example writes `"Pogson"` as a string; so does the SVO Filter Profile Service. We propose the word,
@@ -617,6 +625,17 @@ not stated.
 8. A recommended calibration among several `PHOTCAL` groups of the same `zeroPointType` for one column (section 3.3,
    "Refined calibrations"). One option is to add `meta.main` to the group's UCD (`phot;meta.main`), but a group marked
    this way must still be found by readers that know only the Note.
+9. The placement of the groups. The Note defines `PHOTCAL` "following the same type of structure" as `TIMESYS` and
+   `COOSYS` (Note, section 3). Its examples put the `PHOTCAL` groups at `RESOURCE` level, before the tables, and the
+   columns reach them with `ref` (Note, sections 4.1 and 4.2). VOTable 1.5 allows `TIMESYS` and `COOSYS` only in
+   `VOTABLE` or `RESOURCE`, and a `GROUP` also in a `TABLE` (section 9.1; schema). Its section 4.9 says that a
+   `FIELDref` refers to a `FIELD` "defined elsewhere in the parent TABLE", and a `PARAMref` to a `PARAM` "defined
+   elsewhere in the parent TABLE or RESOURCE"; the schema does not enforce either. We propose that groups list their
+   columns with `FIELDref`: the `measure` group (section 3.2), `PHOTCAL` (sections 3.2 and 3.3) and the `TIMEPIXR`
+   group (section 3.4). Read literally, such a group belongs in the `TABLE` that holds those columns, while a `PHOTCAL`
+   group reached only by `ref` may stay at `RESOURCE` level. A refined calibration (section 3.3) would then sit in the
+   `TABLE` and the original group outside it. Two points are open: whether these groups MUST be placed in the `TABLE`,
+   and whether "the parent RESOURCE" covers a `PARAM` defined in a `TABLE` of that `RESOURCE`.
 
 ## References
 
@@ -663,6 +682,7 @@ Full entries and links: [references.md](../references.md).
 | 3.3 | Utypes compared without regard to letter case | decisions, item 8 |
 | 3.3 | Two calibrations for one flux: `Pogson` and `LinearFlux` | decisions, item 23; PhotDM 1.1, sections 3.4–3.7 |
 | 3.3 | Refined calibrations added as new groups; `photCalIdentifier` (UC6) | decisions, item 29 |
+| 3.3 | `PARAMref` allowed for calibration terms | decisions, item 30 |
 | 3.4 | `TIMEPIXR`; exposure time optional | decisions, items 13, 14 |
 | 3.4 | A missing `TIMEPIXR` means "not stated" (departs from the FITS default 0.5) | decisions, item 14 |
 | 3.5 | New: interpretation by clients (reader's guide) | decisions, item 18 |
