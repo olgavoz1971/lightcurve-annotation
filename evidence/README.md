@@ -1,8 +1,9 @@
 # Evidence
 
 Responses of public services, as the providers publish them, kept as evidence for statements in the discussion notes.
-Files are unchanged; an "excerpt" file keeps the first lines unchanged and says so in an added first line. Nothing here
-is produced by our own services or tools. The files remain under the terms of their sources.
+Files are unchanged; the VOTable files (`.vot`, `.xml`) are indented with `xmlstarlet fo -s 2`, and their XML content is
+unchanged. An "excerpt" file keeps the first lines unchanged and says so in an added first line.
+Nothing here is produced by our own services or tools. The files remain under the terms of their sources.
 
 | File | Source | Fetched | Used for |
 | --- | --- | --- | --- |

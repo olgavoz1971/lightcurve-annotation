@@ -1,112 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:spec="http://www.ivoa.net/xml/SpectrumModel/v1.01">
-<RESOURCE type="results" utype="spec:Spectrum">
-<TIMESYS ID="time_frame" refposition="BARYCENTER" timeorigin="2455197.5" timescale="TCB"/>
-<TABLE>
-<PARAM arraysize="49" datatype="char" name="citation" ucd="meta.bib" value="https://www.cosmos.esa.int/web/gaia-users/credits">
-<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="8" datatype="char" name="release" ucd="meta.version" value="Gaia DR4">
-<DESCRIPTION>Gaia Data Release</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="49" datatype="char" name="help" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia-users/archive">
-<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="54" datatype="char" name="issues" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
-<DESCRIPTION>Known issues in the data:</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="47" datatype="char" name="data" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia/data-access">
-<DESCRIPTION>Gaia data:</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="56" datatype="char" name="terms" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
-<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="35" datatype="char" name="home" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia">
-<DESCRIPTION>Gaia mission home:</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="13" datatype="char" name="publisher" ucd="meta.id;meta.curation" value="ESA/Gaia/DPAC">
-<DESCRIPTION>Dataset publisher</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="18" datatype="char" name="creator" ucd="meta.ref" value="Gaia Collaboration">
-<DESCRIPTION>Dataset creator</DESCRIPTION>
-</PARAM>
-<PARAM datatype="long" name="solution_id" ucd="meta.version" value="4545785689505005588">
-<DESCRIPTION>Solution Identifier</DESCRIPTION>
-</PARAM>
-<PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4295806720">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-</PARAM>
-<FIELD datatype="long" name="transit_id" ucd="meta.id">
-<DESCRIPTION>Transit unique identifier</DESCRIPTION>
-</FIELD>
-<FIELD ID="sm_obs_time" datatype="double" name="sm_obs_time" ref="time_frame" ucd="time.epoch" unit="d" utype="spec:Spectrum.Data.TimeAxis.Value">
-<DESCRIPTION>SM observing time</DESCRIPTION>
-</FIELD>
-<FIELD ID="sm_flux" datatype="float" name="sm_flux" ucd="phot.flux;stat.mean" unit="'electron'.s**-1" utype="spec:Spectrum.Data.SpectralAxis.Value">
-<DESCRIPTION>SM flux</DESCRIPTION>
-</FIELD>
-<FIELD ID="sm_flux_error" datatype="float" name="sm_flux_error" ucd="stat.error;phot.flux;em.opt" unit="'electron'.s**-1">
-<DESCRIPTION>SM flux error</DESCRIPTION>
-</FIELD>
-<FIELD ID="sm_flux_over_error" datatype="float" name="sm_flux_over_error" ucd="stat.snr;phot.flux;em.opt">
-<DESCRIPTION>SM flux divided by its error</DESCRIPTION>
-</FIELD>
-<FIELD ID="sm_mag" datatype="float" name="sm_mag" ucd="phot.mag;em.opt" unit="mag">
-<DESCRIPTION>SM Vega magnitude</DESCRIPTION>
-</FIELD>
-<FIELD ID="af_obs_time" arraysize="*" datatype="double" name="af_obs_time" ref="time_frame" ucd="time.epoch" unit="d" utype="spec:Spectrum.Data.TimeAxis.Value">
-<DESCRIPTION>CCD-level G band observing time</DESCRIPTION>
-</FIELD>
-<FIELD ID="af_flux" arraysize="*" datatype="float" name="af_flux" ucd="phot.flux;stat.mean" unit="'electron'.s**-1" utype="spec:Spectrum.Data.SpectralAxis.Value">
-<DESCRIPTION>CCD-level G band fluxes for AF</DESCRIPTION>
-</FIELD>
-<FIELD ID="af_flux_error" arraysize="*" datatype="float" name="af_flux_error" ucd="stat.error;phot.flux;em.opt" unit="'electron'.s**-1">
-<DESCRIPTION>CCD-level G band flux error for AF</DESCRIPTION>
-</FIELD>
-<FIELD ID="af_flux_over_error" arraysize="*" datatype="float" name="af_flux_over_error" ucd="stat.snr;phot.flux;em.opt">
-<DESCRIPTION>CCD-level G band flux divided by its error</DESCRIPTION>
-</FIELD>
-<FIELD ID="af_mag" arraysize="*" datatype="float" name="af_mag" ucd="phot.mag;em.opt" unit="mag">
-<DESCRIPTION>CCD-level G band Vega magnitude</DESCRIPTION>
-</FIELD>
-<FIELD datatype="short" name="transit_acq_flags" ucd="meta.code.qual">
-<DESCRIPTION>Transit-level information on the on-board acquisition</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="short" name="ccd_acq_flags" ucd="meta.code.qual">
-<DESCRIPTION>CCD-level information on the on-board acquisition</DESCRIPTION>
-</FIELD>
-<FIELD datatype="short" name="transit_proc_flags" ucd="meta.code.qual">
-<DESCRIPTION>Transit-level information on the processing results</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="short" name="ccd_proc_flags" ucd="meta.code.qual">
-<DESCRIPTION>CCD-level information on the processing results</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="int" name="ccd_proc_geom" ucd="meta.code.qual">
-<DESCRIPTION>CCD-level information on the processing geometry used</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="short" name="phot_ccd_proc_flags" ucd="meta.code.qual">
-<DESCRIPTION>CCD-level information on PhotPipe processing</DESCRIPTION>
-</FIELD>
-<GROUP name="PHOTCAL" ID="phot_sys-G" ucd="phot" utype="PhotDM:PhotCal">
-<DESCRIPTION>Gaia G filter, DR4</DESCRIPTION>
-    <FIELDref ref="af_flux"/>
-    <FIELDref ref="af_flux_error"/>
-    <FIELDref ref="af_flux_over_error"/>
-    <FIELDref ref="af_mag"/>
-    <FIELDref ref="af_obs_time"/>
-    <FIELDref ref="sm_flux"/>
-    <FIELDref ref="sm_flux_error"/>
-    <FIELDref ref="sm_flux_over_error"/>
-    <FIELDref ref="sm_mag"/>
-    <FIELDref ref="sm_obs_time"/>
-<PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="GAIA/GAIA4.G"/>
-<PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3328.164"/>
-<PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
-<PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="6395.0"/>
-</GROUP>
-<DATA>
-<BINARY2>
-<STREAM encoding='base64'>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:spec="http://www.ivoa.net/xml/SpectrumModel/v1.01" version="1.4" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results" utype="spec:Spectrum">
+    <TIMESYS ID="time_frame" refposition="BARYCENTER" timeorigin="2455197.5" timescale="TCB"/>
+    <TABLE>
+      <PARAM arraysize="49" datatype="char" name="citation" ucd="meta.bib" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+        <DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="8" datatype="char" name="release" ucd="meta.version" value="Gaia DR4">
+        <DESCRIPTION>Gaia Data Release</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="49" datatype="char" name="help" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+        <DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="54" datatype="char" name="issues" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+        <DESCRIPTION>Known issues in the data:</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="47" datatype="char" name="data" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia/data-access">
+        <DESCRIPTION>Gaia data:</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="56" datatype="char" name="terms" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+        <DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="35" datatype="char" name="home" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia">
+        <DESCRIPTION>Gaia mission home:</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="13" datatype="char" name="publisher" ucd="meta.id;meta.curation" value="ESA/Gaia/DPAC">
+        <DESCRIPTION>Dataset publisher</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="18" datatype="char" name="creator" ucd="meta.ref" value="Gaia Collaboration">
+        <DESCRIPTION>Dataset creator</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="long" name="solution_id" ucd="meta.version" value="4545785689505005588">
+        <DESCRIPTION>Solution Identifier</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4295806720">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+      </PARAM>
+      <FIELD datatype="long" name="transit_id" ucd="meta.id">
+        <DESCRIPTION>Transit unique identifier</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="sm_obs_time" datatype="double" name="sm_obs_time" ref="time_frame" ucd="time.epoch" unit="d" utype="spec:Spectrum.Data.TimeAxis.Value">
+        <DESCRIPTION>SM observing time</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="sm_flux" datatype="float" name="sm_flux" ucd="phot.flux;stat.mean" unit="'electron'.s**-1" utype="spec:Spectrum.Data.SpectralAxis.Value">
+        <DESCRIPTION>SM flux</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="sm_flux_error" datatype="float" name="sm_flux_error" ucd="stat.error;phot.flux;em.opt" unit="'electron'.s**-1">
+        <DESCRIPTION>SM flux error</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="sm_flux_over_error" datatype="float" name="sm_flux_over_error" ucd="stat.snr;phot.flux;em.opt">
+        <DESCRIPTION>SM flux divided by its error</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="sm_mag" datatype="float" name="sm_mag" ucd="phot.mag;em.opt" unit="mag">
+        <DESCRIPTION>SM Vega magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="af_obs_time" arraysize="*" datatype="double" name="af_obs_time" ref="time_frame" ucd="time.epoch" unit="d" utype="spec:Spectrum.Data.TimeAxis.Value">
+        <DESCRIPTION>CCD-level G band observing time</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="af_flux" arraysize="*" datatype="float" name="af_flux" ucd="phot.flux;stat.mean" unit="'electron'.s**-1" utype="spec:Spectrum.Data.SpectralAxis.Value">
+        <DESCRIPTION>CCD-level G band fluxes for AF</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="af_flux_error" arraysize="*" datatype="float" name="af_flux_error" ucd="stat.error;phot.flux;em.opt" unit="'electron'.s**-1">
+        <DESCRIPTION>CCD-level G band flux error for AF</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="af_flux_over_error" arraysize="*" datatype="float" name="af_flux_over_error" ucd="stat.snr;phot.flux;em.opt">
+        <DESCRIPTION>CCD-level G band flux divided by its error</DESCRIPTION>
+      </FIELD>
+      <FIELD ID="af_mag" arraysize="*" datatype="float" name="af_mag" ucd="phot.mag;em.opt" unit="mag">
+        <DESCRIPTION>CCD-level G band Vega magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="short" name="transit_acq_flags" ucd="meta.code.qual">
+        <DESCRIPTION>Transit-level information on the on-board acquisition</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="short" name="ccd_acq_flags" ucd="meta.code.qual">
+        <DESCRIPTION>CCD-level information on the on-board acquisition</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="short" name="transit_proc_flags" ucd="meta.code.qual">
+        <DESCRIPTION>Transit-level information on the processing results</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="short" name="ccd_proc_flags" ucd="meta.code.qual">
+        <DESCRIPTION>CCD-level information on the processing results</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="int" name="ccd_proc_geom" ucd="meta.code.qual">
+        <DESCRIPTION>CCD-level information on the processing geometry used</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="short" name="phot_ccd_proc_flags" ucd="meta.code.qual">
+        <DESCRIPTION>CCD-level information on PhotPipe processing</DESCRIPTION>
+      </FIELD>
+      <GROUP name="PHOTCAL" ID="phot_sys-G" ucd="phot" utype="PhotDM:PhotCal">
+        <DESCRIPTION>Gaia G filter, DR4</DESCRIPTION>
+        <FIELDref ref="af_flux"/>
+        <FIELDref ref="af_flux_error"/>
+        <FIELDref ref="af_flux_over_error"/>
+        <FIELDref ref="af_mag"/>
+        <FIELDref ref="af_obs_time"/>
+        <FIELDref ref="sm_flux"/>
+        <FIELDref ref="sm_flux_error"/>
+        <FIELDref ref="sm_flux_over_error"/>
+        <FIELDref ref="sm_mag"/>
+        <FIELDref ref="sm_obs_time"/>
+        <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" arraysize="*" value="GAIA/GAIA4.G"/>
+        <PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3328.164"/>
+        <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" arraysize="*" value="Vega"/>
+        <PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="6395.0"/>
+      </GROUP>
+      <DATA>
+        <BINARY2>
+          <STREAM encoding="base64">
 AAAAAadOTD7CtDBAq786xqQLCkTIXgJCBM7oQkEc8kGM5DIAAAAJQKu/Os5RR1FA
 q7861a9S/kCrvzrdDwO4QKu/OuRupiBAq786685T3UCrvzrzLdkvQKu/OvqNkqZA
 q787Ae1aJ0CrvzsJS9B6AAAACUTA/EREwUE0RLsY3ETBfp1ExZifRMMyWkTAcuxE
@@ -870,8 +870,8 @@ QY013UGNkHpBjSxkQY0Or0GNZSVBilBnIbAAAAAKAEAAAABAAEAAQABAAEAAQABA
 AEACNAAAABQCACAAAEAAAABAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAQAAIMQAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAEAOAA4A
 </STREAM>
-</BINARY2>
-</DATA>
-</TABLE>
-</RESOURCE>
+        </BINARY2>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
 </VOTABLE>

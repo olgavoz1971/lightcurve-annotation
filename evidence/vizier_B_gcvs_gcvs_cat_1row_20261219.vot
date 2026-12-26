@@ -1,215 +1,295 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
-  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
- <DESCRIPTION>
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" version="1.4" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+  <DESCRIPTION>
    VizieR Astronomical Server vizier.cfa.harvard.edu
     Date: 2026-12-19T21:39:11 [V7.6.1]
    Explanations and Statistics of UCDs:			See LINK below
    In case of problem, please report to:	cds-question@unistra.fr
  </DESCRIPTION>
-<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
-<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
-<INFO name="request_date" value="2026-12-19T21:39:11">  Query execution date</INFO>
-<INFO name="request" value="https://vizier.cfa.harvard.edu/viz-bin/votable?-source=B/gcvs/gcvs_cat&amp;-out.max=1&amp;-out.all">  Full request URL</INFO>
-<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
-<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
-<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
-
-<!--
+  <!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+  <INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+  <INFO name="request_date" value="2026-12-19T21:39:11">  Query execution date</INFO>
+  <INFO name="request" value="https://vizier.cfa.harvard.edu/viz-bin/votable?-source=B/gcvs/gcvs_cat&amp;-out.max=1&amp;-out.all">  Full request URL</INFO>
+  <INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+  <INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+  <INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+  <!--
 Execution Reports
  -->
-
-<RESOURCE ID="yCat_102025" name="B/gcvs" type="results">
-  <DESCRIPTION>General Catalogue of Variable Stars (Samus+, 2007-2017)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/b/gcvs">    IVOID of underlying data collection  </INFO>
-  <INFO name="data_ivoid" value="ivo://cds.vizier/b/gcvs">    IVOID of underlying data collection  </INFO>
-  <INFO name="creator" value="Samus N.N.">    First author or institution  </INFO>
-  <INFO name="cites" value="bibcode:2017ARep...61...80S">    Article or Data origin sources  </INFO>
-  <INFO name="journal" value="ARep">    Journal name  </INFO>
-  <INFO name="original_date" value="2017">    Year of the article publication  </INFO>
-  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/B/gcvs">    Dataset landing page  </INFO>
-  <INFO name="publication_date" value="2025-04-23">    Date of first publication in the data centre  </INFO>
-  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
-
-  <COOSYS ID="J2000" system="eq_FK5" equinox="J2000"/>
-  <TIMESYS ID="time_1" refposition="UNKNOWN" timeorigin="0.000000" timescale="UNKNOWN"/>
-  <TABLE ID="B_gcvs_gcvs_cat" name="B/gcvs/gcvs_cat">
-    <DESCRIPTION>GCVS catalog (GCVS 5.1, version Oct, 2020)</DESCRIPTION>
-    <!-- RowName: ${GCVS} -->
-    <!-- Definitions of GROUPs and FIELDs -->
-    <FIELD name="recno" ucd="meta.record" datatype="int" width="8"><!-- ucd="RECORD" -->
-      <DESCRIPTION>Record number assigned by the VizieR team. Should Not be used for identification.</DESCRIPTION>
-      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-info=XML&amp;-out.add=.&amp;-source=B/gcvs/gcvs_cat&amp;recno=${recno}"/>
-    </FIELD>
-    <FIELD name="VarNum" ucd="meta.id" datatype="char" arraysize="6"><!-- ucd="ID_NUMBER" -->
-      <DESCRIPTION>Numeric designation, made from constellation and star names (codes in file "constel.txt")</DESCRIPTION>
-<!-- Numeric designation, made from constellation and star names (codes in file "\begin{tex}\vFile{B/gcvs/./constel.txt}{constel.txt}\end{tex}") -->
-
-    </FIELD>
-    <FIELD name="m_VarNum" ucd="meta.code.multip" datatype="char" arraysize="1"><!-- ucd="CODE_MULT_INDEX" -->
-      <DESCRIPTION>Component identification (1)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="GCVS" ucd="meta.id;meta.main" datatype="char" arraysize="10"><!-- ucd="ID_MAIN" -->
-      <DESCRIPTION>Variable star designation (2)</DESCRIPTION>
-<!-- Variable star designation. \ifnum\Vphase&lt;4{\fg{DarkGreen}\em The designation in the constellation is separated from the constellation name by up to 5 blanks; an {\bf *} is therefore recommended to qualify this column, e.g.} {SS *Cyg }\fi(G1) -->
-
-      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-info=XML&amp;-out.add=.&amp;-source=B/gcvs/gcvs_cat&amp;recno=${recno}"/>
-    </FIELD>
-    <FIELD name="n_GCVS" ucd="meta.note" datatype="char" arraysize="1"><!-- ucd="NOTE" -->
-      <DESCRIPTION>[*] indicates a remark in "gcvs_rem.dat" file</DESCRIPTION>
-<!-- [*] indicates a remark in "\begin{tex}\vFile{B/gcvs/./gcvs_rem.dat}{gcvs_rem.dat}\end{tex}" file , {x} indicates the existence of cross-identifications -->
-
-      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR?-6N&amp;-info=XML&amp;-out.add=.&amp;-source=B/gcvs/gcvs_rem&amp;GCVS===${GCVS}&amp;-go&amp;:Cross-identifications:&amp;-source=B/gcvs/crossid&amp;-out.all&amp;VarName===${GCVS}&amp;-go"/>
-    </FIELD>
-    <FIELD name="RAJ2000" ucd="pos.eq.ra;meta.main" ref="J2000" datatype="char" arraysize="11" xtype="hms"><!-- ucd="POS_EQ_RA_MAIN" -->
-      <DESCRIPTION>? Hours RA, equinox J2000.0 (G1)</DESCRIPTION>
-      <VALUES null=" " />
-    </FIELD>
-    <FIELD name="DEJ2000" ucd="pos.eq.dec;meta.main" ref="J2000" datatype="char" arraysize="11" xtype="dms"><!-- ucd="POS_EQ_DEC_MAIN" -->
-      <DESCRIPTION>? Degrees Dec, equinox J2000.0 (G1)</DESCRIPTION>
-      <VALUES null=" " />
-    </FIELD>
-    <FIELD name="u_DEJ2000" ucd="meta.code.error;pos.eq.dec" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>[:] position accuracy flag (G2)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="VarType" ucd="meta.code;src.var" datatype="char" arraysize="10*"><!-- ucd="VAR_CLASS" -->
-      <DESCRIPTION>Type of variability (see file "vartype.txt")</DESCRIPTION>
-<!-- Type of variability (see file "\begin{tex}\vFile{B/gcvs/./vartype.txt}{vartype.txt}\end{tex}") -->
-
-
-<!-- No link in: \xNote{getype}{${$cat}}{${*}}{${}} -->
-    </FIELD>
-    <FIELD name="l_magMax" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_LIMIT" -->
-      <DESCRIPTION>[&lt;&gt;(] Limit or amplitude symbol on magMax (G3)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="magMax" ucd="phot.mag" datatype="float" width="6" precision="3" unit="mag"><!-- ucd="PHOT_MAG_UNDEF" -->
-      <DESCRIPTION>? Magnitude at maximum brightness</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="u_magMax" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>Uncertainty flag (:) on magMax</DESCRIPTION>
-    </FIELD>
-    <FIELD name="l_Min1" ucd="meta.code.error" datatype="char" arraysize="2"><!-- ucd="CODE_LIMIT" -->
-      <DESCRIPTION>[&lt; (] Limit or amplitude symbol on Min1 (G3)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Min1" ucd="phot.mag" datatype="float" width="6" precision="3" unit="mag"><!-- ucd="PHOT_MAG_UNDEF" -->
-      <DESCRIPTION>? Minimum I magnitude or amplitude</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="u_Min1" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>Uncertainty flag (:) on magMinI</DESCRIPTION>
-    </FIELD>
-    <FIELD name="n_Min1" ucd="meta.note" datatype="char" arraysize="2"><!-- ucd="NOTE" -->
-      <DESCRIPTION>Alternative photometric system for Min1 (G4)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="l_Min2" ucd="meta.code.error" datatype="char" arraysize="2"><!-- ucd="CODE_LIMIT" -->
-      <DESCRIPTION>[&lt; (] Limit or amplitude symbol on Min2 (G3)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Min2" ucd="phot.mag" datatype="float" width="6" precision="3" unit="mag"><!-- ucd="PHOT_MAG_UNDEF" -->
-      <DESCRIPTION>? Minimum II magnitude or amplitude</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="u_Min2" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>Uncertainty flag (:) on magMinII</DESCRIPTION>
-    </FIELD>
-    <FIELD name="n_Min2" ucd="meta.note" datatype="char" arraysize="2"><!-- ucd="NOTE" -->
-      <DESCRIPTION>Alternative photometric system for Min2 (G4)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="flt" ucd="meta.code;instr.filter" datatype="char" arraysize="2"><!-- ucd="INST_FILTER_CODE" -->
-      <DESCRIPTION>The photometric system for magnitudes (G4)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Epoch" ucd="time.epoch" ref="time_1" datatype="double" width="11" precision="5" unit="d"><!-- ucd="TIME_EPOCH" -->
-      <DESCRIPTION>? Epoch for maximum light, Julian days (G5)</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="u_Epoch" ucd="meta.code.error;time.epoch" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>[:+-] Uncertainty flag on Epoch (6)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Year" ucd="time.epoch" datatype="char" arraysize="4"><!-- ucd="TIME_DATE" -->
-      <DESCRIPTION>Year of outburst for nova or supernova</DESCRIPTION>
-    </FIELD>
-    <FIELD name="u_Year" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>[:] Quality flag on Year of outburst</DESCRIPTION>
-    </FIELD>
-    <FIELD name="l_Period" ucd="meta.code.error;time.period" datatype="char" arraysize="1"><!-- ucd="CODE_LIMIT" -->
-      <DESCRIPTION>[&lt;&gt;(] Code for upper or lower limits (7)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Period" ucd="time.period" datatype="double" width="16" precision="10" unit="d"><!-- ucd="TIME_PERIOD" -->
-      <DESCRIPTION>? Period of the variable star</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="u_Period" ucd="meta.code.error;time.period" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>[:] Uncertainty flag (:) on Period</DESCRIPTION>
-    </FIELD>
-    <FIELD name="n_Period" ucd="meta.note" datatype="char" arraysize="3"><!-- ucd="NOTE" -->
-      <DESCRIPTION>[*/N) 2] Flag on Period (8)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="M-m/D" ucd="time.interval" datatype="char" arraysize="3" unit="%"><!-- ucd="TIME_RATE" -->
-      <DESCRIPTION>Rising time (M-m) or duration of eclipse (D) (G6)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="u_M-m/D" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>Uncertainty flag (:) on M-m/D</DESCRIPTION>
-    </FIELD>
-    <FIELD name="n_M-m/D" ucd="meta.note" datatype="char" arraysize="1"><!-- ucd="NOTE" -->
-      <DESCRIPTION>[*: ] Note for eclipsing variable (G6)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="SpType" ucd="src.spType" datatype="char" arraysize="17*"><!-- ucd="SPECT_TYPE_GENERAL" -->
-      <DESCRIPTION>Spectral type</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Ref1" ucd="meta.bib" datatype="char" arraysize="5"><!-- ucd="REFER_CODE" -->
-      <DESCRIPTION>Reference to a study of the star (G7)</DESCRIPTION>
-      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/gcvs/refs&amp;Ref===${Ref1}"/>
-    </FIELD>
-    <FIELD name="Ref2" ucd="meta.bib" datatype="char" arraysize="5"><!-- ucd="REFER_CODE" -->
-      <DESCRIPTION>Reference to a chart or photograph (G7)</DESCRIPTION>
-      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/gcvs/refs&amp;Ref===${Ref2}"/>
-    </FIELD>
-    <FIELD name="Exists" ucd="meta.note" datatype="char" arraysize="12"><!-- ucd="REMARKS" -->
-      <DESCRIPTION>Cases of non-existence of the variable etc. (12)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="pmRA" ucd="pos.pm;pos.eq.ra" ref="J2000" datatype="float" width="6" precision="3" unit="arcsec/yr"><!-- ucd="POS_EQ_PMRA" -->
-      <DESCRIPTION>? Proper motion RA</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="pmDE" ucd="pos.pm;pos.eq.dec" ref="J2000" datatype="float" width="6" precision="3" unit="arcsec/yr"><!-- ucd="POS_EQ_PMDEC" -->
-      <DESCRIPTION>? Proper motion DE</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="Ep-coor" ucd="time.epoch" datatype="double" width="8" precision="3" unit="yr"><!-- ucd="TIME_EPOCH" -->
-      <DESCRIPTION>? Epoch of the coordinates (13)</DESCRIPTION>
-      <VALUES null="NaN" />
-    </FIELD>
-    <FIELD name="u_Ident" ucd="meta.code.error" datatype="char" arraysize="1"><!-- ucd="CODE_ERROR" -->
-      <DESCRIPTION>[?] Uncertainty flag (?) on identification (14)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="Ident" ucd="meta.code" datatype="char" arraysize="10*"><!-- ucd="CODE_MISC" -->
-      <DESCRIPTION>The source of astrometric data (15)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="VarTypeII" ucd="meta.note;src.var" datatype="char" arraysize="10*"><!-- ucd="VAR_CLASS" -->
-      <DESCRIPTION>The new type of variability (16)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="VarName" ucd="meta.id" datatype="char" arraysize="11"><!-- ucd="ID_VARIAB" -->
-      <DESCRIPTION>Variable star designation (17)</DESCRIPTION>
-    </FIELD>
-    <FIELD name="AFOEV" ucd="meta.ref.url" datatype="char" arraysize="5*"><!-- ucd="DATA_LINK" -->
-      <DESCRIPTION>VizieR added column, not part of original data</DESCRIPTION>
-<!-- Check the existence of a light curve at \W{afoev}{http://vizier.u-strasbg.fr/afoev/}{AFOEV} -->
-
-
-<!-- No link in: \exec{! afoev -t ${*GCVS}} -->
-    </FIELD>
-    <FIELD name="Simbad" ucd="meta.ref.url" datatype="char" arraysize="6*"><!-- ucd="DATA_LINK" -->
-      <DESCRIPTION>Simbad column added by the CDS</DESCRIPTION>
-<!-- ask the {\bf\fg{FireBrick}Simbad} data-base about this object -->
-
-    </FIELD>
-<DATA><TABLEDATA>
-<TR><TD>1</TD><TD>010003</TD><TD></TD><TD>T And</TD><TD>x</TD><TD>00 22 23.15</TD><TD>+26 59 45.8</TD><TD></TD><TD>M</TD><TD></TD><TD>7.700</TD><TD></TD><TD></TD><TD>14.500</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>V</TD><TD>50854.00000</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>281.0000000000</TD><TD></TD><TD></TD><TD>46</TD><TD></TD><TD></TD><TD>M4e-M7.5e</TD><TD>00001</TD><TD>00002</TD><TD></TD><TD>-0.007</TD><TD>-0.003</TD><TD>2000.000</TD><TD></TD><TD>Tyc2</TD><TD>M</TD><TD>T     And</TD><TD>AFOEV</TD><TD>Simbad</TD></TR>
-</TABLEDATA></DATA>
-</TABLE>
-<INFO name="matches" value="1">matching records</INFO>
-
-<INFO name="Warning" value="truncated result (maxtup=1)"/><INFO name="QUERY_STATUS" value="OVERFLOW"> value="truncated result (maxtup=1)"</INFO>
-
-</RESOURCE>
+  <RESOURCE ID="yCat_102025" name="B/gcvs" type="results">
+    <DESCRIPTION>General Catalogue of Variable Stars (Samus+, 2007-2017)</DESCRIPTION>
+    <INFO name="ivoid" value="ivo://cds.vizier/b/gcvs">    IVOID of underlying data collection  </INFO>
+    <INFO name="data_ivoid" value="ivo://cds.vizier/b/gcvs">    IVOID of underlying data collection  </INFO>
+    <INFO name="creator" value="Samus N.N.">    First author or institution  </INFO>
+    <INFO name="cites" value="bibcode:2017ARep...61...80S">    Article or Data origin sources  </INFO>
+    <INFO name="journal" value="ARep">    Journal name  </INFO>
+    <INFO name="original_date" value="2017">    Year of the article publication  </INFO>
+    <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/B/gcvs">    Dataset landing page  </INFO>
+    <INFO name="publication_date" value="2025-04-23">    Date of first publication in the data centre  </INFO>
+    <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+    <COOSYS ID="J2000" system="eq_FK5" equinox="J2000"/>
+    <TIMESYS ID="time_1" refposition="UNKNOWN" timeorigin="0.000000" timescale="UNKNOWN"/>
+    <TABLE ID="B_gcvs_gcvs_cat" name="B/gcvs/gcvs_cat">
+      <DESCRIPTION>GCVS catalog (GCVS 5.1, version Oct, 2020)</DESCRIPTION>
+      <!-- RowName: ${GCVS} -->
+      <!-- Definitions of GROUPs and FIELDs -->
+      <FIELD name="recno" ucd="meta.record" datatype="int" width="8">
+        <!-- ucd="RECORD" -->
+        <DESCRIPTION>Record number assigned by the VizieR team. Should Not be used for identification.</DESCRIPTION>
+        <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-info=XML&amp;-out.add=.&amp;-source=B/gcvs/gcvs_cat&amp;recno=${recno}"/>
+      </FIELD>
+      <FIELD name="VarNum" ucd="meta.id" datatype="char" arraysize="6">
+        <!-- ucd="ID_NUMBER" -->
+        <DESCRIPTION>Numeric designation, made from constellation and star names (codes in file "constel.txt")</DESCRIPTION>
+        <!-- Numeric designation, made from constellation and star names (codes in file "\begin{tex}\vFile{B/gcvs/./constel.txt}{constel.txt}\end{tex}") -->
+      </FIELD>
+      <FIELD name="m_VarNum" ucd="meta.code.multip" datatype="char" arraysize="1">
+        <!-- ucd="CODE_MULT_INDEX" -->
+        <DESCRIPTION>Component identification (1)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="GCVS" ucd="meta.id;meta.main" datatype="char" arraysize="10">
+        <!-- ucd="ID_MAIN" -->
+        <DESCRIPTION>Variable star designation (2)</DESCRIPTION>
+        <!-- Variable star designation. \ifnum\Vphase&lt;4{\fg{DarkGreen}\em The designation in the constellation is separated from the constellation name by up to 5 blanks; an {\bf *} is therefore recommended to qualify this column, e.g.} {SS *Cyg }\fi(G1) -->
+        <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-info=XML&amp;-out.add=.&amp;-source=B/gcvs/gcvs_cat&amp;recno=${recno}"/>
+      </FIELD>
+      <FIELD name="n_GCVS" ucd="meta.note" datatype="char" arraysize="1">
+        <!-- ucd="NOTE" -->
+        <DESCRIPTION>[*] indicates a remark in "gcvs_rem.dat" file</DESCRIPTION>
+        <!-- [*] indicates a remark in "\begin{tex}\vFile{B/gcvs/./gcvs_rem.dat}{gcvs_rem.dat}\end{tex}" file , {x} indicates the existence of cross-identifications -->
+        <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR?-6N&amp;-info=XML&amp;-out.add=.&amp;-source=B/gcvs/gcvs_rem&amp;GCVS===${GCVS}&amp;-go&amp;:Cross-identifications:&amp;-source=B/gcvs/crossid&amp;-out.all&amp;VarName===${GCVS}&amp;-go"/>
+      </FIELD>
+      <FIELD name="RAJ2000" ucd="pos.eq.ra;meta.main" ref="J2000" datatype="char" arraysize="11" xtype="hms">
+        <!-- ucd="POS_EQ_RA_MAIN" -->
+        <DESCRIPTION>? Hours RA, equinox J2000.0 (G1)</DESCRIPTION>
+        <VALUES null=" "/>
+      </FIELD>
+      <FIELD name="DEJ2000" ucd="pos.eq.dec;meta.main" ref="J2000" datatype="char" arraysize="11" xtype="dms">
+        <!-- ucd="POS_EQ_DEC_MAIN" -->
+        <DESCRIPTION>? Degrees Dec, equinox J2000.0 (G1)</DESCRIPTION>
+        <VALUES null=" "/>
+      </FIELD>
+      <FIELD name="u_DEJ2000" ucd="meta.code.error;pos.eq.dec" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>[:] position accuracy flag (G2)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="VarType" ucd="meta.code;src.var" datatype="char" arraysize="10*">
+        <!-- ucd="VAR_CLASS" -->
+        <DESCRIPTION>Type of variability (see file "vartype.txt")</DESCRIPTION>
+        <!-- Type of variability (see file "\begin{tex}\vFile{B/gcvs/./vartype.txt}{vartype.txt}\end{tex}") -->
+        <!-- No link in: \xNote{getype}{${$cat}}{${*}}{${}} -->
+      </FIELD>
+      <FIELD name="l_magMax" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_LIMIT" -->
+        <DESCRIPTION>[&lt;&gt;(] Limit or amplitude symbol on magMax (G3)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="magMax" ucd="phot.mag" datatype="float" width="6" precision="3" unit="mag">
+        <!-- ucd="PHOT_MAG_UNDEF" -->
+        <DESCRIPTION>? Magnitude at maximum brightness</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="u_magMax" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>Uncertainty flag (:) on magMax</DESCRIPTION>
+      </FIELD>
+      <FIELD name="l_Min1" ucd="meta.code.error" datatype="char" arraysize="2">
+        <!-- ucd="CODE_LIMIT" -->
+        <DESCRIPTION>[&lt; (] Limit or amplitude symbol on Min1 (G3)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Min1" ucd="phot.mag" datatype="float" width="6" precision="3" unit="mag">
+        <!-- ucd="PHOT_MAG_UNDEF" -->
+        <DESCRIPTION>? Minimum I magnitude or amplitude</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="u_Min1" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>Uncertainty flag (:) on magMinI</DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_Min1" ucd="meta.note" datatype="char" arraysize="2">
+        <!-- ucd="NOTE" -->
+        <DESCRIPTION>Alternative photometric system for Min1 (G4)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="l_Min2" ucd="meta.code.error" datatype="char" arraysize="2">
+        <!-- ucd="CODE_LIMIT" -->
+        <DESCRIPTION>[&lt; (] Limit or amplitude symbol on Min2 (G3)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Min2" ucd="phot.mag" datatype="float" width="6" precision="3" unit="mag">
+        <!-- ucd="PHOT_MAG_UNDEF" -->
+        <DESCRIPTION>? Minimum II magnitude or amplitude</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="u_Min2" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>Uncertainty flag (:) on magMinII</DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_Min2" ucd="meta.note" datatype="char" arraysize="2">
+        <!-- ucd="NOTE" -->
+        <DESCRIPTION>Alternative photometric system for Min2 (G4)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="flt" ucd="meta.code;instr.filter" datatype="char" arraysize="2">
+        <!-- ucd="INST_FILTER_CODE" -->
+        <DESCRIPTION>The photometric system for magnitudes (G4)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Epoch" ucd="time.epoch" ref="time_1" datatype="double" width="11" precision="5" unit="d">
+        <!-- ucd="TIME_EPOCH" -->
+        <DESCRIPTION>? Epoch for maximum light, Julian days (G5)</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="u_Epoch" ucd="meta.code.error;time.epoch" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>[:+-] Uncertainty flag on Epoch (6)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Year" ucd="time.epoch" datatype="char" arraysize="4">
+        <!-- ucd="TIME_DATE" -->
+        <DESCRIPTION>Year of outburst for nova or supernova</DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_Year" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>[:] Quality flag on Year of outburst</DESCRIPTION>
+      </FIELD>
+      <FIELD name="l_Period" ucd="meta.code.error;time.period" datatype="char" arraysize="1">
+        <!-- ucd="CODE_LIMIT" -->
+        <DESCRIPTION>[&lt;&gt;(] Code for upper or lower limits (7)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Period" ucd="time.period" datatype="double" width="16" precision="10" unit="d">
+        <!-- ucd="TIME_PERIOD" -->
+        <DESCRIPTION>? Period of the variable star</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="u_Period" ucd="meta.code.error;time.period" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>[:] Uncertainty flag (:) on Period</DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_Period" ucd="meta.note" datatype="char" arraysize="3">
+        <!-- ucd="NOTE" -->
+        <DESCRIPTION>[*/N) 2] Flag on Period (8)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="M-m/D" ucd="time.interval" datatype="char" arraysize="3" unit="%">
+        <!-- ucd="TIME_RATE" -->
+        <DESCRIPTION>Rising time (M-m) or duration of eclipse (D) (G6)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="u_M-m/D" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>Uncertainty flag (:) on M-m/D</DESCRIPTION>
+      </FIELD>
+      <FIELD name="n_M-m/D" ucd="meta.note" datatype="char" arraysize="1">
+        <!-- ucd="NOTE" -->
+        <DESCRIPTION>[*: ] Note for eclipsing variable (G6)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="SpType" ucd="src.spType" datatype="char" arraysize="17*">
+        <!-- ucd="SPECT_TYPE_GENERAL" -->
+        <DESCRIPTION>Spectral type</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Ref1" ucd="meta.bib" datatype="char" arraysize="5">
+        <!-- ucd="REFER_CODE" -->
+        <DESCRIPTION>Reference to a study of the star (G7)</DESCRIPTION>
+        <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/gcvs/refs&amp;Ref===${Ref1}"/>
+      </FIELD>
+      <FIELD name="Ref2" ucd="meta.bib" datatype="char" arraysize="5">
+        <!-- ucd="REFER_CODE" -->
+        <DESCRIPTION>Reference to a chart or photograph (G7)</DESCRIPTION>
+        <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-n?-info=XML&amp;-source=B/gcvs/refs&amp;Ref===${Ref2}"/>
+      </FIELD>
+      <FIELD name="Exists" ucd="meta.note" datatype="char" arraysize="12">
+        <!-- ucd="REMARKS" -->
+        <DESCRIPTION>Cases of non-existence of the variable etc. (12)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="pmRA" ucd="pos.pm;pos.eq.ra" ref="J2000" datatype="float" width="6" precision="3" unit="arcsec/yr">
+        <!-- ucd="POS_EQ_PMRA" -->
+        <DESCRIPTION>? Proper motion RA</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="pmDE" ucd="pos.pm;pos.eq.dec" ref="J2000" datatype="float" width="6" precision="3" unit="arcsec/yr">
+        <!-- ucd="POS_EQ_PMDEC" -->
+        <DESCRIPTION>? Proper motion DE</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="Ep-coor" ucd="time.epoch" datatype="double" width="8" precision="3" unit="yr">
+        <!-- ucd="TIME_EPOCH" -->
+        <DESCRIPTION>? Epoch of the coordinates (13)</DESCRIPTION>
+        <VALUES null="NaN"/>
+      </FIELD>
+      <FIELD name="u_Ident" ucd="meta.code.error" datatype="char" arraysize="1">
+        <!-- ucd="CODE_ERROR" -->
+        <DESCRIPTION>[?] Uncertainty flag (?) on identification (14)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="Ident" ucd="meta.code" datatype="char" arraysize="10*">
+        <!-- ucd="CODE_MISC" -->
+        <DESCRIPTION>The source of astrometric data (15)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="VarTypeII" ucd="meta.note;src.var" datatype="char" arraysize="10*">
+        <!-- ucd="VAR_CLASS" -->
+        <DESCRIPTION>The new type of variability (16)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="VarName" ucd="meta.id" datatype="char" arraysize="11">
+        <!-- ucd="ID_VARIAB" -->
+        <DESCRIPTION>Variable star designation (17)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="AFOEV" ucd="meta.ref.url" datatype="char" arraysize="5*">
+        <!-- ucd="DATA_LINK" -->
+        <DESCRIPTION>VizieR added column, not part of original data</DESCRIPTION>
+        <!-- Check the existence of a light curve at \W{afoev}{http://vizier.u-strasbg.fr/afoev/}{AFOEV} -->
+        <!-- No link in: \exec{! afoev -t ${*GCVS}} -->
+      </FIELD>
+      <FIELD name="Simbad" ucd="meta.ref.url" datatype="char" arraysize="6*">
+        <!-- ucd="DATA_LINK" -->
+        <DESCRIPTION>Simbad column added by the CDS</DESCRIPTION>
+        <!-- ask the {\bf\fg{FireBrick}Simbad} data-base about this object -->
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>1</TD>
+            <TD>010003</TD>
+            <TD/>
+            <TD>T And</TD>
+            <TD>x</TD>
+            <TD>00 22 23.15</TD>
+            <TD>+26 59 45.8</TD>
+            <TD/>
+            <TD>M</TD>
+            <TD/>
+            <TD>7.700</TD>
+            <TD/>
+            <TD/>
+            <TD>14.500</TD>
+            <TD/>
+            <TD/>
+            <TD/>
+            <TD/>
+            <TD/>
+            <TD/>
+            <TD>V</TD>
+            <TD>50854.00000</TD>
+            <TD/>
+            <TD/>
+            <TD/>
+            <TD/>
+            <TD>281.0000000000</TD>
+            <TD/>
+            <TD/>
+            <TD>46</TD>
+            <TD/>
+            <TD/>
+            <TD>M4e-M7.5e</TD>
+            <TD>00001</TD>
+            <TD>00002</TD>
+            <TD/>
+            <TD>-0.007</TD>
+            <TD>-0.003</TD>
+            <TD>2000.000</TD>
+            <TD/>
+            <TD>Tyc2</TD>
+            <TD>M</TD>
+            <TD>T     And</TD>
+            <TD>AFOEV</TD>
+            <TD>Simbad</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="matches" value="1">matching records</INFO>
+    <INFO name="Warning" value="truncated result (maxtup=1)"/>
+    <INFO name="QUERY_STATUS" value="OVERFLOW"> value="truncated result (maxtup=1)"</INFO>
+  </RESOURCE>
 </VOTABLE>

@@ -1,85 +1,85 @@
 <?xml version="1.0"?>
-<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30">
-<RESOURCE name="TimeSeries">
-<TIMESYS ID="J2016.5" timeorigin="2455197.5" timescale="TCB" refposition="barycenter"/>
-<GROUP name="photcal" ID="phot_sys-G" ucd="phot" utype="timeseries:PhotometryPoint">
-<DESCRIPTION>GAIA G filter, DR3</DESCRIPTION>
-<PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" unit="" value="GAIADR3.G"/>
-<PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3296.2"/>
-<PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" unit="" value="Vega"/>
-<PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="6230.0"/>
-</GROUP>
-<GROUP name="photcal" ID="phot_sys-Gbp" ucd="phot" utype="timeseries:PhotometryPoint">
-<DESCRIPTION>GAIA Gbp filter, DR3</DESCRIPTION>
-<PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" unit="" value="GAIADR3.Gbp"/>
-<PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3534.7"/>
-<PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" unit="" value="Vega"/>
-<PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="5050.0"/>
-</GROUP>
-<GROUP name="photcal" ID="phot_sys-Grp" ucd="phot" utype="timeseries:PhotometryPoint">
-<DESCRIPTION>GAIA Grp filter, DR3</DESCRIPTION>
-<PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" unit="" value="GAIADR3.Grp"/>
-<PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="2620.3"/>
-<PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" unit="" value="Vega"/>
-<PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="7730.0"/>
-</GROUP>
-</RESOURCE>
-<RESOURCE>
-<TABLE name="Gaia DR3 4090664085620846720 - G band time series" nrows="20">
-<DESCRIPTION>Time-series in band G of the source 4090664085620846720 of the Gaia-DR3 catalogue.</DESCRIPTION>
-<PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4090664085620846720">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg" value="274.5873003514723">
-<DESCRIPTION>Right ascension</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg" value="-21.706522062249086">
-<DESCRIPTION>Declination</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="pf" ucd="src.var;time.period" unit="d" value="1.7217551595287013">
-<DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="4" datatype="char" name="Mission" ucd="meta.id;instr.obsty" value="Gaia"/>
-<PARAM arraysize="10" datatype="char" name="dataProductType" value="timeseries"/>
-<PARAM arraysize="3" datatype="char" name="Dataset Version" ucd="meta.version;meta.dataset" value="DR3"/>
-<FIELD datatype="long" name="solution_id" ucd="meta.version">
-<DESCRIPTION>Solution Identifier</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="long" name="source_id" ucd="meta.id;meta.main">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD arraysize="*" datatype="char" name="band" ucd="instr.bandpass">
-<DESCRIPTION>Photometric band. Values: G (per-transit combined SM-AF flux), BP (blue photometer integrated flux) and RP (red photometer integrated flux).</DESCRIPTION>
-</FIELD>
-<FIELD datatype="long" name="transit_id" ucd="meta.id">
-<DESCRIPTION>Transit unique identifier. For a given object, a transit comprises the different Gaia observations (SM, AF, BP, RP and RVS) obtained for each focal plane crossing.</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="double" name="time" ref="J2016.5" ucd="time.epoch" unit="d">
-<DESCRIPTION>Different times are defined for each band. For G, it is the field-of-view transit averaged observation time. For BP and RP, it is the observation time of the BP CCD transit. The units are Barycentric JD (in TCB) in days -2,455,197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnee Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2,455,197.5 days is applied (corresponding to a reference time $T_0$ at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1~ms (e.g. in BP and RP), the G band observation time is averaged over typically 9 CCD observations taken in a time range of about 44sec.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="mag" ref="phot_sys-G" ucd="phot.mag;em.opt" unit="mag">
-<DESCRIPTION>Band magnitude computed for the band flux.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="flux" ref="phot_sys-G" ucd="phot.flux;em.opt;stat.mean" unit="s**-1">
-<DESCRIPTION>Band flux value for the transit. For G band, it is a combination of individual SM-AF CCD fluxes. For BP and RP bands, it is an integrated CCD flux.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="flux_error" ref="phot_sys-G" ucd="stat.error;phot.flux;em.opt" unit="s**-1">
-<DESCRIPTION>Flux error. If the flux has been rejected or is unavailable, this error will be set to null.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="float" name="flux_over_error" ucd="phot.flux;em.opt;stat">
-<DESCRIPTION>Band flux divided by its error. If the flux has been rejected or is unavailable, this field will be set to null.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="boolean" name="rejected_by_photometry" ucd="meta.code.status">
-<DESCRIPTION>Rejected by DPAC photometry processing.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="boolean" name="rejected_by_variability" ucd="meta.code.status">
-<DESCRIPTION>Rejected by DPAC variability processing (or variability analysis).</DESCRIPTION>
-</FIELD>
-<FIELD datatype="long" name="other_flags" ucd="meta.code.status">
-<DESCRIPTION>Additional processing flags. This field contains extra information on the data used to compute the fluxes and their quality. It provides debugging information that may be safely ignored for many general purpose applications. The field is a collection of binary flags, whose values can be recovered applying bit shifting and masking operations. Each band has different binary flags in different positions, as shown below. Bit numbering is as follows: least significant bit = 1 and most significant bit = 64 
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" version="1.4">
+  <RESOURCE name="TimeSeries">
+    <TIMESYS ID="J2016.5" timeorigin="2455197.5" timescale="TCB" refposition="barycenter"/>
+    <GROUP name="photcal" ID="phot_sys-G" ucd="phot" utype="timeseries:PhotometryPoint">
+      <DESCRIPTION>GAIA G filter, DR3</DESCRIPTION>
+      <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" unit="" value="GAIADR3.G"/>
+      <PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3296.2"/>
+      <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" unit="" value="Vega"/>
+      <PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="6230.0"/>
+    </GROUP>
+    <GROUP name="photcal" ID="phot_sys-Gbp" ucd="phot" utype="timeseries:PhotometryPoint">
+      <DESCRIPTION>GAIA Gbp filter, DR3</DESCRIPTION>
+      <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" unit="" value="GAIADR3.Gbp"/>
+      <PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="3534.7"/>
+      <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" unit="" value="Vega"/>
+      <PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="5050.0"/>
+    </GROUP>
+    <GROUP name="photcal" ID="phot_sys-Grp" ucd="phot" utype="timeseries:PhotometryPoint">
+      <DESCRIPTION>GAIA Grp filter, DR3</DESCRIPTION>
+      <PARAM name="filterIdentifier" ucd="meta.id;instr.filter" utype="photDM:PhotometryFilter.identifier" datatype="char" unit="" value="GAIADR3.Grp"/>
+      <PARAM name="zeroPointFlux" ucd="phot.mag;arith.zp" utype="photDM:PhotCal.zeroPoint.flux.value" datatype="float" unit="Jy" value="2620.3"/>
+      <PARAM name="magnitudeSystem" ucd="meta.code" utype="photDM:PhotCal.magnitudeSystem.type" datatype="char" unit="" value="Vega"/>
+      <PARAM name="effectiveWavelength" ucd="em.wl.effective" utype="photDM:PhotometryFilter.spectralLocation.value" datatype="float" unit="Angstrom" value="7730.0"/>
+    </GROUP>
+  </RESOURCE>
+  <RESOURCE>
+    <TABLE name="Gaia DR3 4090664085620846720 - G band time series" nrows="20">
+      <DESCRIPTION>Time-series in band G of the source 4090664085620846720 of the Gaia-DR3 catalogue.</DESCRIPTION>
+      <PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4090664085620846720">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg" value="274.5873003514723">
+        <DESCRIPTION>Right ascension</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg" value="-21.706522062249086">
+        <DESCRIPTION>Declination</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="pf" ucd="src.var;time.period" unit="d" value="1.7217551595287013">
+        <DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="4" datatype="char" name="Mission" ucd="meta.id;instr.obsty" value="Gaia"/>
+      <PARAM arraysize="10" datatype="char" name="dataProductType" value="timeseries"/>
+      <PARAM arraysize="3" datatype="char" name="Dataset Version" ucd="meta.version;meta.dataset" value="DR3"/>
+      <FIELD datatype="long" name="solution_id" ucd="meta.version">
+        <DESCRIPTION>Solution Identifier</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="long" name="source_id" ucd="meta.id;meta.main">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD arraysize="*" datatype="char" name="band" ucd="instr.bandpass">
+        <DESCRIPTION>Photometric band. Values: G (per-transit combined SM-AF flux), BP (blue photometer integrated flux) and RP (red photometer integrated flux).</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="long" name="transit_id" ucd="meta.id">
+        <DESCRIPTION>Transit unique identifier. For a given object, a transit comprises the different Gaia observations (SM, AF, BP, RP and RVS) obtained for each focal plane crossing.</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="double" name="time" ref="J2016.5" ucd="time.epoch" unit="d">
+        <DESCRIPTION>Different times are defined for each band. For G, it is the field-of-view transit averaged observation time. For BP and RP, it is the observation time of the BP CCD transit. The units are Barycentric JD (in TCB) in days -2,455,197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnee Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2,455,197.5 days is applied (corresponding to a reference time $T_0$ at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1~ms (e.g. in BP and RP), the G band observation time is averaged over typically 9 CCD observations taken in a time range of about 44sec.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="mag" ref="phot_sys-G" ucd="phot.mag;em.opt" unit="mag">
+        <DESCRIPTION>Band magnitude computed for the band flux.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="flux" ref="phot_sys-G" ucd="phot.flux;em.opt;stat.mean" unit="s**-1">
+        <DESCRIPTION>Band flux value for the transit. For G band, it is a combination of individual SM-AF CCD fluxes. For BP and RP bands, it is an integrated CCD flux.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="flux_error" ref="phot_sys-G" ucd="stat.error;phot.flux;em.opt" unit="s**-1">
+        <DESCRIPTION>Flux error. If the flux has been rejected or is unavailable, this error will be set to null.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="float" name="flux_over_error" ucd="phot.flux;em.opt;stat">
+        <DESCRIPTION>Band flux divided by its error. If the flux has been rejected or is unavailable, this field will be set to null.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="boolean" name="rejected_by_photometry" ucd="meta.code.status">
+        <DESCRIPTION>Rejected by DPAC photometry processing.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="boolean" name="rejected_by_variability" ucd="meta.code.status">
+        <DESCRIPTION>Rejected by DPAC variability processing (or variability analysis).</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="long" name="other_flags" ucd="meta.code.status">
+        <DESCRIPTION>Additional processing flags. This field contains extra information on the data used to compute the fluxes and their quality. It provides debugging information that may be safely ignored for many general purpose applications. The field is a collection of binary flags, whose values can be recovered applying bit shifting and masking operations. Each band has different binary flags in different positions, as shown below. Bit numbering is as follows: least significant bit = 1 and most significant bit = 64 
 G band:
 	 Bit 1: SM transit rejected by photometry processing.
 	 Bit 2: AF1 transit rejected by photometry processing.
@@ -109,20 +109,20 @@ BP band:
 RP band:
 	 Bit 12: RP transit rejected by photometry processing.
 	 Bit 25: RP transit photometry rejected by variability processing.</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="double" name="p1" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the first overtone pulsation mode in the G band time series</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="char" name="p2" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G band time series</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="pf" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
-</FIELD>
-<DATA>
-<BINARY>
-<STREAM encoding='base64'>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="double" name="p1" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the first overtone pulsation mode in the G band time series</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="char" name="p2" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G band time series</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="pf" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <BINARY>
+          <STREAM encoding="base64">
 BTVkghgADww4xPVQBuDwgAAAAAFHAD69sW3aFrxAmtDe6e3qTEAzvzeYk224QG24
 3YJLACNAENx4JNFvrUJhodwgRgAAAAAAAAABf/gAAAAAAAAAAAAAP/uMTyNeUhAF
 NWSCGAAPDDjE9VAG4PCAAAAAAUcARXJgEl4mvECbWWViFPb2QDO9tQfwv8RAbeJQ
@@ -164,64 +164,64 @@ RgAAAAAAQAQBf/gAAAAAAAAAAAAAP/uMTyNeUhAFNWSCGAAPDDjE9VAG4PCAAAAA
 AUcA/ImamEKw+ECk9LHdvWcWQDPdTmS96wpAaqwxQErjGEALpn41U/nHQnbymiBG
 AAAAAAAAAAF/+AAAAAAAAAAAAAA/+4xPI15SEA==
 </STREAM>
-</BINARY>
-</DATA>
-</TABLE>
-<TABLE name="Gaia DR3 4090664085620846720 - BP band time series" nrows="14">
-<DESCRIPTION>Time-series in band BP of the source 4090664085620846720 of the Gaia-DR3 catalogue.</DESCRIPTION>
-<PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4090664085620846720">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg" value="274.5873003514723">
-<DESCRIPTION>Right ascension</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg" value="-21.706522062249086">
-<DESCRIPTION>Declination</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="pf" ucd="src.var;time.period" unit="d" value="1.7217551595287013">
-<DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="4" datatype="char" name="Mission" ucd="meta.id;instr.obsty" value="Gaia"/>
-<PARAM arraysize="10" datatype="char" name="dataProductType" value="timeseries"/>
-<PARAM arraysize="3" datatype="char" name="Dataset Version" ucd="meta.version;meta.dataset" value="DR3"/>
-<FIELD datatype="long" name="solution_id" ucd="meta.version">
-<DESCRIPTION>Solution Identifier</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="long" name="source_id" ucd="meta.id;meta.main">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD arraysize="*" datatype="char" name="band" ucd="instr.bandpass">
-<DESCRIPTION>Photometric band. Values: G (per-transit combined SM-AF flux), BP (blue photometer integrated flux) and RP (red photometer integrated flux).</DESCRIPTION>
-</FIELD>
-<FIELD datatype="long" name="transit_id" ucd="meta.id">
-<DESCRIPTION>Transit unique identifier. For a given object, a transit comprises the different Gaia observations (SM, AF, BP, RP and RVS) obtained for each focal plane crossing.</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="double" name="time" ref="J2016.5" ucd="time.epoch" unit="d">
-<DESCRIPTION>Different times are defined for each band. For G, it is the field-of-view transit averaged observation time. For BP and RP, it is the observation time of the BP CCD transit. The units are Barycentric JD (in TCB) in days -2,455,197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnee Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2,455,197.5 days is applied (corresponding to a reference time $T_0$ at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1~ms (e.g. in BP and RP), the G band observation time is averaged over typically 9 CCD observations taken in a time range of about 44sec.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="mag" ref="phot_sys-Gbp" ucd="phot.mag;em.opt" unit="mag">
-<DESCRIPTION>Band magnitude computed for the band flux.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="flux" ref="phot_sys-Gbp" ucd="phot.flux;em.opt;stat.mean" unit="s**-1">
-<DESCRIPTION>Band flux value for the transit. For G band, it is a combination of individual SM-AF CCD fluxes. For BP and RP bands, it is an integrated CCD flux.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="flux_error" ref="phot_sys-Gbp" ucd="stat.error;phot.flux;em.opt" unit="s**-1">
-<DESCRIPTION>Flux error. If the flux has been rejected or is unavailable, this error will be set to null.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="float" name="flux_over_error" ucd="phot.flux;em.opt;stat">
-<DESCRIPTION>Band flux divided by its error. If the flux has been rejected or is unavailable, this field will be set to null.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="boolean" name="rejected_by_photometry" ucd="meta.code.status">
-<DESCRIPTION>Rejected by DPAC photometry processing.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="boolean" name="rejected_by_variability" ucd="meta.code.status">
-<DESCRIPTION>Rejected by DPAC variability processing (or variability analysis).</DESCRIPTION>
-</FIELD>
-<FIELD datatype="long" name="other_flags" ucd="meta.code.status">
-<DESCRIPTION>Additional processing flags. This field contains extra information on the data used to compute the fluxes and their quality. It provides debugging information that may be safely ignored for many general purpose applications. The field is a collection of binary flags, whose values can be recovered applying bit shifting and masking operations. Each band has different binary flags in different positions, as shown below. Bit numbering is as follows: least significant bit = 1 and most significant bit = 64 
+        </BINARY>
+      </DATA>
+    </TABLE>
+    <TABLE name="Gaia DR3 4090664085620846720 - BP band time series" nrows="14">
+      <DESCRIPTION>Time-series in band BP of the source 4090664085620846720 of the Gaia-DR3 catalogue.</DESCRIPTION>
+      <PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4090664085620846720">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg" value="274.5873003514723">
+        <DESCRIPTION>Right ascension</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg" value="-21.706522062249086">
+        <DESCRIPTION>Declination</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="pf" ucd="src.var;time.period" unit="d" value="1.7217551595287013">
+        <DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="4" datatype="char" name="Mission" ucd="meta.id;instr.obsty" value="Gaia"/>
+      <PARAM arraysize="10" datatype="char" name="dataProductType" value="timeseries"/>
+      <PARAM arraysize="3" datatype="char" name="Dataset Version" ucd="meta.version;meta.dataset" value="DR3"/>
+      <FIELD datatype="long" name="solution_id" ucd="meta.version">
+        <DESCRIPTION>Solution Identifier</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="long" name="source_id" ucd="meta.id;meta.main">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD arraysize="*" datatype="char" name="band" ucd="instr.bandpass">
+        <DESCRIPTION>Photometric band. Values: G (per-transit combined SM-AF flux), BP (blue photometer integrated flux) and RP (red photometer integrated flux).</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="long" name="transit_id" ucd="meta.id">
+        <DESCRIPTION>Transit unique identifier. For a given object, a transit comprises the different Gaia observations (SM, AF, BP, RP and RVS) obtained for each focal plane crossing.</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="double" name="time" ref="J2016.5" ucd="time.epoch" unit="d">
+        <DESCRIPTION>Different times are defined for each band. For G, it is the field-of-view transit averaged observation time. For BP and RP, it is the observation time of the BP CCD transit. The units are Barycentric JD (in TCB) in days -2,455,197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnee Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2,455,197.5 days is applied (corresponding to a reference time $T_0$ at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1~ms (e.g. in BP and RP), the G band observation time is averaged over typically 9 CCD observations taken in a time range of about 44sec.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="mag" ref="phot_sys-Gbp" ucd="phot.mag;em.opt" unit="mag">
+        <DESCRIPTION>Band magnitude computed for the band flux.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="flux" ref="phot_sys-Gbp" ucd="phot.flux;em.opt;stat.mean" unit="s**-1">
+        <DESCRIPTION>Band flux value for the transit. For G band, it is a combination of individual SM-AF CCD fluxes. For BP and RP bands, it is an integrated CCD flux.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="flux_error" ref="phot_sys-Gbp" ucd="stat.error;phot.flux;em.opt" unit="s**-1">
+        <DESCRIPTION>Flux error. If the flux has been rejected or is unavailable, this error will be set to null.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="float" name="flux_over_error" ucd="phot.flux;em.opt;stat">
+        <DESCRIPTION>Band flux divided by its error. If the flux has been rejected or is unavailable, this field will be set to null.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="boolean" name="rejected_by_photometry" ucd="meta.code.status">
+        <DESCRIPTION>Rejected by DPAC photometry processing.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="boolean" name="rejected_by_variability" ucd="meta.code.status">
+        <DESCRIPTION>Rejected by DPAC variability processing (or variability analysis).</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="long" name="other_flags" ucd="meta.code.status">
+        <DESCRIPTION>Additional processing flags. This field contains extra information on the data used to compute the fluxes and their quality. It provides debugging information that may be safely ignored for many general purpose applications. The field is a collection of binary flags, whose values can be recovered applying bit shifting and masking operations. Each band has different binary flags in different positions, as shown below. Bit numbering is as follows: least significant bit = 1 and most significant bit = 64 
 G band:
 	 Bit 1: SM transit rejected by photometry processing.
 	 Bit 2: AF1 transit rejected by photometry processing.
@@ -251,20 +251,20 @@ BP band:
 RP band:
 	 Bit 12: RP transit rejected by photometry processing.
 	 Bit 25: RP transit photometry rejected by variability processing.</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="double" name="p1" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the first overtone pulsation mode in the G band time series</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="char" name="p2" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G band time series</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="pf" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
-</FIELD>
-<DATA>
-<BINARY>
-<STREAM encoding='base64'>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="double" name="p1" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the first overtone pulsation mode in the G band time series</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="char" name="p2" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G band time series</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="pf" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <BINARY>
+          <STREAM encoding="base64">
 BTVkghgADww4xPVQBuDwgAAAAAJCUAA+vbFt2ha8QJrQ3zyFFxxANfg1rG/X8kA2
 Q2bKMPQdQDGLfZrXchU/omxnRkYAAAAAAAAAAX/4AAAAAAAAAAAAAD/7jE8jXlIQ
 BTVkghgADww4xPVQBuDwgAAAAAJCUABFcmASXia8QJtZZbSjssRANOvm858ZrEBN
@@ -294,64 +294,64 @@ i95VAZMEQC3mIxo/zUpABw14RkYAAAAAAAAAAX/4AAAAAAAAAAAAAD/7jE8jXlIQ
 BTVkghgADww4xPVQBuDwgAAAAAJCUAD8iZqYQrD4QKT0sgcAD9tANILgFJQCVEBV
 UuNSfO/YQDLYlfX2+w5AkNQaRkYAAAAAAAAAAX/4AAAAAAAAAAAAAD/7jE8jXlIQ
 </STREAM>
-</BINARY>
-</DATA>
-</TABLE>
-<TABLE name="Gaia DR3 4090664085620846720 - RP band time series" nrows="15">
-<DESCRIPTION>Time-series in band RP of the source 4090664085620846720 of the Gaia-DR3 catalogue.</DESCRIPTION>
-<PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4090664085620846720">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg" value="274.5873003514723">
-<DESCRIPTION>Right ascension</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg" value="-21.706522062249086">
-<DESCRIPTION>Declination</DESCRIPTION>
-</PARAM>
-<PARAM datatype="double" name="pf" ucd="src.var;time.period" unit="d" value="1.7217551595287013">
-<DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
-</PARAM>
-<PARAM arraysize="4" datatype="char" name="Mission" ucd="meta.id;instr.obsty" value="Gaia"/>
-<PARAM arraysize="10" datatype="char" name="dataProductType" value="timeseries"/>
-<PARAM arraysize="3" datatype="char" name="Dataset Version" ucd="meta.version;meta.dataset" value="DR3"/>
-<FIELD datatype="long" name="solution_id" ucd="meta.version">
-<DESCRIPTION>Solution Identifier</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="long" name="source_id" ucd="meta.id;meta.main">
-<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD arraysize="*" datatype="char" name="band" ucd="instr.bandpass">
-<DESCRIPTION>Photometric band. Values: G (per-transit combined SM-AF flux), BP (blue photometer integrated flux) and RP (red photometer integrated flux).</DESCRIPTION>
-</FIELD>
-<FIELD datatype="long" name="transit_id" ucd="meta.id">
-<DESCRIPTION>Transit unique identifier. For a given object, a transit comprises the different Gaia observations (SM, AF, BP, RP and RVS) obtained for each focal plane crossing.</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="double" name="time" ref="J2016.5" ucd="time.epoch" unit="d">
-<DESCRIPTION>Different times are defined for each band. For G, it is the field-of-view transit averaged observation time. For BP and RP, it is the observation time of the BP CCD transit. The units are Barycentric JD (in TCB) in days -2,455,197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnee Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2,455,197.5 days is applied (corresponding to a reference time $T_0$ at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1~ms (e.g. in BP and RP), the G band observation time is averaged over typically 9 CCD observations taken in a time range of about 44sec.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="mag" ref="phot_sys-Grp" ucd="phot.mag;em.opt" unit="mag">
-<DESCRIPTION>Band magnitude computed for the band flux.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="flux" ref="phot_sys-Grp" ucd="phot.flux;em.opt;stat.mean" unit="s**-1">
-<DESCRIPTION>Band flux value for the transit. For G band, it is a combination of individual SM-AF CCD fluxes. For BP and RP bands, it is an integrated CCD flux.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="flux_error" ref="phot_sys-Grp" ucd="stat.error;phot.flux;em.opt" unit="s**-1">
-<DESCRIPTION>Flux error. If the flux has been rejected or is unavailable, this error will be set to null.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="float" name="flux_over_error" ucd="phot.flux;em.opt;stat">
-<DESCRIPTION>Band flux divided by its error. If the flux has been rejected or is unavailable, this field will be set to null.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="boolean" name="rejected_by_photometry" ucd="meta.code.status">
-<DESCRIPTION>Rejected by DPAC photometry processing.</DESCRIPTION>
-</FIELD>
-<FIELD datatype="boolean" name="rejected_by_variability" ucd="meta.code.status">
-<DESCRIPTION>Rejected by DPAC variability processing (or variability analysis).</DESCRIPTION>
-</FIELD>
-<FIELD datatype="long" name="other_flags" ucd="meta.code.status">
-<DESCRIPTION>Additional processing flags. This field contains extra information on the data used to compute the fluxes and their quality. It provides debugging information that may be safely ignored for many general purpose applications. The field is a collection of binary flags, whose values can be recovered applying bit shifting and masking operations. Each band has different binary flags in different positions, as shown below. Bit numbering is as follows: least significant bit = 1 and most significant bit = 64 
+        </BINARY>
+      </DATA>
+    </TABLE>
+    <TABLE name="Gaia DR3 4090664085620846720 - RP band time series" nrows="15">
+      <DESCRIPTION>Time-series in band RP of the source 4090664085620846720 of the Gaia-DR3 catalogue.</DESCRIPTION>
+      <PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="4090664085620846720">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg" value="274.5873003514723">
+        <DESCRIPTION>Right ascension</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg" value="-21.706522062249086">
+        <DESCRIPTION>Declination</DESCRIPTION>
+      </PARAM>
+      <PARAM datatype="double" name="pf" ucd="src.var;time.period" unit="d" value="1.7217551595287013">
+        <DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="4" datatype="char" name="Mission" ucd="meta.id;instr.obsty" value="Gaia"/>
+      <PARAM arraysize="10" datatype="char" name="dataProductType" value="timeseries"/>
+      <PARAM arraysize="3" datatype="char" name="Dataset Version" ucd="meta.version;meta.dataset" value="DR3"/>
+      <FIELD datatype="long" name="solution_id" ucd="meta.version">
+        <DESCRIPTION>Solution Identifier</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="long" name="source_id" ucd="meta.id;meta.main">
+        <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD arraysize="*" datatype="char" name="band" ucd="instr.bandpass">
+        <DESCRIPTION>Photometric band. Values: G (per-transit combined SM-AF flux), BP (blue photometer integrated flux) and RP (red photometer integrated flux).</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="long" name="transit_id" ucd="meta.id">
+        <DESCRIPTION>Transit unique identifier. For a given object, a transit comprises the different Gaia observations (SM, AF, BP, RP and RVS) obtained for each focal plane crossing.</DESCRIPTION>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="double" name="time" ref="J2016.5" ucd="time.epoch" unit="d">
+        <DESCRIPTION>Different times are defined for each band. For G, it is the field-of-view transit averaged observation time. For BP and RP, it is the observation time of the BP CCD transit. The units are Barycentric JD (in TCB) in days -2,455,197.5, computed as follows. First the observation time is converted from On-board Mission Time (OBMT) into Julian date in TCB (Temps Coordonnee Barycentrique). Next a correction is applied for the light-travel time to the Solar system barycentre, resulting in Barycentric Julian Date (BJD). Finally, an offset of 2,455,197.5 days is applied (corresponding to a reference time $T_0$ at 2010-01-01T00:00:00) to have a conveniently small numerical value. Although the centroiding time accuracy of the individual CCD observations is (much) below 1~ms (e.g. in BP and RP), the G band observation time is averaged over typically 9 CCD observations taken in a time range of about 44sec.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="mag" ref="phot_sys-Grp" ucd="phot.mag;em.opt" unit="mag">
+        <DESCRIPTION>Band magnitude computed for the band flux.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="flux" ref="phot_sys-Grp" ucd="phot.flux;em.opt;stat.mean" unit="s**-1">
+        <DESCRIPTION>Band flux value for the transit. For G band, it is a combination of individual SM-AF CCD fluxes. For BP and RP bands, it is an integrated CCD flux.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="flux_error" ref="phot_sys-Grp" ucd="stat.error;phot.flux;em.opt" unit="s**-1">
+        <DESCRIPTION>Flux error. If the flux has been rejected or is unavailable, this error will be set to null.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="float" name="flux_over_error" ucd="phot.flux;em.opt;stat">
+        <DESCRIPTION>Band flux divided by its error. If the flux has been rejected or is unavailable, this field will be set to null.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="boolean" name="rejected_by_photometry" ucd="meta.code.status">
+        <DESCRIPTION>Rejected by DPAC photometry processing.</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="boolean" name="rejected_by_variability" ucd="meta.code.status">
+        <DESCRIPTION>Rejected by DPAC variability processing (or variability analysis).</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="long" name="other_flags" ucd="meta.code.status">
+        <DESCRIPTION>Additional processing flags. This field contains extra information on the data used to compute the fluxes and their quality. It provides debugging information that may be safely ignored for many general purpose applications. The field is a collection of binary flags, whose values can be recovered applying bit shifting and masking operations. Each band has different binary flags in different positions, as shown below. Bit numbering is as follows: least significant bit = 1 and most significant bit = 64 
 G band:
 	 Bit 1: SM transit rejected by photometry processing.
 	 Bit 2: AF1 transit rejected by photometry processing.
@@ -381,20 +381,20 @@ BP band:
 RP band:
 	 Bit 12: RP transit rejected by photometry processing.
 	 Bit 25: RP transit photometry rejected by variability processing.</DESCRIPTION>
-<VALUES null='-9223372036854775808'/>
-</FIELD>
-<FIELD datatype="double" name="p1" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the first overtone pulsation mode in the G band time series</DESCRIPTION>
-</FIELD>
-<FIELD arraysize="*" datatype="char" name="p2" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G band time series</DESCRIPTION>
-</FIELD>
-<FIELD datatype="double" name="pf" ucd="src.var;time.period" unit="d">
-<DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
-</FIELD>
-<DATA>
-<BINARY>
-<STREAM encoding='base64'>
+        <VALUES null="-9223372036854775808"/>
+      </FIELD>
+      <FIELD datatype="double" name="p1" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the first overtone pulsation mode in the G band time series</DESCRIPTION>
+      </FIELD>
+      <FIELD arraysize="*" datatype="char" name="p2" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the second overtone pulsation mode (for multi mode pulsators) in the G band time series</DESCRIPTION>
+      </FIELD>
+      <FIELD datatype="double" name="pf" ucd="src.var;time.period" unit="d">
+        <DESCRIPTION>Period corresponding to the fundamental pulsation mode in the G band time series</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <BINARY>
+          <STREAM encoding="base64">
 BTVkghgADww4xPVQBuDwgAAAAAJSUAA+vbFt2ha8QJrQ31LJqYtAMqa+5GuObUBx
 KMQYhJ2XQDTXsRSuxkdBUsJzRkYAAAAAAAAAAX/4AAAAAAAAAAAAAD/7jE8jXlIQ
 BTVkghgADww4xPVQBuDwgAAAAAJSUABFcmASXia8QJtZZcsiMVhAMnQblDjkPEB0
@@ -426,8 +426,8 @@ Uiz57pW1QDPUHIQ6AllBI3SeRkYAAAAAAEAEAX/4AAAAAAAAAAAAAD/7jE8jXlIQ
 BTVkghgADww4xPVQBuDwgAAAAAJSUAD8iZqYQrD4QKT0shJtG4hAMmBxOfnRxkB2
 GQMVgsMAQDK4W1uRPD5BlxggRkYAAAAAAAAAAX/4AAAAAAAAAAAAAD/7jE8jXlIQ
 </STREAM>
-</BINARY>
-</DATA>
-</TABLE>
-</RESOURCE>
+        </BINARY>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
 </VOTABLE>
