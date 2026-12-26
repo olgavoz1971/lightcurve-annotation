@@ -636,6 +636,16 @@ not stated.
    group reached only by `ref` may stay at `RESOURCE` level. A refined calibration (section 3.3) would then sit in the
    `TABLE` and the original group outside it. Two points are open: whether these groups MUST be placed in the `TABLE`,
    and whether "the parent RESOURCE" covers a `PARAM` defined in a `TABLE` of that `RESOURCE`.
+10. Connecting a value to its `PHOTCAL` group: `ref` or `FIELDref`. The Note requires the column to point to the group:
+    "FIELDs (and possibly PARAMs) MUST reference the group using the VOTable ref attribute", and the group "SHOULD
+    appear before the element that references it" (Note, section 3.1). This proposal also allows the group to list the
+    column with `FIELDref`, "both ways are valid and add up" (section 3.2), because `ref` holds one identifier only and
+    a column with several calibrations needs `FIELDref` (section 3.3). As written, a file that connects its values by
+    `FIELDref` alone is valid here but breaks the Note's MUST. A client that knows only the Note then finds no
+    calibration for those values, contrary to section 4. The proposal also gives no keyword for which route a writer
+    uses (section 3.3, "Refined calibrations", only describes keeping `ref` on the original group), and no order for a
+    group reached by `FIELDref`. Open: whether a value MUST or SHOULD keep `ref` to one of its groups, or both routes
+    stay equal and the Note's MUST is relaxed.
 
 ## References
 
