@@ -215,3 +215,12 @@ refer to the versions in [references.md](../references.md).
     elsewhere in the parent TABLE or RESOURCE", which the schema does not enforce; the Note puts `PHOTCAL` at `RESOURCE`
     level, reached by `ref` (Note, sections 3, 4.1, 4.2), while the groups we propose list columns by `FIELDref`.
     (Proposal, section 3.3; open issue 9.)
+31. **`ref` or `FIELDref` between a value and its `PHOTCAL` group: left open.** The Note requires "FIELDs (and possibly
+    PARAMs) MUST reference the group using the VOTable ref attribute" (Note, section 3.1). Section 3.2 of the proposal
+    allows either route, "both ways are valid and add up", and a column with several calibrations needs `FIELDref`,
+    because `ref` holds one identifier only (section 3.3). A file that connects its values by `FIELDref` alone is then
+    valid under the proposal but breaks the Note's MUST, and a client that knows only the Note finds no calibration,
+    contrary to section 4. Three ways were considered: (a) a value SHOULD keep `ref` to one of its groups, and further
+    groups are listed by `FIELDref`; (b) both routes stay equal, and section 4 is qualified ("when the values keep their
+    `ref`"); (c) an open issue. We chose (c), so that the conflict is described for discussion rather than settled by
+    us. (Proposal, open issue 10.)
